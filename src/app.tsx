@@ -37,7 +37,7 @@ const pages = [
   { id: 'vision', label: '识别', icon: ScanEye, claim: '本地小模型能认全，只拿来给素材起名', page: VisionPage },
   { id: 'apple-vision', label: 'Apple Vision', icon: Aperture, claim: '每张 0.25 秒：文字图分得出、印刷字读得准，场景只认大类', page: AppleVisionPage },
   { id: 'classify', label: '分类', icon: Tags, claim: '分类用 SigLIP 2 + 英文提示：29/30，每张 13ms', page: ClassifyPage },
-  { id: 'caption', label: '一句话描述', icon: MessageSquareText, claim: '一句话用 Qwen3.5-2B，要准换 4B，要快选 MiniCPM-V 4.7 1B', page: CaptionPage },
+  { id: 'caption', label: '一句话描述', icon: MessageSquareText, claim: '默认用 Qwen3.5-2B：会读图里的字；要画面准换 4B，要快换 MiniCPM-V 1B', page: CaptionPage },
   { id: 'video', label: '视频理解', icon: Clapperboard, claim: '切镜头 TransNetV2 最准、自适应检测快 30 倍，关键帧去重后约剩一半', page: VideoPage },
   { id: 'cutout', label: '去背景', icon: Scissors, claim: '像素图用纯色抠除，模型只做补救', page: CutoutPage },
   { id: 'slicing', label: '拆图集', icon: LayoutGrid, claim: '假透明的图集也能自动拆开', page: SlicingPage },

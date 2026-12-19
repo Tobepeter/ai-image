@@ -16,6 +16,7 @@ const judges: Record<string, Judge> = {
 }
 
 export const captionRuns: CaptionRun[] = vlmReport.runs.map(run => ({
+  id: run.name,
   name: displayName(run.name),
   ms: run.ms,
   hits: run.hits,
@@ -36,7 +37,30 @@ export const captionSamples: CaptionSample[] = Object.entries(labels.truth).map(
   return { file, width: image.width, height: image.height, truth, results }
 })
 
+// 三个候选怎么选
+export const captionPicks: CaptionPick[] = [
+  { id: 'Qwen3.5-2B-4bit', role: '默认', good: '信息最全，站名、时间、价格、菜单这些字会顺手读出来', weak: '偶有“意境优美”这类空话，偶尔认错菜' },
+  { id: 'Qwen3.5-4B-4bit', role: '要画面准', good: '看画面最准，用词实在：佛像、风干火腿、卷心菜沙拉', weak: '不怎么读字，慢近一倍' },
+  { id: 'MiniCPM-V-4.7-1B-4bit', role: '要快', good: '最快最短，基本不出错', weak: '细节少，不读票面' },
+]
+
+// 同一张图三个候选的写法，挑能看出差别的四张
+export const captionExamples = [
+  { file: 'receipt/receipt-02.jpg', note: '只有 2B 读出了时间和票价' },
+  { file: 'food/food-02.jpg', note: '2B 认成了日式料理，4B 最准' },
+  { file: 'tourists/tourists-02.jpg', note: '4B 和 MiniCPM 都认出佛像' },
+  { file: 'old-town/old-town-01.jpg', note: '三个都对，详略不同' },
+]
+
+export type CaptionPick = {
+  id: string // 对应 captionRuns 的 id
+  role: string // 什么时候用
+  good: string
+  weak: string
+}
+
 export type CaptionRun = Judge & {
+  id: string // 报告里的模型名
   name: string
   ms: number // 单张平均
   hits: number // 类别分对
