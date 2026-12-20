@@ -3,6 +3,7 @@ import { Upload } from 'lucide-react'
 import { useSearchParams } from 'react-router'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { fitGrid, ImageCard } from '@/components/edit-compare'
 import { detext, editingCategories, type Img } from '@/data/editing'
 import { fileUrl } from '@/lib/file'
@@ -10,7 +11,7 @@ import { cn } from '@/lib/utils'
 import { rpc } from '@/lib/rpc'
 import playground from '../../scripts/editing/playground.json'
 
-const actions: Record<string, { label: string; models: Record<string, string> }> = playground.actions
+const actions: Record<string, { label: string; models: Record<string, string>; prompt?: string }> = playground.actions
 
 // 试一试：选动作、模型、图，直接调本机模型；只在 pnpm dev 下可用
 export function EditPlayground() {
@@ -21,6 +22,7 @@ export function EditPlayground() {
   const samples = samplesOf(action)
   const sample = Number(search.get('sample') ?? 1)
   const [uploaded, setUploaded] = useState<Img>()
+  const [prompt, setPrompt] = useState(() => actions[action].prompt ?? '')
   const image = uploaded ?? samples[sample - 1] ?? samples[0]
   const [result, setResult] = useState<RunResult>()
   const [state, setState] = useState<'idle' | 'running' | 'error'>('idle')
@@ -32,7 +34,10 @@ export function EditPlayground() {
     setSearch(next, { replace: true })
     setResult(undefined)
   }
-  const pickAction = (id: string) => patch(id === 'detext' ? {} : { action: id })
+  const pickAction = (id: string) => {
+    setPrompt(actions[id].prompt ?? '')
+    patch(id === 'detext' ? {} : { action: id })
+  }
   const pickModel = (id: string) => patch({ ...Object.fromEntries(search), model: id })
   const pickSample = (i: number) => {
     setUploaded(undefined)
@@ -55,7 +60,7 @@ export function EditPlayground() {
     setState('running')
     setError('')
     try {
-      setResult(await rpc<RunResult>('run', { action, model, image: image.src }))
+      setResult(await rpc<RunResult>('run', { action, model, image: image.src, prompt }))
       setState('idle')
     } catch (e) {
       setError((e as Error).message)
@@ -82,6 +87,11 @@ export function EditPlayground() {
           </Button>
         ))}
       </Row>
+      {actions[action].prompt !== undefined ? (
+        <Row label='指令'>
+          <Input className='max-w-3xl flex-1' value={prompt} onChange={e => setPrompt(e.target.value)} />
+        </Row>
+      ) : null}
       <Row label='样本'>
         {samples.map((item, i) => (
           <Button key={item.src} size='sm' variant={item.src === image.src ? 'secondary' : 'ghost'} onClick={() => pickSample(i)}>
@@ -144,7 +154,7 @@ function Row(props: PropsWithChildren<{ label: string }>) {
 
 // 每个动作的样本：取看板里已有的测试图
 function samplesOf(action: string) {
-  if (action === 'detext') return detext.rows.slice(0, 6).map(row => row.input)
+  if (action === 'detext' || action === 'instruct') return detext.rows.slice(0, 6).map(row => row.input)
   return editingCategories.find(category => category.id === action).rows.map(row => row.input)
 }
 

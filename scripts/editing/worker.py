@@ -5,8 +5,6 @@
 整个进程闲置多久退出由 Vite 插件管，进程一退内存全部释放
 """
 
-import base64
-import io
 import json
 import subprocess
 import sys
@@ -22,7 +20,7 @@ import numpy as np  # noqa: E402
 import torch  # noqa: E402
 from PIL import Image, ImageDraw  # noqa: E402
 
-from common import load_model, mask_tensor, rel, repo, task, to_image, to_tensor  # noqa: E402
+from common import load_model, mask_tensor, read_image, rel, repo, task, to_image, to_tensor  # noqa: E402
 
 out_dir = task / 'playground'
 out_dir.mkdir(parents=True, exist_ok=True)
@@ -82,13 +80,6 @@ def janitor():
             for name in [k for k, v in loaded.items() if time.time() - v['last'] > idle_seconds]:
                 unload(name)
                 print('闲置卸载', name, flush=True)
-
-
-def read_image(source):
-    # 样本用工程内相对路径，上传的图是 data URL
-    if source.startswith('data:'):
-        return Image.open(io.BytesIO(base64.b64decode(source.split(',', 1)[1]))).convert('RGB')
-    return Image.open(repo / source).convert('RGB')
 
 
 def pad8(image):

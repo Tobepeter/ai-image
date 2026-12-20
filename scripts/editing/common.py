@@ -6,6 +6,8 @@
 - 无原图：MUSIQ（无参考画质分，越高越好）
 """
 
+import base64
+import io
 import json
 import time
 from functools import cache
@@ -116,3 +118,10 @@ def write_report(name, data):
 def rel(path):
     # 看板用的路径：相对工程根目录
     return str(Path(path).resolve().relative_to(repo))
+
+
+def read_image(source):
+    # 样本用工程内相对路径，上传的图是 data URL
+    if source.startswith('data:'):
+        return Image.open(io.BytesIO(base64.b64decode(source.split(',', 1)[1]))).convert('RGB')
+    return Image.open(repo / source).convert('RGB')
