@@ -1,0 +1,2886 @@
+{
+ "methods": {
+  "opencv": {
+   "all": {
+    "psnr": 31.7283,
+    "ssim": 0.9778,
+    "lpips": 0.0355,
+    "mpsnr": 17.7403,
+    "ms": 28.9556
+   },
+   "subtitle": {
+    "psnr": 32.5368,
+    "ssim": 0.9817,
+    "lpips": 0.0286,
+    "mpsnr": 17.6373,
+    "ms": 25.7
+   },
+   "watermark": {
+    "psnr": 31.7772,
+    "ssim": 0.9808,
+    "lpips": 0.0299,
+    "mpsnr": 16.9693,
+    "ms": 24.9333
+   },
+   "holes": {
+    "psnr": 30.8709,
+    "ssim": 0.971,
+    "lpips": 0.0482,
+    "mpsnr": 18.6143,
+    "ms": 36.2333
+   }
+  },
+  "lama": {
+   "all": {
+    "psnr": 32.4666,
+    "ssim": 0.978,
+    "lpips": 0.0205,
+    "mpsnr": 18.4786,
+    "ms": 238.2222
+   },
+   "subtitle": {
+    "psnr": 33.9453,
+    "ssim": 0.9838,
+    "lpips": 0.0117,
+    "mpsnr": 19.0453,
+    "ms": 330.0
+   },
+   "watermark": {
+    "psnr": 33.2382,
+    "ssim": 0.9822,
+    "lpips": 0.0126,
+    "mpsnr": 18.4303,
+    "ms": 191.8333
+   },
+   "holes": {
+    "psnr": 30.2162,
+    "ssim": 0.968,
+    "lpips": 0.0371,
+    "mpsnr": 17.96,
+    "ms": 192.8333
+   }
+  },
+  "mat": {
+   "all": {
+    "psnr": 29.3305,
+    "ssim": 0.9697,
+    "lpips": 0.0382,
+    "mpsnr": 15.3419,
+    "ms": 236.3778
+   },
+   "subtitle": {
+    "psnr": 33.2752,
+    "ssim": 0.9828,
+    "lpips": 0.0171,
+    "mpsnr": 18.375,
+    "ms": 322.5333
+   },
+   "watermark": {
+    "psnr": 32.116,
+    "ssim": 0.9811,
+    "lpips": 0.0184,
+    "mpsnr": 17.307,
+    "ms": 193.4667
+   },
+   "holes": {
+    "psnr": 22.6003,
+    "ssim": 0.9452,
+    "lpips": 0.079,
+    "mpsnr": 10.3437,
+    "ms": 193.1333
+   }
+  }
+ },
+ "cases": [
+  {
+   "kind": "subtitle",
+   "name": "food-01",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/subtitle/food-01",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/subtitle/food-01.jpg",
+     "psnr": 31.1536,
+     "ssim": 0.9787,
+     "lpips": 0.0305,
+     "mpsnr": 16.27,
+     "ms": 30
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/subtitle/food-01.jpg",
+     "psnr": 30.8779,
+     "ssim": 0.9817,
+     "lpips": 0.0097,
+     "mpsnr": 16.0,
+     "ms": 1552
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/subtitle/food-01.jpg",
+     "psnr": 30.9289,
+     "ssim": 0.979,
+     "lpips": 0.0191,
+     "mpsnr": 16.05,
+     "ms": 3842
+    }
+   }
+  },
+  {
+   "kind": "watermark",
+   "name": "food-01",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/watermark/food-01",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/watermark/food-01.jpg",
+     "psnr": 27.1953,
+     "ssim": 0.9711,
+     "lpips": 0.0413,
+     "mpsnr": 12.61,
+     "ms": 29
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/watermark/food-01.jpg",
+     "psnr": 27.2643,
+     "ssim": 0.9744,
+     "lpips": 0.0138,
+     "mpsnr": 12.68,
+     "ms": 197
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/watermark/food-01.jpg",
+     "psnr": 27.594,
+     "ssim": 0.9734,
+     "lpips": 0.0262,
+     "mpsnr": 13.01,
+     "ms": 190
+    }
+   }
+  },
+  {
+   "kind": "holes",
+   "name": "food-01",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/holes/food-01",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/holes/food-01.jpg",
+     "psnr": 29.2156,
+     "ssim": 0.9723,
+     "lpips": 0.0448,
+     "mpsnr": 14.96,
+     "ms": 29
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/holes/food-01.jpg",
+     "psnr": 29.6761,
+     "ssim": 0.9784,
+     "lpips": 0.0097,
+     "mpsnr": 15.42,
+     "ms": 199
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/holes/food-01.jpg",
+     "psnr": 25.4262,
+     "ssim": 0.9663,
+     "lpips": 0.0398,
+     "mpsnr": 11.17,
+     "ms": 189
+    }
+   }
+  },
+  {
+   "kind": "subtitle",
+   "name": "food-02",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/subtitle/food-02",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/subtitle/food-02.jpg",
+     "psnr": 33.05,
+     "ssim": 0.9822,
+     "lpips": 0.0244,
+     "mpsnr": 17.39,
+     "ms": 22
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/subtitle/food-02.jpg",
+     "psnr": 37.398,
+     "ssim": 0.983,
+     "lpips": 0.0051,
+     "mpsnr": 21.73,
+     "ms": 609
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/subtitle/food-02.jpg",
+     "psnr": 37.7068,
+     "ssim": 0.9829,
+     "lpips": 0.0117,
+     "mpsnr": 22.04,
+     "ms": 193
+    }
+   }
+  },
+  {
+   "kind": "watermark",
+   "name": "food-02",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/watermark/food-02",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/watermark/food-02.jpg",
+     "psnr": 26.5472,
+     "ssim": 0.976,
+     "lpips": 0.0325,
+     "mpsnr": 11.56,
+     "ms": 23
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/watermark/food-02.jpg",
+     "psnr": 27.5099,
+     "ssim": 0.9748,
+     "lpips": 0.0179,
+     "mpsnr": 12.52,
+     "ms": 204
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/watermark/food-02.jpg",
+     "psnr": 26.6335,
+     "ssim": 0.975,
+     "lpips": 0.0225,
+     "mpsnr": 11.64,
+     "ms": 187
+    }
+   }
+  },
+  {
+   "kind": "holes",
+   "name": "food-02",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/holes/food-02",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/holes/food-02.jpg",
+     "psnr": 27.4582,
+     "ssim": 0.9754,
+     "lpips": 0.0345,
+     "mpsnr": 13.53,
+     "ms": 28
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/holes/food-02.jpg",
+     "psnr": 31.5912,
+     "ssim": 0.975,
+     "lpips": 0.0191,
+     "mpsnr": 17.66,
+     "ms": 204
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/holes/food-02.jpg",
+     "psnr": 23.8605,
+     "ssim": 0.9663,
+     "lpips": 0.0375,
+     "mpsnr": 9.93,
+     "ms": 193
+    }
+   }
+  },
+  {
+   "kind": "subtitle",
+   "name": "food-03",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/subtitle/food-03",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/subtitle/food-03.jpg",
+     "psnr": 28.6811,
+     "ssim": 0.9767,
+     "lpips": 0.029,
+     "mpsnr": 12.64,
+     "ms": 15
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/subtitle/food-03.jpg",
+     "psnr": 29.7108,
+     "ssim": 0.983,
+     "lpips": 0.014,
+     "mpsnr": 13.67,
+     "ms": 458
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/subtitle/food-03.jpg",
+     "psnr": 28.2354,
+     "ssim": 0.9778,
+     "lpips": 0.0098,
+     "mpsnr": 12.2,
+     "ms": 256
+    }
+   }
+  },
+  {
+   "kind": "watermark",
+   "name": "food-03",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/watermark/food-03",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/watermark/food-03.jpg",
+     "psnr": 29.2852,
+     "ssim": 0.9801,
+     "lpips": 0.027,
+     "mpsnr": 13.47,
+     "ms": 16
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/watermark/food-03.jpg",
+     "psnr": 32.9629,
+     "ssim": 0.9886,
+     "lpips": 0.0074,
+     "mpsnr": 17.15,
+     "ms": 132
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/watermark/food-03.jpg",
+     "psnr": 29.7087,
+     "ssim": 0.9827,
+     "lpips": 0.0089,
+     "mpsnr": 13.9,
+     "ms": 189
+    }
+   }
+  },
+  {
+   "kind": "holes",
+   "name": "food-03",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/holes/food-03",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/holes/food-03.jpg",
+     "psnr": 25.8078,
+     "ssim": 0.9255,
+     "lpips": 0.0991,
+     "mpsnr": 15.85,
+     "ms": 35
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/holes/food-03.jpg",
+     "psnr": 24.6857,
+     "ssim": 0.9245,
+     "lpips": 0.0527,
+     "mpsnr": 14.73,
+     "ms": 135
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/holes/food-03.jpg",
+     "psnr": 19.617,
+     "ssim": 0.9087,
+     "lpips": 0.0791,
+     "mpsnr": 9.66,
+     "ms": 185
+    }
+   }
+  },
+  {
+   "kind": "subtitle",
+   "name": "hotel-01",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/subtitle/hotel-01",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/subtitle/hotel-01.jpg",
+     "psnr": 39.0466,
+     "ssim": 0.9899,
+     "lpips": 0.0219,
+     "mpsnr": 23.73,
+     "ms": 24
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/subtitle/hotel-01.jpg",
+     "psnr": 43.6174,
+     "ssim": 0.9879,
+     "lpips": 0.0071,
+     "mpsnr": 28.3,
+     "ms": 198
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/subtitle/hotel-01.jpg",
+     "psnr": 43.2172,
+     "ssim": 0.9887,
+     "lpips": 0.0117,
+     "mpsnr": 27.9,
+     "ms": 202
+    }
+   }
+  },
+  {
+   "kind": "watermark",
+   "name": "hotel-01",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/watermark/hotel-01",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/watermark/hotel-01.jpg",
+     "psnr": 26.6398,
+     "ssim": 0.9859,
+     "lpips": 0.0227,
+     "mpsnr": 12.06,
+     "ms": 26
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/watermark/hotel-01.jpg",
+     "psnr": 35.6199,
+     "ssim": 0.9889,
+     "lpips": 0.009,
+     "mpsnr": 21.04,
+     "ms": 200
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/watermark/hotel-01.jpg",
+     "psnr": 30.3778,
+     "ssim": 0.9874,
+     "lpips": 0.0144,
+     "mpsnr": 15.79,
+     "ms": 195
+    }
+   }
+  },
+  {
+   "kind": "holes",
+   "name": "hotel-01",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/holes/hotel-01",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/holes/hotel-01.jpg",
+     "psnr": 34.0908,
+     "ssim": 0.9804,
+     "lpips": 0.0418,
+     "mpsnr": 22.07,
+     "ms": 37
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/holes/hotel-01.jpg",
+     "psnr": 37.6956,
+     "ssim": 0.9811,
+     "lpips": 0.0098,
+     "mpsnr": 25.67,
+     "ms": 197
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/holes/hotel-01.jpg",
+     "psnr": 21.4715,
+     "ssim": 0.9475,
+     "lpips": 0.0793,
+     "mpsnr": 9.45,
+     "ms": 192
+    }
+   }
+  },
+  {
+   "kind": "subtitle",
+   "name": "hotel-02",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/subtitle/hotel-02",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/subtitle/hotel-02.jpg",
+     "psnr": 43.1763,
+     "ssim": 0.9958,
+     "lpips": 0.0127,
+     "mpsnr": 27.68,
+     "ms": 17
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/subtitle/hotel-02.jpg",
+     "psnr": 42.0784,
+     "ssim": 0.9965,
+     "lpips": 0.0081,
+     "mpsnr": 26.58,
+     "ms": 374
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/subtitle/hotel-02.jpg",
+     "psnr": 41.7577,
+     "ssim": 0.9963,
+     "lpips": 0.0071,
+     "mpsnr": 26.26,
+     "ms": 303
+    }
+   }
+  },
+  {
+   "kind": "watermark",
+   "name": "hotel-02",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/watermark/hotel-02",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/watermark/hotel-02.jpg",
+     "psnr": 35.5697,
+     "ssim": 0.9913,
+     "lpips": 0.0188,
+     "mpsnr": 19.97,
+     "ms": 16
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/watermark/hotel-02.jpg",
+     "psnr": 38.732,
+     "ssim": 0.9936,
+     "lpips": 0.0093,
+     "mpsnr": 23.13,
+     "ms": 152
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/watermark/hotel-02.jpg",
+     "psnr": 36.9159,
+     "ssim": 0.9925,
+     "lpips": 0.0116,
+     "mpsnr": 21.32,
+     "ms": 188
+    }
+   }
+  },
+  {
+   "kind": "holes",
+   "name": "hotel-02",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/holes/hotel-02",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/holes/hotel-02.jpg",
+     "psnr": 38.7649,
+     "ssim": 0.9914,
+     "lpips": 0.0301,
+     "mpsnr": 27.09,
+     "ms": 30
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/holes/hotel-02.jpg",
+     "psnr": 47.3972,
+     "ssim": 0.9954,
+     "lpips": 0.0054,
+     "mpsnr": 35.73,
+     "ms": 153
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/holes/hotel-02.jpg",
+     "psnr": 22.1391,
+     "ssim": 0.9379,
+     "lpips": 0.1262,
+     "mpsnr": 10.47,
+     "ms": 191
+    }
+   }
+  },
+  {
+   "kind": "subtitle",
+   "name": "hotel-03",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/subtitle/hotel-03",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/subtitle/hotel-03.jpg",
+     "psnr": 38.4614,
+     "ssim": 0.9899,
+     "lpips": 0.0176,
+     "mpsnr": 23.11,
+     "ms": 18
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/subtitle/hotel-03.jpg",
+     "psnr": 40.7069,
+     "ssim": 0.9919,
+     "lpips": 0.0055,
+     "mpsnr": 25.35,
+     "ms": 146
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/subtitle/hotel-03.jpg",
+     "psnr": 39.4591,
+     "ssim": 0.9905,
+     "lpips": 0.0079,
+     "mpsnr": 24.1,
+     "ms": 188
+    }
+   }
+  },
+  {
+   "kind": "watermark",
+   "name": "hotel-03",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/watermark/hotel-03",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/watermark/hotel-03.jpg",
+     "psnr": 37.1072,
+     "ssim": 0.9917,
+     "lpips": 0.0204,
+     "mpsnr": 21.52,
+     "ms": 18
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/watermark/hotel-03.jpg",
+     "psnr": 40.7635,
+     "ssim": 0.9929,
+     "lpips": 0.0052,
+     "mpsnr": 25.17,
+     "ms": 151
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/watermark/hotel-03.jpg",
+     "psnr": 37.6639,
+     "ssim": 0.9923,
+     "lpips": 0.0088,
+     "mpsnr": 22.07,
+     "ms": 194
+    }
+   }
+  },
+  {
+   "kind": "holes",
+   "name": "hotel-03",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/holes/hotel-03",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/holes/hotel-03.jpg",
+     "psnr": 34.6985,
+     "ssim": 0.9745,
+     "lpips": 0.0554,
+     "mpsnr": 23.53,
+     "ms": 33
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/holes/hotel-03.jpg",
+     "psnr": 35.4446,
+     "ssim": 0.976,
+     "lpips": 0.0152,
+     "mpsnr": 24.27,
+     "ms": 151
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/holes/hotel-03.jpg",
+     "psnr": 20.0012,
+     "ssim": 0.9294,
+     "lpips": 0.1108,
+     "mpsnr": 8.83,
+     "ms": 195
+    }
+   }
+  },
+  {
+   "kind": "subtitle",
+   "name": "lake-01",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/subtitle/lake-01",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/subtitle/lake-01.jpg",
+     "psnr": 37.9417,
+     "ssim": 0.9833,
+     "lpips": 0.0221,
+     "mpsnr": 21.15,
+     "ms": 20
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/subtitle/lake-01.jpg",
+     "psnr": 36.1604,
+     "ssim": 0.9828,
+     "lpips": 0.0052,
+     "mpsnr": 19.37,
+     "ms": 198
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/subtitle/lake-01.jpg",
+     "psnr": 37.4962,
+     "ssim": 0.9832,
+     "lpips": 0.0088,
+     "mpsnr": 20.71,
+     "ms": 190
+    }
+   }
+  },
+  {
+   "kind": "watermark",
+   "name": "lake-01",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/watermark/lake-01",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/watermark/lake-01.jpg",
+     "psnr": 33.4508,
+     "ssim": 0.9795,
+     "lpips": 0.0344,
+     "mpsnr": 18.83,
+     "ms": 25
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/watermark/lake-01.jpg",
+     "psnr": 34.9961,
+     "ssim": 0.9799,
+     "lpips": 0.0105,
+     "mpsnr": 20.38,
+     "ms": 192
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/watermark/lake-01.jpg",
+     "psnr": 34.701,
+     "ssim": 0.98,
+     "lpips": 0.0211,
+     "mpsnr": 20.08,
+     "ms": 190
+    }
+   }
+  },
+  {
+   "kind": "holes",
+   "name": "lake-01",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/holes/lake-01",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/holes/lake-01.jpg",
+     "psnr": 35.1268,
+     "ssim": 0.9769,
+     "lpips": 0.0366,
+     "mpsnr": 22.24,
+     "ms": 32
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/holes/lake-01.jpg",
+     "psnr": 35.5211,
+     "ssim": 0.9776,
+     "lpips": 0.0051,
+     "mpsnr": 22.63,
+     "ms": 200
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/holes/lake-01.jpg",
+     "psnr": 26.998,
+     "ssim": 0.9622,
+     "lpips": 0.0682,
+     "mpsnr": 14.11,
+     "ms": 189
+    }
+   }
+  },
+  {
+   "kind": "subtitle",
+   "name": "lake-02",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/subtitle/lake-02",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/subtitle/lake-02.jpg",
+     "psnr": 34.504,
+     "ssim": 0.9792,
+     "lpips": 0.0383,
+     "mpsnr": 18.93,
+     "ms": 21
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/subtitle/lake-02.jpg",
+     "psnr": 38.3297,
+     "ssim": 0.9813,
+     "lpips": 0.0081,
+     "mpsnr": 22.75,
+     "ms": 200
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/subtitle/lake-02.jpg",
+     "psnr": 37.9317,
+     "ssim": 0.9827,
+     "lpips": 0.0208,
+     "mpsnr": 22.35,
+     "ms": 191
+    }
+   }
+  },
+  {
+   "kind": "watermark",
+   "name": "lake-02",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/watermark/lake-02",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/watermark/lake-02.jpg",
+     "psnr": 34.7701,
+     "ssim": 0.9864,
+     "lpips": 0.0281,
+     "mpsnr": 19.79,
+     "ms": 21
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/watermark/lake-02.jpg",
+     "psnr": 36.6042,
+     "ssim": 0.9864,
+     "lpips": 0.0095,
+     "mpsnr": 21.62,
+     "ms": 205
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/watermark/lake-02.jpg",
+     "psnr": 35.0124,
+     "ssim": 0.9861,
+     "lpips": 0.0183,
+     "mpsnr": 20.03,
+     "ms": 192
+    }
+   }
+  },
+  {
+   "kind": "holes",
+   "name": "lake-02",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/holes/lake-02",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/holes/lake-02.jpg",
+     "psnr": 27.313,
+     "ssim": 0.9659,
+     "lpips": 0.0543,
+     "mpsnr": 16.35,
+     "ms": 40
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/holes/lake-02.jpg",
+     "psnr": 25.9476,
+     "ssim": 0.9487,
+     "lpips": 0.0935,
+     "mpsnr": 14.99,
+     "ms": 198
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/holes/lake-02.jpg",
+     "psnr": 21.9957,
+     "ssim": 0.93,
+     "lpips": 0.1205,
+     "mpsnr": 11.04,
+     "ms": 188
+    }
+   }
+  },
+  {
+   "kind": "subtitle",
+   "name": "lake-03",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/subtitle/lake-03",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/subtitle/lake-03.jpg",
+     "psnr": 25.7075,
+     "ssim": 0.9707,
+     "lpips": 0.037,
+     "mpsnr": 11.28,
+     "ms": 26
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/subtitle/lake-03.jpg",
+     "psnr": 26.1296,
+     "ssim": 0.974,
+     "lpips": 0.0186,
+     "mpsnr": 11.7,
+     "ms": 205
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/subtitle/lake-03.jpg",
+     "psnr": 24.61,
+     "ssim": 0.972,
+     "lpips": 0.0218,
+     "mpsnr": 10.18,
+     "ms": 189
+    }
+   }
+  },
+  {
+   "kind": "watermark",
+   "name": "lake-03",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/watermark/lake-03",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/watermark/lake-03.jpg",
+     "psnr": 27.5843,
+     "ssim": 0.9748,
+     "lpips": 0.034,
+     "mpsnr": 12.63,
+     "ms": 24
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/watermark/lake-03.jpg",
+     "psnr": 26.3008,
+     "ssim": 0.976,
+     "lpips": 0.011,
+     "mpsnr": 11.35,
+     "ms": 200
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/watermark/lake-03.jpg",
+     "psnr": 26.2928,
+     "ssim": 0.9754,
+     "lpips": 0.0164,
+     "mpsnr": 11.34,
+     "ms": 195
+    }
+   }
+  },
+  {
+   "kind": "holes",
+   "name": "lake-03",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/holes/lake-03",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/holes/lake-03.jpg",
+     "psnr": 26.434,
+     "ssim": 0.9602,
+     "lpips": 0.0681,
+     "mpsnr": 13.21,
+     "ms": 34
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/holes/lake-03.jpg",
+     "psnr": 24.9305,
+     "ssim": 0.9568,
+     "lpips": 0.036,
+     "mpsnr": 11.7,
+     "ms": 203
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/holes/lake-03.jpg",
+     "psnr": 22.0885,
+     "ssim": 0.953,
+     "lpips": 0.0605,
+     "mpsnr": 8.86,
+     "ms": 192
+    }
+   }
+  },
+  {
+   "kind": "subtitle",
+   "name": "map-01",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/subtitle/map-01",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/subtitle/map-01.jpg",
+     "psnr": 32.5696,
+     "ssim": 0.9913,
+     "lpips": 0.0226,
+     "mpsnr": 17.25,
+     "ms": 24
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/subtitle/map-01.jpg",
+     "psnr": 33.0822,
+     "ssim": 0.9929,
+     "lpips": 0.0085,
+     "mpsnr": 17.76,
+     "ms": 193
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/subtitle/map-01.jpg",
+     "psnr": 32.3083,
+     "ssim": 0.9912,
+     "lpips": 0.014,
+     "mpsnr": 16.99,
+     "ms": 205
+    }
+   }
+  },
+  {
+   "kind": "watermark",
+   "name": "map-01",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/watermark/map-01",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/watermark/map-01.jpg",
+     "psnr": 25.9085,
+     "ssim": 0.9757,
+     "lpips": 0.033,
+     "mpsnr": 11.3,
+     "ms": 27
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/watermark/map-01.jpg",
+     "psnr": 23.9313,
+     "ssim": 0.9766,
+     "lpips": 0.0183,
+     "mpsnr": 9.32,
+     "ms": 192
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/watermark/map-01.jpg",
+     "psnr": 24.5184,
+     "ssim": 0.9744,
+     "lpips": 0.0223,
+     "mpsnr": 9.91,
+     "ms": 190
+    }
+   }
+  },
+  {
+   "kind": "holes",
+   "name": "map-01",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/holes/map-01",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/holes/map-01.jpg",
+     "psnr": 26.6433,
+     "ssim": 0.9721,
+     "lpips": 0.0421,
+     "mpsnr": 13.58,
+     "ms": 33
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/holes/map-01.jpg",
+     "psnr": 27.5486,
+     "ssim": 0.9793,
+     "lpips": 0.0172,
+     "mpsnr": 14.49,
+     "ms": 200
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/holes/map-01.jpg",
+     "psnr": 23.2806,
+     "ssim": 0.9571,
+     "lpips": 0.0482,
+     "mpsnr": 10.22,
+     "ms": 191
+    }
+   }
+  },
+  {
+   "kind": "subtitle",
+   "name": "map-02",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/subtitle/map-02",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/subtitle/map-02.jpg",
+     "psnr": 32.4687,
+     "ssim": 0.9846,
+     "lpips": 0.0278,
+     "mpsnr": 17.84,
+     "ms": 29
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/subtitle/map-02.jpg",
+     "psnr": 32.3664,
+     "ssim": 0.9839,
+     "lpips": 0.0153,
+     "mpsnr": 17.73,
+     "ms": 196
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/subtitle/map-02.jpg",
+     "psnr": 32.2015,
+     "ssim": 0.9826,
+     "lpips": 0.0206,
+     "mpsnr": 17.57,
+     "ms": 189
+    }
+   }
+  },
+  {
+   "kind": "watermark",
+   "name": "map-02",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/watermark/map-02",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/watermark/map-02.jpg",
+     "psnr": 28.5106,
+     "ssim": 0.9689,
+     "lpips": 0.041,
+     "mpsnr": 13.92,
+     "ms": 28
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/watermark/map-02.jpg",
+     "psnr": 27.3524,
+     "ssim": 0.9701,
+     "lpips": 0.0182,
+     "mpsnr": 12.77,
+     "ms": 192
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/watermark/map-02.jpg",
+     "psnr": 27.7382,
+     "ssim": 0.9699,
+     "lpips": 0.0284,
+     "mpsnr": 13.15,
+     "ms": 194
+    }
+   }
+  },
+  {
+   "kind": "holes",
+   "name": "map-02",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/holes/map-02",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/holes/map-02.jpg",
+     "psnr": 28.9274,
+     "ssim": 0.9702,
+     "lpips": 0.0421,
+     "mpsnr": 15.32,
+     "ms": 31
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/holes/map-02.jpg",
+     "psnr": 28.2686,
+     "ssim": 0.9725,
+     "lpips": 0.0144,
+     "mpsnr": 14.66,
+     "ms": 194
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/holes/map-02.jpg",
+     "psnr": 25.4553,
+     "ssim": 0.961,
+     "lpips": 0.0383,
+     "mpsnr": 11.84,
+     "ms": 191
+    }
+   }
+  },
+  {
+   "kind": "subtitle",
+   "name": "map-03",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/subtitle/map-03",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/subtitle/map-03.jpg",
+     "psnr": 31.111,
+     "ssim": 0.9774,
+     "lpips": 0.0447,
+     "mpsnr": 16.81,
+     "ms": 26
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/subtitle/map-03.jpg",
+     "psnr": 30.9268,
+     "ssim": 0.9768,
+     "lpips": 0.0166,
+     "mpsnr": 16.63,
+     "ms": 366
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/subtitle/map-03.jpg",
+     "psnr": 30.5804,
+     "ssim": 0.9758,
+     "lpips": 0.031,
+     "mpsnr": 16.28,
+     "ms": 189
+    }
+   }
+  },
+  {
+   "kind": "watermark",
+   "name": "map-03",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/watermark/map-03",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/watermark/map-03.jpg",
+     "psnr": 39.5864,
+     "ssim": 0.9906,
+     "lpips": 0.0194,
+     "mpsnr": 24.66,
+     "ms": 24
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/watermark/map-03.jpg",
+     "psnr": 40.5402,
+     "ssim": 0.9884,
+     "lpips": 0.0106,
+     "mpsnr": 25.61,
+     "ms": 208
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/watermark/map-03.jpg",
+     "psnr": 39.9429,
+     "ssim": 0.9885,
+     "lpips": 0.0147,
+     "mpsnr": 25.01,
+     "ms": 191
+    }
+   }
+  },
+  {
+   "kind": "holes",
+   "name": "map-03",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/holes/map-03",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/holes/map-03.jpg",
+     "psnr": 29.6072,
+     "ssim": 0.9657,
+     "lpips": 0.0579,
+     "mpsnr": 17.23,
+     "ms": 33
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/holes/map-03.jpg",
+     "psnr": 27.6901,
+     "ssim": 0.9558,
+     "lpips": 0.047,
+     "mpsnr": 15.31,
+     "ms": 202
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/holes/map-03.jpg",
+     "psnr": 24.7732,
+     "ssim": 0.9506,
+     "lpips": 0.0744,
+     "mpsnr": 12.39,
+     "ms": 190
+    }
+   }
+  },
+  {
+   "kind": "subtitle",
+   "name": "menu-01",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/subtitle/menu-01",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/subtitle/menu-01.jpg",
+     "psnr": 25.822,
+     "ssim": 0.9772,
+     "lpips": 0.0326,
+     "mpsnr": 10.5,
+     "ms": 27
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/subtitle/menu-01.jpg",
+     "psnr": 27.1447,
+     "ssim": 0.9809,
+     "lpips": 0.0161,
+     "mpsnr": 11.83,
+     "ms": 192
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/subtitle/menu-01.jpg",
+     "psnr": 27.311,
+     "ssim": 0.9809,
+     "lpips": 0.0188,
+     "mpsnr": 11.99,
+     "ms": 188
+    }
+   }
+  },
+  {
+   "kind": "watermark",
+   "name": "menu-01",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/watermark/menu-01",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/watermark/menu-01.jpg",
+     "psnr": 25.9954,
+     "ssim": 0.9729,
+     "lpips": 0.0413,
+     "mpsnr": 11.4,
+     "ms": 27
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/watermark/menu-01.jpg",
+     "psnr": 25.511,
+     "ssim": 0.9742,
+     "lpips": 0.0155,
+     "mpsnr": 10.91,
+     "ms": 193
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/watermark/menu-01.jpg",
+     "psnr": 25.0732,
+     "ssim": 0.9735,
+     "lpips": 0.0245,
+     "mpsnr": 10.47,
+     "ms": 191
+    }
+   }
+  },
+  {
+   "kind": "holes",
+   "name": "menu-01",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/holes/menu-01",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/holes/menu-01.jpg",
+     "psnr": 24.4719,
+     "ssim": 0.9543,
+     "lpips": 0.0686,
+     "mpsnr": 13.14,
+     "ms": 44
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/holes/menu-01.jpg",
+     "psnr": 24.4757,
+     "ssim": 0.9598,
+     "lpips": 0.0258,
+     "mpsnr": 13.15,
+     "ms": 198
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/holes/menu-01.jpg",
+     "psnr": 21.5716,
+     "ssim": 0.9478,
+     "lpips": 0.059,
+     "mpsnr": 10.24,
+     "ms": 191
+    }
+   }
+  },
+  {
+   "kind": "subtitle",
+   "name": "menu-02",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/subtitle/menu-02",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/subtitle/menu-02.jpg",
+     "psnr": 31.755,
+     "ssim": 0.9755,
+     "lpips": 0.0537,
+     "mpsnr": 19.81,
+     "ms": 35
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/subtitle/menu-02.jpg",
+     "psnr": 33.3566,
+     "ssim": 0.9756,
+     "lpips": 0.0188,
+     "mpsnr": 21.41,
+     "ms": 636
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/subtitle/menu-02.jpg",
+     "psnr": 32.0876,
+     "ssim": 0.9739,
+     "lpips": 0.0397,
+     "mpsnr": 20.14,
+     "ms": 188
+    }
+   }
+  },
+  {
+   "kind": "watermark",
+   "name": "menu-02",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/watermark/menu-02",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/watermark/menu-02.jpg",
+     "psnr": 33.3823,
+     "ssim": 0.9828,
+     "lpips": 0.0335,
+     "mpsnr": 19.3,
+     "ms": 25
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/watermark/menu-02.jpg",
+     "psnr": 34.5556,
+     "ssim": 0.9838,
+     "lpips": 0.0053,
+     "mpsnr": 20.47,
+     "ms": 232
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/watermark/menu-02.jpg",
+     "psnr": 32.0439,
+     "ssim": 0.9798,
+     "lpips": 0.0156,
+     "mpsnr": 17.96,
+     "ms": 188
+    }
+   }
+  },
+  {
+   "kind": "holes",
+   "name": "menu-02",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/holes/menu-02",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/holes/menu-02.jpg",
+     "psnr": 31.7822,
+     "ssim": 0.9801,
+     "lpips": 0.0395,
+     "mpsnr": 19.3,
+     "ms": 32
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/holes/menu-02.jpg",
+     "psnr": 30.7912,
+     "ssim": 0.9672,
+     "lpips": 0.0549,
+     "mpsnr": 18.31,
+     "ms": 229
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/holes/menu-02.jpg",
+     "psnr": 23.8114,
+     "ssim": 0.9503,
+     "lpips": 0.0718,
+     "mpsnr": 11.33,
+     "ms": 195
+    }
+   }
+  },
+  {
+   "kind": "subtitle",
+   "name": "menu-03",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/subtitle/menu-03",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/subtitle/menu-03.jpg",
+     "psnr": 36.5136,
+     "ssim": 0.9939,
+     "lpips": 0.0124,
+     "mpsnr": 19.44,
+     "ms": 19
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/subtitle/menu-03.jpg",
+     "psnr": 42.7648,
+     "ssim": 0.9972,
+     "lpips": 0.0027,
+     "mpsnr": 25.69,
+     "ms": 209
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/subtitle/menu-03.jpg",
+     "psnr": 40.0008,
+     "ssim": 0.9963,
+     "lpips": 0.0042,
+     "mpsnr": 22.92,
+     "ms": 210
+    }
+   }
+  },
+  {
+   "kind": "watermark",
+   "name": "menu-03",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/watermark/menu-03",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/watermark/menu-03.jpg",
+     "psnr": 30.9928,
+     "ssim": 0.9822,
+     "lpips": 0.0285,
+     "mpsnr": 16.04,
+     "ms": 22
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/watermark/menu-03.jpg",
+     "psnr": 34.1511,
+     "ssim": 0.9843,
+     "lpips": 0.0117,
+     "mpsnr": 19.2,
+     "ms": 205
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/watermark/menu-03.jpg",
+     "psnr": 33.4597,
+     "ssim": 0.982,
+     "lpips": 0.0185,
+     "mpsnr": 18.5,
+     "ms": 197
+    }
+   }
+  },
+  {
+   "kind": "holes",
+   "name": "menu-03",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/holes/menu-03",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/holes/menu-03.jpg",
+     "psnr": 29.2913,
+     "ssim": 0.973,
+     "lpips": 0.0633,
+     "mpsnr": 18.15,
+     "ms": 40
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/holes/menu-03.jpg",
+     "psnr": 28.5049,
+     "ssim": 0.9573,
+     "lpips": 0.0891,
+     "mpsnr": 17.37,
+     "ms": 204
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/holes/menu-03.jpg",
+     "psnr": 19.0912,
+     "ssim": 0.9196,
+     "lpips": 0.1305,
+     "mpsnr": 7.95,
+     "ms": 189
+    }
+   }
+  },
+  {
+   "kind": "subtitle",
+   "name": "night-01",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/subtitle/night-01",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/subtitle/night-01.jpg",
+     "psnr": 37.2859,
+     "ssim": 0.984,
+     "lpips": 0.0212,
+     "mpsnr": 25.17,
+     "ms": 34
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/subtitle/night-01.jpg",
+     "psnr": 39.8458,
+     "ssim": 0.9903,
+     "lpips": 0.0127,
+     "mpsnr": 27.73,
+     "ms": 229
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/subtitle/night-01.jpg",
+     "psnr": 38.3534,
+     "ssim": 0.9882,
+     "lpips": 0.022,
+     "mpsnr": 26.24,
+     "ms": 188
+    }
+   }
+  },
+  {
+   "kind": "watermark",
+   "name": "night-01",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/watermark/night-01",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/watermark/night-01.jpg",
+     "psnr": 50.8462,
+     "ssim": 0.9977,
+     "lpips": 0.009,
+     "mpsnr": 36.75,
+     "ms": 26
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/watermark/night-01.jpg",
+     "psnr": 52.6186,
+     "ssim": 0.9982,
+     "lpips": 0.0031,
+     "mpsnr": 38.52,
+     "ms": 237
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/watermark/night-01.jpg",
+     "psnr": 54.0338,
+     "ssim": 0.9983,
+     "lpips": 0.0058,
+     "mpsnr": 39.94,
+     "ms": 194
+    }
+   }
+  },
+  {
+   "kind": "holes",
+   "name": "night-01",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/holes/night-01",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/holes/night-01.jpg",
+     "psnr": 39.9979,
+     "ssim": 0.989,
+     "lpips": 0.0435,
+     "mpsnr": 29.33,
+     "ms": 47
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/holes/night-01.jpg",
+     "psnr": 23.0704,
+     "ssim": 0.9379,
+     "lpips": 0.1625,
+     "mpsnr": 12.41,
+     "ms": 236
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/holes/night-01.jpg",
+     "psnr": 18.9344,
+     "ssim": 0.9027,
+     "lpips": 0.1879,
+     "mpsnr": 8.27,
+     "ms": 193
+    }
+   }
+  },
+  {
+   "kind": "subtitle",
+   "name": "night-02",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/subtitle/night-02",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/subtitle/night-02.jpg",
+     "psnr": 35.6746,
+     "ssim": 0.9804,
+     "lpips": 0.0328,
+     "mpsnr": 20.68,
+     "ms": 22
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/subtitle/night-02.jpg",
+     "psnr": 37.6521,
+     "ssim": 0.9825,
+     "lpips": 0.0156,
+     "mpsnr": 22.66,
+     "ms": 376
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/subtitle/night-02.jpg",
+     "psnr": 36.091,
+     "ssim": 0.9812,
+     "lpips": 0.0239,
+     "mpsnr": 21.09,
+     "ms": 196
+    }
+   }
+  },
+  {
+   "kind": "watermark",
+   "name": "night-02",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/watermark/night-02",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/watermark/night-02.jpg",
+     "psnr": 32.525,
+     "ssim": 0.979,
+     "lpips": 0.0303,
+     "mpsnr": 17.51,
+     "ms": 22
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/watermark/night-02.jpg",
+     "psnr": 31.3158,
+     "ssim": 0.9777,
+     "lpips": 0.0175,
+     "mpsnr": 16.3,
+     "ms": 201
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/watermark/night-02.jpg",
+     "psnr": 31.6117,
+     "ssim": 0.9767,
+     "lpips": 0.0224,
+     "mpsnr": 16.59,
+     "ms": 196
+    }
+   }
+  },
+  {
+   "kind": "holes",
+   "name": "night-02",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/holes/night-02",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/holes/night-02.jpg",
+     "psnr": 38.6532,
+     "ssim": 0.9916,
+     "lpips": 0.0073,
+     "mpsnr": 24.34,
+     "ms": 23
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/holes/night-02.jpg",
+     "psnr": 31.7643,
+     "ssim": 0.9816,
+     "lpips": 0.0471,
+     "mpsnr": 17.45,
+     "ms": 203
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/holes/night-02.jpg",
+     "psnr": 20.2497,
+     "ssim": 0.9585,
+     "lpips": 0.0736,
+     "mpsnr": 5.94,
+     "ms": 190
+    }
+   }
+  },
+  {
+   "kind": "subtitle",
+   "name": "night-03",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/subtitle/night-03",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/subtitle/night-03.jpg",
+     "psnr": 30.9433,
+     "ssim": 0.9754,
+     "lpips": 0.0323,
+     "mpsnr": 15.95,
+     "ms": 23
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/subtitle/night-03.jpg",
+     "psnr": 31.2751,
+     "ssim": 0.9754,
+     "lpips": 0.0202,
+     "mpsnr": 16.28,
+     "ms": 206
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/subtitle/night-03.jpg",
+     "psnr": 30.4072,
+     "ssim": 0.9752,
+     "lpips": 0.022,
+     "mpsnr": 15.41,
+     "ms": 190
+    }
+   }
+  },
+  {
+   "kind": "watermark",
+   "name": "night-03",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/watermark/night-03",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/watermark/night-03.jpg",
+     "psnr": 29.977,
+     "ssim": 0.9744,
+     "lpips": 0.0323,
+     "mpsnr": 14.96,
+     "ms": 23
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/watermark/night-03.jpg",
+     "psnr": 29.7529,
+     "ssim": 0.9761,
+     "lpips": 0.0159,
+     "mpsnr": 14.74,
+     "ms": 198
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/watermark/night-03.jpg",
+     "psnr": 29.7034,
+     "ssim": 0.9756,
+     "lpips": 0.0215,
+     "mpsnr": 14.69,
+     "ms": 190
+    }
+   }
+  },
+  {
+   "kind": "holes",
+   "name": "night-03",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/holes/night-03",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/holes/night-03.jpg",
+     "psnr": 27.239,
+     "ssim": 0.9575,
+     "lpips": 0.0577,
+     "mpsnr": 15.23,
+     "ms": 35
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/holes/night-03.jpg",
+     "psnr": 26.4868,
+     "ssim": 0.9565,
+     "lpips": 0.0412,
+     "mpsnr": 14.48,
+     "ms": 199
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/holes/night-03.jpg",
+     "psnr": 20.9961,
+     "ssim": 0.9431,
+     "lpips": 0.0666,
+     "mpsnr": 8.99,
+     "ms": 191
+    }
+   }
+  },
+  {
+   "kind": "subtitle",
+   "name": "old-town-01",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/subtitle/old-town-01",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/subtitle/old-town-01.jpg",
+     "psnr": 34.4747,
+     "ssim": 0.9883,
+     "lpips": 0.0174,
+     "mpsnr": 19.23,
+     "ms": 28
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/subtitle/old-town-01.jpg",
+     "psnr": 35.3538,
+     "ssim": 0.9897,
+     "lpips": 0.0093,
+     "mpsnr": 20.11,
+     "ms": 202
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/subtitle/old-town-01.jpg",
+     "psnr": 34.9252,
+     "ssim": 0.9884,
+     "lpips": 0.0121,
+     "mpsnr": 19.68,
+     "ms": 190
+    }
+   }
+  },
+  {
+   "kind": "watermark",
+   "name": "old-town-01",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/watermark/old-town-01",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/watermark/old-town-01.jpg",
+     "psnr": 26.2163,
+     "ssim": 0.9741,
+     "lpips": 0.032,
+     "mpsnr": 11.25,
+     "ms": 23
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/watermark/old-town-01.jpg",
+     "psnr": 26.6838,
+     "ssim": 0.9744,
+     "lpips": 0.0194,
+     "mpsnr": 11.72,
+     "ms": 200
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/watermark/old-town-01.jpg",
+     "psnr": 26.8158,
+     "ssim": 0.9739,
+     "lpips": 0.0223,
+     "mpsnr": 11.85,
+     "ms": 190
+    }
+   }
+  },
+  {
+   "kind": "holes",
+   "name": "old-town-01",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/holes/old-town-01",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/holes/old-town-01.jpg",
+     "psnr": 29.7276,
+     "ssim": 0.9672,
+     "lpips": 0.0493,
+     "mpsnr": 16.81,
+     "ms": 32
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/holes/old-town-01.jpg",
+     "psnr": 26.8059,
+     "ssim": 0.9626,
+     "lpips": 0.0385,
+     "mpsnr": 13.89,
+     "ms": 206
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/holes/old-town-01.jpg",
+     "psnr": 22.6875,
+     "ssim": 0.9535,
+     "lpips": 0.0535,
+     "mpsnr": 9.77,
+     "ms": 196
+    }
+   }
+  },
+  {
+   "kind": "subtitle",
+   "name": "old-town-02",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/subtitle/old-town-02",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/subtitle/old-town-02.jpg",
+     "psnr": 30.2012,
+     "ssim": 0.9845,
+     "lpips": 0.0208,
+     "mpsnr": 15.52,
+     "ms": 22
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/subtitle/old-town-02.jpg",
+     "psnr": 28.5742,
+     "ssim": 0.984,
+     "lpips": 0.0144,
+     "mpsnr": 13.9,
+     "ms": 438
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/subtitle/old-town-02.jpg",
+     "psnr": 28.6239,
+     "ssim": 0.9842,
+     "lpips": 0.016,
+     "mpsnr": 13.95,
+     "ms": 194
+    }
+   }
+  },
+  {
+   "kind": "watermark",
+   "name": "old-town-02",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/watermark/old-town-02",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/watermark/old-town-02.jpg",
+     "psnr": 33.9918,
+     "ssim": 0.9789,
+     "lpips": 0.0318,
+     "mpsnr": 18.67,
+     "ms": 21
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/watermark/old-town-02.jpg",
+     "psnr": 34.5216,
+     "ssim": 0.9809,
+     "lpips": 0.0096,
+     "mpsnr": 19.2,
+     "ms": 169
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/watermark/old-town-02.jpg",
+     "psnr": 32.2252,
+     "ssim": 0.98,
+     "lpips": 0.0176,
+     "mpsnr": 16.91,
+     "ms": 190
+    }
+   }
+  },
+  {
+   "kind": "holes",
+   "name": "old-town-02",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/holes/old-town-02",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/holes/old-town-02.jpg",
+     "psnr": 28.8717,
+     "ssim": 0.9728,
+     "lpips": 0.0336,
+     "mpsnr": 14.92,
+     "ms": 31
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/holes/old-town-02.jpg",
+     "psnr": 29.2333,
+     "ssim": 0.9741,
+     "lpips": 0.0234,
+     "mpsnr": 15.28,
+     "ms": 166
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/holes/old-town-02.jpg",
+     "psnr": 24.7521,
+     "ssim": 0.9653,
+     "lpips": 0.0326,
+     "mpsnr": 10.8,
+     "ms": 189
+    }
+   }
+  },
+  {
+   "kind": "subtitle",
+   "name": "old-town-03",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/subtitle/old-town-03",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/subtitle/old-town-03.jpg",
+     "psnr": 33.0716,
+     "ssim": 0.9859,
+     "lpips": 0.0292,
+     "mpsnr": 18.19,
+     "ms": 32
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/subtitle/old-town-03.jpg",
+     "psnr": 39.9111,
+     "ssim": 0.9915,
+     "lpips": 0.0089,
+     "mpsnr": 25.03,
+     "ms": 202
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/subtitle/old-town-03.jpg",
+     "psnr": 37.8527,
+     "ssim": 0.991,
+     "lpips": 0.0138,
+     "mpsnr": 22.97,
+     "ms": 215
+    }
+   }
+  },
+  {
+   "kind": "watermark",
+   "name": "old-town-03",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/watermark/old-town-03",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/watermark/old-town-03.jpg",
+     "psnr": 35.2684,
+     "ssim": 0.9893,
+     "lpips": 0.0211,
+     "mpsnr": 20.65,
+     "ms": 27
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/watermark/old-town-03.jpg",
+     "psnr": 36.0921,
+     "ssim": 0.9905,
+     "lpips": 0.0137,
+     "mpsnr": 21.48,
+     "ms": 200
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/watermark/old-town-03.jpg",
+     "psnr": 34.2888,
+     "ssim": 0.988,
+     "lpips": 0.0151,
+     "mpsnr": 19.67,
+     "ms": 196
+    }
+   }
+  },
+  {
+   "kind": "holes",
+   "name": "old-town-03",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/holes/old-town-03",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/holes/old-town-03.jpg",
+     "psnr": 33.7083,
+     "ssim": 0.9817,
+     "lpips": 0.0359,
+     "mpsnr": 21.01,
+     "ms": 36
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/holes/old-town-03.jpg",
+     "psnr": 35.2024,
+     "ssim": 0.9834,
+     "lpips": 0.0175,
+     "mpsnr": 22.5,
+     "ms": 195
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/holes/old-town-03.jpg",
+     "psnr": 21.9029,
+     "ssim": 0.9515,
+     "lpips": 0.0807,
+     "mpsnr": 9.2,
+     "ms": 192
+    }
+   }
+  },
+  {
+   "kind": "subtitle",
+   "name": "receipt-01",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/subtitle/receipt-01",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/subtitle/receipt-01.jpg",
+     "psnr": 29.6937,
+     "ssim": 0.9809,
+     "lpips": 0.0241,
+     "mpsnr": 14.12,
+     "ms": 21
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/subtitle/receipt-01.jpg",
+     "psnr": 31.5488,
+     "ssim": 0.9844,
+     "lpips": 0.0083,
+     "mpsnr": 15.97,
+     "ms": 206
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/subtitle/receipt-01.jpg",
+     "psnr": 29.7037,
+     "ssim": 0.9813,
+     "lpips": 0.0113,
+     "mpsnr": 14.13,
+     "ms": 193
+    }
+   }
+  },
+  {
+   "kind": "watermark",
+   "name": "receipt-01",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/watermark/receipt-01",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/watermark/receipt-01.jpg",
+     "psnr": 43.9029,
+     "ssim": 0.9912,
+     "lpips": 0.0227,
+     "mpsnr": 28.94,
+     "ms": 30
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/watermark/receipt-01.jpg",
+     "psnr": 45.9077,
+     "ssim": 0.9878,
+     "lpips": 0.0047,
+     "mpsnr": 30.94,
+     "ms": 202
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/watermark/receipt-01.jpg",
+     "psnr": 46.9764,
+     "ssim": 0.9897,
+     "lpips": 0.0135,
+     "mpsnr": 32.01,
+     "ms": 190
+    }
+   }
+  },
+  {
+   "kind": "holes",
+   "name": "receipt-01",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/holes/receipt-01",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/holes/receipt-01.jpg",
+     "psnr": 33.1769,
+     "ssim": 0.9854,
+     "lpips": 0.0333,
+     "mpsnr": 19.78,
+     "ms": 31
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/holes/receipt-01.jpg",
+     "psnr": 30.371,
+     "ssim": 0.9786,
+     "lpips": 0.0372,
+     "mpsnr": 16.97,
+     "ms": 203
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/holes/receipt-01.jpg",
+     "psnr": 26.3167,
+     "ssim": 0.9674,
+     "lpips": 0.0598,
+     "mpsnr": 12.92,
+     "ms": 193
+    }
+   }
+  },
+  {
+   "kind": "subtitle",
+   "name": "receipt-02",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/subtitle/receipt-02",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/subtitle/receipt-02.jpg",
+     "psnr": 28.5722,
+     "ssim": 0.9758,
+     "lpips": 0.0326,
+     "mpsnr": 14.57,
+     "ms": 36
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/subtitle/receipt-02.jpg",
+     "psnr": 29.2591,
+     "ssim": 0.979,
+     "lpips": 0.0123,
+     "mpsnr": 15.26,
+     "ms": 205
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/subtitle/receipt-02.jpg",
+     "psnr": 28.387,
+     "ssim": 0.9786,
+     "lpips": 0.0176,
+     "mpsnr": 14.38,
+     "ms": 195
+    }
+   }
+  },
+  {
+   "kind": "watermark",
+   "name": "receipt-02",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/watermark/receipt-02",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/watermark/receipt-02.jpg",
+     "psnr": 33.7022,
+     "ssim": 0.9895,
+     "lpips": 0.0237,
+     "mpsnr": 19.08,
+     "ms": 26
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/watermark/receipt-02.jpg",
+     "psnr": 33.0588,
+     "ssim": 0.9862,
+     "lpips": 0.0154,
+     "mpsnr": 18.44,
+     "ms": 201
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/watermark/receipt-02.jpg",
+     "psnr": 30.8502,
+     "ssim": 0.9866,
+     "lpips": 0.018,
+     "mpsnr": 16.23,
+     "ms": 203
+    }
+   }
+  },
+  {
+   "kind": "holes",
+   "name": "receipt-02",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/holes/receipt-02",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/holes/receipt-02.jpg",
+     "psnr": 37.0653,
+     "ssim": 0.994,
+     "lpips": 0.0254,
+     "mpsnr": 23.4,
+     "ms": 35
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/holes/receipt-02.jpg",
+     "psnr": 41.0146,
+     "ssim": 0.995,
+     "lpips": 0.0097,
+     "mpsnr": 27.35,
+     "ms": 202
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/holes/receipt-02.jpg",
+     "psnr": 23.9203,
+     "ssim": 0.9588,
+     "lpips": 0.0859,
+     "mpsnr": 10.25,
+     "ms": 195
+    }
+   }
+  },
+  {
+   "kind": "subtitle",
+   "name": "receipt-03",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/subtitle/receipt-03",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/subtitle/receipt-03.jpg",
+     "psnr": 30.2549,
+     "ssim": 0.9884,
+     "lpips": 0.0234,
+     "mpsnr": 15.01,
+     "ms": 29
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/subtitle/receipt-03.jpg",
+     "psnr": 30.1559,
+     "ssim": 0.9913,
+     "lpips": 0.0063,
+     "mpsnr": 14.91,
+     "ms": 208
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/subtitle/receipt-03.jpg",
+     "psnr": 30.1728,
+     "ssim": 0.9909,
+     "lpips": 0.0098,
+     "mpsnr": 14.93,
+     "ms": 197
+    }
+   }
+  },
+  {
+   "kind": "watermark",
+   "name": "receipt-03",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/watermark/receipt-03",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/watermark/receipt-03.jpg",
+     "psnr": 26.7635,
+     "ssim": 0.9807,
+     "lpips": 0.0349,
+     "mpsnr": 11.79,
+     "ms": 26
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/watermark/receipt-03.jpg",
+     "psnr": 26.5896,
+     "ssim": 0.9822,
+     "lpips": 0.0108,
+     "mpsnr": 11.62,
+     "ms": 204
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/watermark/receipt-03.jpg",
+     "psnr": 26.525,
+     "ssim": 0.9819,
+     "lpips": 0.0177,
+     "mpsnr": 11.55,
+     "ms": 199
+    }
+   }
+  },
+  {
+   "kind": "holes",
+   "name": "receipt-03",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/holes/receipt-03",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/holes/receipt-03.jpg",
+     "psnr": 45.5702,
+     "ssim": 0.9956,
+     "lpips": 0.0257,
+     "mpsnr": 33.63,
+     "ms": 37
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/holes/receipt-03.jpg",
+     "psnr": 34.1693,
+     "ssim": 0.9792,
+     "lpips": 0.0865,
+     "mpsnr": 22.23,
+     "ms": 203
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/holes/receipt-03.jpg",
+     "psnr": 23.2711,
+     "ssim": 0.9492,
+     "lpips": 0.1166,
+     "mpsnr": 11.33,
+     "ms": 195
+    }
+   }
+  },
+  {
+   "kind": "subtitle",
+   "name": "sign-01",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/subtitle/sign-01",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/subtitle/sign-01.jpg",
+     "psnr": 32.1602,
+     "ssim": 0.9813,
+     "lpips": 0.0283,
+     "mpsnr": 16.84,
+     "ms": 28
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/subtitle/sign-01.jpg",
+     "psnr": 34.1319,
+     "ssim": 0.9836,
+     "lpips": 0.0106,
+     "mpsnr": 18.81,
+     "ms": 199
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/subtitle/sign-01.jpg",
+     "psnr": 34.7015,
+     "ssim": 0.9824,
+     "lpips": 0.0157,
+     "mpsnr": 19.38,
+     "ms": 195
+    }
+   }
+  },
+  {
+   "kind": "watermark",
+   "name": "sign-01",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/watermark/sign-01",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/watermark/sign-01.jpg",
+     "psnr": 28.892,
+     "ssim": 0.9777,
+     "lpips": 0.0364,
+     "mpsnr": 14.28,
+     "ms": 34
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/watermark/sign-01.jpg",
+     "psnr": 36.2093,
+     "ssim": 0.9833,
+     "lpips": 0.0084,
+     "mpsnr": 21.6,
+     "ms": 200
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/watermark/sign-01.jpg",
+     "psnr": 35.6742,
+     "ssim": 0.9817,
+     "lpips": 0.0176,
+     "mpsnr": 21.07,
+     "ms": 201
+    }
+   }
+  },
+  {
+   "kind": "holes",
+   "name": "sign-01",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/holes/sign-01",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/holes/sign-01.jpg",
+     "psnr": 25.9638,
+     "ssim": 0.9551,
+     "lpips": 0.0628,
+     "mpsnr": 14.26,
+     "ms": 49
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/holes/sign-01.jpg",
+     "psnr": 28.5563,
+     "ssim": 0.9637,
+     "lpips": 0.02,
+     "mpsnr": 16.85,
+     "ms": 202
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/holes/sign-01.jpg",
+     "psnr": 23.8617,
+     "ssim": 0.9462,
+     "lpips": 0.0551,
+     "mpsnr": 12.16,
+     "ms": 199
+    }
+   }
+  },
+  {
+   "kind": "subtitle",
+   "name": "sign-02",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/subtitle/sign-02",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/subtitle/sign-02.jpg",
+     "psnr": 38.044,
+     "ssim": 0.9854,
+     "lpips": 0.021,
+     "mpsnr": 23.24,
+     "ms": 19
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/subtitle/sign-02.jpg",
+     "psnr": 39.7235,
+     "ssim": 0.9887,
+     "lpips": 0.0051,
+     "mpsnr": 24.92,
+     "ms": 582
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/subtitle/sign-02.jpg",
+     "psnr": 38.4547,
+     "ssim": 0.9869,
+     "lpips": 0.0083,
+     "mpsnr": 23.65,
+     "ms": 192
+    }
+   }
+  },
+  {
+   "kind": "watermark",
+   "name": "sign-02",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/watermark/sign-02",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/watermark/sign-02.jpg",
+     "psnr": 32.6393,
+     "ssim": 0.9883,
+     "lpips": 0.0213,
+     "mpsnr": 18.32,
+     "ms": 21
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/watermark/sign-02.jpg",
+     "psnr": 37.0028,
+     "ssim": 0.991,
+     "lpips": 0.0139,
+     "mpsnr": 22.68,
+     "ms": 131
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/watermark/sign-02.jpg",
+     "psnr": 34.896,
+     "ssim": 0.9902,
+     "lpips": 0.0141,
+     "mpsnr": 20.57,
+     "ms": 192
+    }
+   }
+  },
+  {
+   "kind": "holes",
+   "name": "sign-02",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/holes/sign-02",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/holes/sign-02.jpg",
+     "psnr": 28.8671,
+     "ssim": 0.9606,
+     "lpips": 0.0603,
+     "mpsnr": 18.83,
+     "ms": 37
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/holes/sign-02.jpg",
+     "psnr": 32.1478,
+     "ssim": 0.9716,
+     "lpips": 0.0249,
+     "mpsnr": 22.11,
+     "ms": 130
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/holes/sign-02.jpg",
+     "psnr": 20.2942,
+     "ssim": 0.9072,
+     "lpips": 0.1057,
+     "mpsnr": 10.26,
+     "ms": 192
+    }
+   }
+  },
+  {
+   "kind": "subtitle",
+   "name": "sign-03",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/subtitle/sign-03",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/subtitle/sign-03.jpg",
+     "psnr": 27.0203,
+     "ssim": 0.9752,
+     "lpips": 0.0369,
+     "mpsnr": 11.83,
+     "ms": 31
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/subtitle/sign-03.jpg",
+     "psnr": 26.1531,
+     "ssim": 0.9785,
+     "lpips": 0.0138,
+     "mpsnr": 10.96,
+     "ms": 203
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/subtitle/sign-03.jpg",
+     "psnr": 26.4064,
+     "ssim": 0.9774,
+     "lpips": 0.0246,
+     "mpsnr": 11.21,
+     "ms": 211
+    }
+   }
+  },
+  {
+   "kind": "watermark",
+   "name": "sign-03",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/watermark/sign-03",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/watermark/sign-03.jpg",
+     "psnr": 29.0779,
+     "ssim": 0.9729,
+     "lpips": 0.0433,
+     "mpsnr": 14.48,
+     "ms": 32
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/watermark/sign-03.jpg",
+     "psnr": 29.214,
+     "ssim": 0.9742,
+     "lpips": 0.0245,
+     "mpsnr": 14.61,
+     "ms": 198
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/watermark/sign-03.jpg",
+     "psnr": 27.4052,
+     "ssim": 0.9729,
+     "lpips": 0.0322,
+     "mpsnr": 12.8,
+     "ms": 201
+    }
+   }
+  },
+  {
+   "kind": "holes",
+   "name": "sign-03",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/holes/sign-03",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/holes/sign-03.jpg",
+     "psnr": 26.6342,
+     "ssim": 0.9709,
+     "lpips": 0.0448,
+     "mpsnr": 13.07,
+     "ms": 34
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/holes/sign-03.jpg",
+     "psnr": 25.8311,
+     "ssim": 0.9772,
+     "lpips": 0.0125,
+     "mpsnr": 12.27,
+     "ms": 206
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/holes/sign-03.jpg",
+     "psnr": 23.2249,
+     "ssim": 0.9589,
+     "lpips": 0.0465,
+     "mpsnr": 9.66,
+     "ms": 206
+    }
+   }
+  },
+  {
+   "kind": "subtitle",
+   "name": "tourists-01",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/subtitle/tourists-01",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/subtitle/tourists-01.jpg",
+     "psnr": 33.4973,
+     "ssim": 0.9846,
+     "lpips": 0.0236,
+     "mpsnr": 18.56,
+     "ms": 30
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/subtitle/tourists-01.jpg",
+     "psnr": 33.6598,
+     "ssim": 0.9851,
+     "lpips": 0.0142,
+     "mpsnr": 18.72,
+     "ms": 247
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/subtitle/tourists-01.jpg",
+     "psnr": 33.6929,
+     "ssim": 0.9856,
+     "lpips": 0.0187,
+     "mpsnr": 18.76,
+     "ms": 201
+    }
+   }
+  },
+  {
+   "kind": "watermark",
+   "name": "tourists-01",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/watermark/tourists-01",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/watermark/tourists-01.jpg",
+     "psnr": 29.4367,
+     "ssim": 0.9752,
+     "lpips": 0.0305,
+     "mpsnr": 14.59,
+     "ms": 29
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/watermark/tourists-01.jpg",
+     "psnr": 31.3801,
+     "ssim": 0.9804,
+     "lpips": 0.0143,
+     "mpsnr": 16.54,
+     "ms": 202
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/watermark/tourists-01.jpg",
+     "psnr": 27.4658,
+     "ssim": 0.9784,
+     "lpips": 0.0198,
+     "mpsnr": 12.62,
+     "ms": 196
+    }
+   }
+  },
+  {
+   "kind": "holes",
+   "name": "tourists-01",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/holes/tourists-01",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/holes/tourists-01.jpg",
+     "psnr": 28.0727,
+     "ssim": 0.9562,
+     "lpips": 0.0695,
+     "mpsnr": 18.05,
+     "ms": 57
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/holes/tourists-01.jpg",
+     "psnr": 27.9074,
+     "ssim": 0.9546,
+     "lpips": 0.0426,
+     "mpsnr": 17.89,
+     "ms": 199
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/holes/tourists-01.jpg",
+     "psnr": 22.7859,
+     "ssim": 0.9338,
+     "lpips": 0.097,
+     "mpsnr": 12.77,
+     "ms": 203
+    }
+   }
+  },
+  {
+   "kind": "subtitle",
+   "name": "tourists-02",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/subtitle/tourists-02",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/subtitle/tourists-02.jpg",
+     "psnr": 28.4219,
+     "ssim": 0.9724,
+     "lpips": 0.0371,
+     "mpsnr": 13.54,
+     "ms": 31
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/subtitle/tourists-02.jpg",
+     "psnr": 28.2,
+     "ssim": 0.9723,
+     "lpips": 0.0174,
+     "mpsnr": 13.32,
+     "ms": 203
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/subtitle/tourists-02.jpg",
+     "psnr": 27.8372,
+     "ssim": 0.9723,
+     "lpips": 0.0226,
+     "mpsnr": 12.96,
+     "ms": 199
+    }
+   }
+  },
+  {
+   "kind": "watermark",
+   "name": "tourists-02",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/watermark/tourists-02",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/watermark/tourists-02.jpg",
+     "psnr": 29.6215,
+     "ssim": 0.9723,
+     "lpips": 0.0365,
+     "mpsnr": 14.99,
+     "ms": 31
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/watermark/tourists-02.jpg",
+     "psnr": 29.9823,
+     "ssim": 0.972,
+     "lpips": 0.0182,
+     "mpsnr": 15.35,
+     "ms": 199
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/watermark/tourists-02.jpg",
+     "psnr": 29.0716,
+     "ssim": 0.9719,
+     "lpips": 0.0234,
+     "mpsnr": 14.44,
+     "ms": 198
+    }
+   }
+  },
+  {
+   "kind": "holes",
+   "name": "tourists-02",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/holes/tourists-02",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/holes/tourists-02.jpg",
+     "psnr": 28.3628,
+     "ssim": 0.9556,
+     "lpips": 0.0713,
+     "mpsnr": 15.71,
+     "ms": 43
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/holes/tourists-02.jpg",
+     "psnr": 27.8796,
+     "ssim": 0.9557,
+     "lpips": 0.036,
+     "mpsnr": 15.22,
+     "ms": 203
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/holes/tourists-02.jpg",
+     "psnr": 23.1505,
+     "ssim": 0.9497,
+     "lpips": 0.0531,
+     "mpsnr": 10.49,
+     "ms": 198
+    }
+   }
+  },
+  {
+   "kind": "subtitle",
+   "name": "tourists-03",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/subtitle/tourists-03",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/subtitle/tourists-03.jpg",
+     "psnr": 24.826,
+     "ssim": 0.9632,
+     "lpips": 0.0501,
+     "mpsnr": 12.84,
+     "ms": 32
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/subtitle/tourists-03.jpg",
+     "psnr": 28.2648,
+     "ssim": 0.9683,
+     "lpips": 0.0218,
+     "mpsnr": 16.28,
+     "ms": 462
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/subtitle/tourists-03.jpg",
+     "psnr": 26.8123,
+     "ssim": 0.9679,
+     "lpips": 0.0279,
+     "mpsnr": 14.83,
+     "ms": 197
+    }
+   }
+  },
+  {
+   "kind": "watermark",
+   "name": "tourists-03",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/watermark/tourists-03",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/watermark/tourists-03.jpg",
+     "psnr": 27.9308,
+     "ssim": 0.9722,
+     "lpips": 0.0344,
+     "mpsnr": 13.76,
+     "ms": 26
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/watermark/tourists-03.jpg",
+     "psnr": 30.0221,
+     "ssim": 0.9791,
+     "lpips": 0.0145,
+     "mpsnr": 15.85,
+     "ms": 158
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/watermark/tourists-03.jpg",
+     "psnr": 28.2603,
+     "ssim": 0.9756,
+     "lpips": 0.0182,
+     "mpsnr": 14.09,
+     "ms": 197
+    }
+   }
+  },
+  {
+   "kind": "holes",
+   "name": "tourists-03",
+   "dir": ".temp/tasks/ai-image/files/editing/samples/erase/holes/tourists-03",
+   "outputs": {
+    "opencv": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/opencv/holes/tourists-03.jpg",
+     "psnr": 24.5847,
+     "ssim": 0.958,
+     "lpips": 0.0463,
+     "mpsnr": 14.51,
+     "ms": 49
+    },
+    "lama": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/lama/holes/tourists-03.jpg",
+     "psnr": 25.8766,
+     "ssim": 0.9637,
+     "lpips": 0.0188,
+     "mpsnr": 15.81,
+     "ms": 165
+    },
+    "mat": {
+     "image": ".temp/tasks/ai-image/files/editing/results/erase/mat/holes/tourists-03.jpg",
+     "psnr": 20.0797,
+     "ssim": 0.9228,
+     "lpips": 0.1104,
+     "mpsnr": 10.01,
+     "ms": 201
+    }
+   }
+  }
+ ]
+}

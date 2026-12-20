@@ -1,0 +1,988 @@
+{
+ "methods": {
+  "gray": {
+   "psnr": 23.7941,
+   "ssim": 1.0,
+   "lpips": 0.1661,
+   "colorfulness": 0.0,
+   "ms": 0.0
+  },
+  "ddcolor": {
+   "psnr": 23.4791,
+   "ssim": 0.9947,
+   "lpips": 0.1537,
+   "colorfulness": 40.452,
+   "ms": 215.6333
+  },
+  "ddcolor-tiny": {
+   "psnr": 23.5756,
+   "ssim": 0.9958,
+   "lpips": 0.148,
+   "colorfulness": 36.059,
+   "ms": 39.3333
+  }
+ },
+ "cases": [
+  {
+   "name": "food-01",
+   "input": ".temp/tasks/ai-image/files/editing/results/colorize/food-01/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/food-01/clean.png",
+   "truth_colorfulness": 45.11,
+   "outputs": {
+    "gray": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/food-01/gray.jpg",
+     "psnr": 22.4449,
+     "ssim": 1.0,
+     "lpips": 0.1535,
+     "colorfulness": 0.0,
+     "ms": 0
+    },
+    "ddcolor": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/food-01/ddcolor.jpg",
+     "psnr": 22.4978,
+     "ssim": 0.9978,
+     "lpips": 0.1447,
+     "colorfulness": 42.58,
+     "ms": 5259
+    },
+    "ddcolor-tiny": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/food-01/ddcolor-tiny.jpg",
+     "psnr": 22.513,
+     "ssim": 0.9978,
+     "lpips": 0.1502,
+     "colorfulness": 38.33,
+     "ms": 498
+    }
+   }
+  },
+  {
+   "name": "food-02",
+   "input": ".temp/tasks/ai-image/files/editing/results/colorize/food-02/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/food-02/clean.png",
+   "truth_colorfulness": 33.96,
+   "outputs": {
+    "gray": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/food-02/gray.jpg",
+     "psnr": 23.7146,
+     "ssim": 1.0,
+     "lpips": 0.1075,
+     "colorfulness": 0.0,
+     "ms": 0
+    },
+    "ddcolor": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/food-02/ddcolor.jpg",
+     "psnr": 24.8396,
+     "ssim": 0.998,
+     "lpips": 0.1133,
+     "colorfulness": 44.59,
+     "ms": 54
+    },
+    "ddcolor-tiny": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/food-02/ddcolor-tiny.jpg",
+     "psnr": 21.2463,
+     "ssim": 0.9976,
+     "lpips": 0.1301,
+     "colorfulness": 48.4,
+     "ms": 23
+    }
+   }
+  },
+  {
+   "name": "food-03",
+   "input": ".temp/tasks/ai-image/files/editing/results/colorize/food-03/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/food-03/clean.png",
+   "truth_colorfulness": 66.24,
+   "outputs": {
+    "gray": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/food-03/gray.jpg",
+     "psnr": 18.7778,
+     "ssim": 1.0,
+     "lpips": 0.2213,
+     "colorfulness": 0.0,
+     "ms": 0
+    },
+    "ddcolor": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/food-03/ddcolor.jpg",
+     "psnr": 21.7488,
+     "ssim": 0.9975,
+     "lpips": 0.1583,
+     "colorfulness": 46.36,
+     "ms": 60
+    },
+    "ddcolor-tiny": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/food-03/ddcolor-tiny.jpg",
+     "psnr": 21.0818,
+     "ssim": 0.9975,
+     "lpips": 0.183,
+     "colorfulness": 45.89,
+     "ms": 20
+    }
+   }
+  },
+  {
+   "name": "hotel-01",
+   "input": ".temp/tasks/ai-image/files/editing/results/colorize/hotel-01/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/hotel-01/clean.png",
+   "truth_colorfulness": 17.66,
+   "outputs": {
+    "gray": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/hotel-01/gray.jpg",
+     "psnr": 29.9454,
+     "ssim": 1.0,
+     "lpips": 0.1079,
+     "colorfulness": 0.0,
+     "ms": 0
+    },
+    "ddcolor": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/hotel-01/ddcolor.jpg",
+     "psnr": 28.2785,
+     "ssim": 0.9978,
+     "lpips": 0.1229,
+     "colorfulness": 25.51,
+     "ms": 34
+    },
+    "ddcolor-tiny": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/hotel-01/ddcolor-tiny.jpg",
+     "psnr": 27.3617,
+     "ssim": 0.9962,
+     "lpips": 0.1485,
+     "colorfulness": 24.46,
+     "ms": 22
+    }
+   }
+  },
+  {
+   "name": "hotel-02",
+   "input": ".temp/tasks/ai-image/files/editing/results/colorize/hotel-02/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/hotel-02/clean.png",
+   "truth_colorfulness": 13.56,
+   "outputs": {
+    "gray": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/hotel-02/gray.jpg",
+     "psnr": 28.2263,
+     "ssim": 1.0,
+     "lpips": 0.0956,
+     "colorfulness": 0.0,
+     "ms": 0
+    },
+    "ddcolor": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/hotel-02/ddcolor.jpg",
+     "psnr": 29.5648,
+     "ssim": 0.9983,
+     "lpips": 0.1526,
+     "colorfulness": 22.59,
+     "ms": 49
+    },
+    "ddcolor-tiny": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/hotel-02/ddcolor-tiny.jpg",
+     "psnr": 30.2683,
+     "ssim": 0.9986,
+     "lpips": 0.1268,
+     "colorfulness": 20.07,
+     "ms": 20
+    }
+   }
+  },
+  {
+   "name": "hotel-03",
+   "input": ".temp/tasks/ai-image/files/editing/results/colorize/hotel-03/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/hotel-03/clean.png",
+   "truth_colorfulness": 39.98,
+   "outputs": {
+    "gray": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/hotel-03/gray.jpg",
+     "psnr": 23.3122,
+     "ssim": 1.0,
+     "lpips": 0.131,
+     "colorfulness": 0.0,
+     "ms": 0
+    },
+    "ddcolor": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/hotel-03/ddcolor.jpg",
+     "psnr": 23.9284,
+     "ssim": 0.9985,
+     "lpips": 0.1217,
+     "colorfulness": 24.79,
+     "ms": 31
+    },
+    "ddcolor-tiny": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/hotel-03/ddcolor-tiny.jpg",
+     "psnr": 23.3161,
+     "ssim": 0.9983,
+     "lpips": 0.1279,
+     "colorfulness": 20.33,
+     "ms": 20
+    }
+   }
+  },
+  {
+   "name": "lake-01",
+   "input": ".temp/tasks/ai-image/files/editing/results/colorize/lake-01/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/lake-01/clean.png",
+   "truth_colorfulness": 17.09,
+   "outputs": {
+    "gray": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/lake-01/gray.jpg",
+     "psnr": 30.527,
+     "ssim": 1.0,
+     "lpips": 0.0831,
+     "colorfulness": 0.0,
+     "ms": 0
+    },
+    "ddcolor": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/lake-01/ddcolor.jpg",
+     "psnr": 26.3444,
+     "ssim": 0.999,
+     "lpips": 0.0724,
+     "colorfulness": 26.59,
+     "ms": 33
+    },
+    "ddcolor-tiny": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/lake-01/ddcolor-tiny.jpg",
+     "psnr": 25.3131,
+     "ssim": 0.9992,
+     "lpips": 0.0771,
+     "colorfulness": 25.26,
+     "ms": 37
+    }
+   }
+  },
+  {
+   "name": "lake-02",
+   "input": ".temp/tasks/ai-image/files/editing/results/colorize/lake-02/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/lake-02/clean.png",
+   "truth_colorfulness": 49.78,
+   "outputs": {
+    "gray": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/lake-02/gray.jpg",
+     "psnr": 20.5116,
+     "ssim": 1.0,
+     "lpips": 0.1867,
+     "colorfulness": 0.0,
+     "ms": 0
+    },
+    "ddcolor": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/lake-02/ddcolor.jpg",
+     "psnr": 31.0503,
+     "ssim": 0.9985,
+     "lpips": 0.0456,
+     "colorfulness": 49.76,
+     "ms": 32
+    },
+    "ddcolor-tiny": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/lake-02/ddcolor-tiny.jpg",
+     "psnr": 29.6896,
+     "ssim": 0.9984,
+     "lpips": 0.0649,
+     "colorfulness": 52.09,
+     "ms": 22
+    }
+   }
+  },
+  {
+   "name": "lake-03",
+   "input": ".temp/tasks/ai-image/files/editing/results/colorize/lake-03/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/lake-03/clean.png",
+   "truth_colorfulness": 29.3,
+   "outputs": {
+    "gray": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/lake-03/gray.jpg",
+     "psnr": 25.189,
+     "ssim": 1.0,
+     "lpips": 0.1973,
+     "colorfulness": 0.0,
+     "ms": 0
+    },
+    "ddcolor": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/lake-03/ddcolor.jpg",
+     "psnr": 25.8849,
+     "ssim": 0.9964,
+     "lpips": 0.0976,
+     "colorfulness": 30.15,
+     "ms": 32
+    },
+    "ddcolor-tiny": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/lake-03/ddcolor-tiny.jpg",
+     "psnr": 22.8608,
+     "ssim": 0.9962,
+     "lpips": 0.1163,
+     "colorfulness": 37.4,
+     "ms": 23
+    }
+   }
+  },
+  {
+   "name": "map-01",
+   "input": ".temp/tasks/ai-image/files/editing/results/colorize/map-01/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/map-01/clean.png",
+   "truth_colorfulness": 28.4,
+   "outputs": {
+    "gray": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/map-01/gray.jpg",
+     "psnr": 26.461,
+     "ssim": 1.0,
+     "lpips": 0.0929,
+     "colorfulness": 0.0,
+     "ms": 0
+    },
+    "ddcolor": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/map-01/ddcolor.jpg",
+     "psnr": 23.1367,
+     "ssim": 0.9814,
+     "lpips": 0.0933,
+     "colorfulness": 53.68,
+     "ms": 34
+    },
+    "ddcolor-tiny": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/map-01/ddcolor-tiny.jpg",
+     "psnr": 25.8929,
+     "ssim": 0.9942,
+     "lpips": 0.0811,
+     "colorfulness": 28.94,
+     "ms": 23
+    }
+   }
+  },
+  {
+   "name": "map-02",
+   "input": ".temp/tasks/ai-image/files/editing/results/colorize/map-02/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/map-02/clean.png",
+   "truth_colorfulness": 39.99,
+   "outputs": {
+    "gray": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/map-02/gray.jpg",
+     "psnr": 22.899,
+     "ssim": 1.0,
+     "lpips": 0.1778,
+     "colorfulness": 0.0,
+     "ms": 0
+    },
+    "ddcolor": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/map-02/ddcolor.jpg",
+     "psnr": 22.7718,
+     "ssim": 0.9955,
+     "lpips": 0.1486,
+     "colorfulness": 38.81,
+     "ms": 33
+    },
+    "ddcolor-tiny": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/map-02/ddcolor-tiny.jpg",
+     "psnr": 23.3893,
+     "ssim": 0.999,
+     "lpips": 0.1474,
+     "colorfulness": 17.67,
+     "ms": 23
+    }
+   }
+  },
+  {
+   "name": "map-03",
+   "input": ".temp/tasks/ai-image/files/editing/results/colorize/map-03/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/map-03/clean.png",
+   "truth_colorfulness": 47.21,
+   "outputs": {
+    "gray": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/map-03/gray.jpg",
+     "psnr": 15.7351,
+     "ssim": 1.0,
+     "lpips": 0.1938,
+     "colorfulness": 0.0,
+     "ms": 0
+    },
+    "ddcolor": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/map-03/ddcolor.jpg",
+     "psnr": 12.9181,
+     "ssim": 0.9991,
+     "lpips": 0.3061,
+     "colorfulness": 21.48,
+     "ms": 59
+    },
+    "ddcolor-tiny": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/map-03/ddcolor-tiny.jpg",
+     "psnr": 12.7855,
+     "ssim": 0.9993,
+     "lpips": 0.2997,
+     "colorfulness": 20.05,
+     "ms": 23
+    }
+   }
+  },
+  {
+   "name": "menu-01",
+   "input": ".temp/tasks/ai-image/files/editing/results/colorize/menu-01/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/menu-01/clean.png",
+   "truth_colorfulness": 38.68,
+   "outputs": {
+    "gray": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/menu-01/gray.jpg",
+     "psnr": 23.415,
+     "ssim": 1.0,
+     "lpips": 0.1285,
+     "colorfulness": 0.0,
+     "ms": 0
+    },
+    "ddcolor": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/menu-01/ddcolor.jpg",
+     "psnr": 25.3874,
+     "ssim": 0.9972,
+     "lpips": 0.0957,
+     "colorfulness": 34.34,
+     "ms": 34
+    },
+    "ddcolor-tiny": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/menu-01/ddcolor-tiny.jpg",
+     "psnr": 24.9293,
+     "ssim": 0.9984,
+     "lpips": 0.1013,
+     "colorfulness": 31.04,
+     "ms": 24
+    }
+   }
+  },
+  {
+   "name": "menu-02",
+   "input": ".temp/tasks/ai-image/files/editing/results/colorize/menu-02/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/menu-02/clean.png",
+   "truth_colorfulness": 12.54,
+   "outputs": {
+    "gray": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/menu-02/gray.jpg",
+     "psnr": 31.0473,
+     "ssim": 1.0,
+     "lpips": 0.0719,
+     "colorfulness": 0.0,
+     "ms": 0
+    },
+    "ddcolor": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/menu-02/ddcolor.jpg",
+     "psnr": 16.9729,
+     "ssim": 0.9967,
+     "lpips": 0.3098,
+     "colorfulness": 34.24,
+     "ms": 55
+    },
+    "ddcolor-tiny": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/menu-02/ddcolor-tiny.jpg",
+     "psnr": 23.3226,
+     "ssim": 0.9968,
+     "lpips": 0.1802,
+     "colorfulness": 17.55,
+     "ms": 21
+    }
+   }
+  },
+  {
+   "name": "menu-03",
+   "input": ".temp/tasks/ai-image/files/editing/results/colorize/menu-03/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/menu-03/clean.png",
+   "truth_colorfulness": 72.79,
+   "outputs": {
+    "gray": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/menu-03/gray.jpg",
+     "psnr": 18.4597,
+     "ssim": 1.0,
+     "lpips": 0.2672,
+     "colorfulness": 0.0,
+     "ms": 0
+    },
+    "ddcolor": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/menu-03/ddcolor.jpg",
+     "psnr": 20.5761,
+     "ssim": 0.9895,
+     "lpips": 0.2362,
+     "colorfulness": 45.8,
+     "ms": 32
+    },
+    "ddcolor-tiny": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/menu-03/ddcolor-tiny.jpg",
+     "psnr": 19.721,
+     "ssim": 0.9929,
+     "lpips": 0.2513,
+     "colorfulness": 40.84,
+     "ms": 21
+    }
+   }
+  },
+  {
+   "name": "night-01",
+   "input": ".temp/tasks/ai-image/files/editing/results/colorize/night-01/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/night-01/clean.png",
+   "truth_colorfulness": 51.31,
+   "outputs": {
+    "gray": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/night-01/gray.jpg",
+     "psnr": 21.1324,
+     "ssim": 1.0,
+     "lpips": 0.2259,
+     "colorfulness": 0.0,
+     "ms": 0
+    },
+    "ddcolor": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/night-01/ddcolor.jpg",
+     "psnr": 26.7879,
+     "ssim": 0.9733,
+     "lpips": 0.1546,
+     "colorfulness": 54.14,
+     "ms": 32
+    },
+    "ddcolor-tiny": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/night-01/ddcolor-tiny.jpg",
+     "psnr": 27.3889,
+     "ssim": 0.9801,
+     "lpips": 0.1379,
+     "colorfulness": 48.88,
+     "ms": 21
+    }
+   }
+  },
+  {
+   "name": "night-02",
+   "input": ".temp/tasks/ai-image/files/editing/results/colorize/night-02/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/night-02/clean.png",
+   "truth_colorfulness": 29.84,
+   "outputs": {
+    "gray": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/night-02/gray.jpg",
+     "psnr": 25.9522,
+     "ssim": 1.0,
+     "lpips": 0.1385,
+     "colorfulness": 0.0,
+     "ms": 0
+    },
+    "ddcolor": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/night-02/ddcolor.jpg",
+     "psnr": 23.7735,
+     "ssim": 0.977,
+     "lpips": 0.1554,
+     "colorfulness": 40.66,
+     "ms": 64
+    },
+    "ddcolor-tiny": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/night-02/ddcolor-tiny.jpg",
+     "psnr": 23.5622,
+     "ssim": 0.9783,
+     "lpips": 0.1585,
+     "colorfulness": 40.82,
+     "ms": 22
+    }
+   }
+  },
+  {
+   "name": "night-03",
+   "input": ".temp/tasks/ai-image/files/editing/results/colorize/night-03/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/night-03/clean.png",
+   "truth_colorfulness": 87.27,
+   "outputs": {
+    "gray": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/night-03/gray.jpg",
+     "psnr": 15.7474,
+     "ssim": 1.0,
+     "lpips": 0.237,
+     "colorfulness": 0.0,
+     "ms": 0
+    },
+    "ddcolor": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/night-03/ddcolor.jpg",
+     "psnr": 19.46,
+     "ssim": 0.9909,
+     "lpips": 0.136,
+     "colorfulness": 71.4,
+     "ms": 31
+    },
+    "ddcolor-tiny": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/night-03/ddcolor-tiny.jpg",
+     "psnr": 17.9566,
+     "ssim": 0.9929,
+     "lpips": 0.1818,
+     "colorfulness": 50.32,
+     "ms": 22
+    }
+   }
+  },
+  {
+   "name": "old-town-01",
+   "input": ".temp/tasks/ai-image/files/editing/results/colorize/old-town-01/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/old-town-01/clean.png",
+   "truth_colorfulness": 35.18,
+   "outputs": {
+    "gray": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/old-town-01/gray.jpg",
+     "psnr": 24.2498,
+     "ssim": 1.0,
+     "lpips": 0.1727,
+     "colorfulness": 0.0,
+     "ms": 0
+    },
+    "ddcolor": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/old-town-01/ddcolor.jpg",
+     "psnr": 25.4144,
+     "ssim": 0.9974,
+     "lpips": 0.129,
+     "colorfulness": 34.91,
+     "ms": 32
+    },
+    "ddcolor-tiny": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/old-town-01/ddcolor-tiny.jpg",
+     "psnr": 24.5806,
+     "ssim": 0.9971,
+     "lpips": 0.142,
+     "colorfulness": 42.3,
+     "ms": 22
+    }
+   }
+  },
+  {
+   "name": "old-town-02",
+   "input": ".temp/tasks/ai-image/files/editing/results/colorize/old-town-02/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/old-town-02/clean.png",
+   "truth_colorfulness": 35.13,
+   "outputs": {
+    "gray": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/old-town-02/gray.jpg",
+     "psnr": 23.5053,
+     "ssim": 1.0,
+     "lpips": 0.2527,
+     "colorfulness": 0.0,
+     "ms": 0
+    },
+    "ddcolor": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/old-town-02/ddcolor.jpg",
+     "psnr": 26.558,
+     "ssim": 0.9975,
+     "lpips": 0.118,
+     "colorfulness": 31.35,
+     "ms": 59
+    },
+    "ddcolor-tiny": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/old-town-02/ddcolor-tiny.jpg",
+     "psnr": 25.6631,
+     "ssim": 0.9971,
+     "lpips": 0.1243,
+     "colorfulness": 27.08,
+     "ms": 23
+    }
+   }
+  },
+  {
+   "name": "old-town-03",
+   "input": ".temp/tasks/ai-image/files/editing/results/colorize/old-town-03/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/old-town-03/clean.png",
+   "truth_colorfulness": 79.28,
+   "outputs": {
+    "gray": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/old-town-03/gray.jpg",
+     "psnr": 14.2006,
+     "ssim": 1.0,
+     "lpips": 0.4035,
+     "colorfulness": 0.0,
+     "ms": 0
+    },
+    "ddcolor": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/old-town-03/ddcolor.jpg",
+     "psnr": 16.0924,
+     "ssim": 0.9982,
+     "lpips": 0.2872,
+     "colorfulness": 43.22,
+     "ms": 35
+    },
+    "ddcolor-tiny": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/old-town-03/ddcolor-tiny.jpg",
+     "psnr": 15.796,
+     "ssim": 0.9983,
+     "lpips": 0.2878,
+     "colorfulness": 38.78,
+     "ms": 23
+    }
+   }
+  },
+  {
+   "name": "receipt-01",
+   "input": ".temp/tasks/ai-image/files/editing/results/colorize/receipt-01/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/receipt-01/clean.png",
+   "truth_colorfulness": 23.89,
+   "outputs": {
+    "gray": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/receipt-01/gray.jpg",
+     "psnr": 24.1011,
+     "ssim": 1.0,
+     "lpips": 0.1285,
+     "colorfulness": 0.0,
+     "ms": 0
+    },
+    "ddcolor": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/receipt-01/ddcolor.jpg",
+     "psnr": 26.9319,
+     "ssim": 0.9989,
+     "lpips": 0.1491,
+     "colorfulness": 28.18,
+     "ms": 54
+    },
+    "ddcolor-tiny": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/receipt-01/ddcolor-tiny.jpg",
+     "psnr": 25.8408,
+     "ssim": 0.9993,
+     "lpips": 0.1141,
+     "colorfulness": 27.11,
+     "ms": 23
+    }
+   }
+  },
+  {
+   "name": "receipt-02",
+   "input": ".temp/tasks/ai-image/files/editing/results/colorize/receipt-02/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/receipt-02/clean.png",
+   "truth_colorfulness": 18.63,
+   "outputs": {
+    "gray": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/receipt-02/gray.jpg",
+     "psnr": 29.7964,
+     "ssim": 1.0,
+     "lpips": 0.1126,
+     "colorfulness": 0.0,
+     "ms": 0
+    },
+    "ddcolor": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/receipt-02/ddcolor.jpg",
+     "psnr": 16.5147,
+     "ssim": 0.995,
+     "lpips": 0.3524,
+     "colorfulness": 83.92,
+     "ms": 34
+    },
+    "ddcolor-tiny": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/receipt-02/ddcolor-tiny.jpg",
+     "psnr": 23.7955,
+     "ssim": 0.9982,
+     "lpips": 0.1912,
+     "colorfulness": 28.84,
+     "ms": 24
+    }
+   }
+  },
+  {
+   "name": "receipt-03",
+   "input": ".temp/tasks/ai-image/files/editing/results/colorize/receipt-03/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/receipt-03/clean.png",
+   "truth_colorfulness": 11.94,
+   "outputs": {
+    "gray": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/receipt-03/gray.jpg",
+     "psnr": 33.9264,
+     "ssim": 1.0,
+     "lpips": 0.0597,
+     "colorfulness": 0.0,
+     "ms": 0
+    },
+    "ddcolor": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/receipt-03/ddcolor.jpg",
+     "psnr": 26.2296,
+     "ssim": 0.9987,
+     "lpips": 0.1182,
+     "colorfulness": 20.19,
+     "ms": 32
+    },
+    "ddcolor-tiny": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/receipt-03/ddcolor-tiny.jpg",
+     "psnr": 33.5947,
+     "ssim": 1.0,
+     "lpips": 0.0552,
+     "colorfulness": 1.78,
+     "ms": 22
+    }
+   }
+  },
+  {
+   "name": "sign-01",
+   "input": ".temp/tasks/ai-image/files/editing/results/colorize/sign-01/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/sign-01/clean.png",
+   "truth_colorfulness": 45.06,
+   "outputs": {
+    "gray": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/sign-01/gray.jpg",
+     "psnr": 20.9566,
+     "ssim": 1.0,
+     "lpips": 0.1533,
+     "colorfulness": 0.0,
+     "ms": 0
+    },
+    "ddcolor": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/sign-01/ddcolor.jpg",
+     "psnr": 24.4283,
+     "ssim": 0.9978,
+     "lpips": 0.0794,
+     "colorfulness": 54.07,
+     "ms": 33
+    },
+    "ddcolor-tiny": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/sign-01/ddcolor-tiny.jpg",
+     "psnr": 21.1568,
+     "ssim": 0.9972,
+     "lpips": 0.1148,
+     "colorfulness": 67.48,
+     "ms": 22
+    }
+   }
+  },
+  {
+   "name": "sign-02",
+   "input": ".temp/tasks/ai-image/files/editing/results/colorize/sign-02/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/sign-02/clean.png",
+   "truth_colorfulness": 45.25,
+   "outputs": {
+    "gray": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/sign-02/gray.jpg",
+     "psnr": 21.8727,
+     "ssim": 1.0,
+     "lpips": 0.2269,
+     "colorfulness": 0.0,
+     "ms": 0
+    },
+    "ddcolor": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/sign-02/ddcolor.jpg",
+     "psnr": 21.335,
+     "ssim": 0.9966,
+     "lpips": 0.199,
+     "colorfulness": 27.29,
+     "ms": 53
+    },
+    "ddcolor-tiny": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/sign-02/ddcolor-tiny.jpg",
+     "psnr": 20.9901,
+     "ssim": 0.9957,
+     "lpips": 0.1861,
+     "colorfulness": 45.22,
+     "ms": 20
+    }
+   }
+  },
+  {
+   "name": "sign-03",
+   "input": ".temp/tasks/ai-image/files/editing/results/colorize/sign-03/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/sign-03/clean.png",
+   "truth_colorfulness": 43.86,
+   "outputs": {
+    "gray": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/sign-03/gray.jpg",
+     "psnr": 22.1012,
+     "ssim": 1.0,
+     "lpips": 0.1812,
+     "colorfulness": 0.0,
+     "ms": 0
+    },
+    "ddcolor": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/sign-03/ddcolor.jpg",
+     "psnr": 23.6155,
+     "ssim": 0.9932,
+     "lpips": 0.1035,
+     "colorfulness": 43.19,
+     "ms": 38
+    },
+    "ddcolor-tiny": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/sign-03/ddcolor-tiny.jpg",
+     "psnr": 22.7452,
+     "ssim": 0.9946,
+     "lpips": 0.127,
+     "colorfulness": 48.33,
+     "ms": 30
+    }
+   }
+  },
+  {
+   "name": "tourists-01",
+   "input": ".temp/tasks/ai-image/files/editing/results/colorize/tourists-01/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/tourists-01/clean.png",
+   "truth_colorfulness": 40.39,
+   "outputs": {
+    "gray": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/tourists-01/gray.jpg",
+     "psnr": 23.102,
+     "ssim": 1.0,
+     "lpips": 0.152,
+     "colorfulness": 0.0,
+     "ms": 0
+    },
+    "ddcolor": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/tourists-01/ddcolor.jpg",
+     "psnr": 20.6056,
+     "ssim": 0.9897,
+     "lpips": 0.1401,
+     "colorfulness": 81.07,
+     "ms": 53
+    },
+    "ddcolor-tiny": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/tourists-01/ddcolor-tiny.jpg",
+     "psnr": 19.7758,
+     "ssim": 0.9898,
+     "lpips": 0.1387,
+     "colorfulness": 86.54,
+     "ms": 43
+    }
+   }
+  },
+  {
+   "name": "tourists-02",
+   "input": ".temp/tasks/ai-image/files/editing/results/colorize/tourists-02/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/tourists-02/clean.png",
+   "truth_colorfulness": 18.32,
+   "outputs": {
+    "gray": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/tourists-02/gray.jpg",
+     "psnr": 29.6773,
+     "ssim": 1.0,
+     "lpips": 0.1693,
+     "colorfulness": 0.0,
+     "ms": 0
+    },
+    "ddcolor": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/tourists-02/ddcolor.jpg",
+     "psnr": 26.9555,
+     "ssim": 0.9993,
+     "lpips": 0.1461,
+     "colorfulness": 21.63,
+     "ms": 33
+    },
+    "ddcolor-tiny": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/tourists-02/ddcolor-tiny.jpg",
+     "psnr": 26.7103,
+     "ssim": 0.9992,
+     "lpips": 0.1718,
+     "colorfulness": 19.3,
+     "ms": 22
+    }
+   }
+  },
+  {
+   "name": "tourists-03",
+   "input": ".temp/tasks/ai-image/files/editing/results/colorize/tourists-03/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/tourists-03/clean.png",
+   "truth_colorfulness": 42.97,
+   "outputs": {
+    "gray": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/tourists-03/gray.jpg",
+     "psnr": 22.8351,
+     "ssim": 1.0,
+     "lpips": 0.1542,
+     "colorfulness": 0.0,
+     "ms": 0
+    },
+    "ddcolor": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/tourists-03/ddcolor.jpg",
+     "psnr": 23.7695,
+     "ssim": 0.9975,
+     "lpips": 0.1251,
+     "colorfulness": 37.07,
+     "ms": 55
+    },
+    "ddcolor-tiny": {
+     "image": ".temp/tasks/ai-image/files/editing/results/colorize/tourists-03/ddcolor-tiny.jpg",
+     "psnr": 24.0194,
+     "ssim": 0.9969,
+     "lpips": 0.1225,
+     "colorfulness": 40.67,
+     "ms": 21
+    }
+   }
+  }
+ ],
+ "truth_colorfulness": 38.69
+}

@@ -1,0 +1,152 @@
+{
+ "method": "Apple Vision 找字 + LaMa",
+ "before": 3724,
+ "after": 65,
+ "removed": 0.983,
+ "cases": [
+  {
+   "input": ".temp/tasks/ai-image/files/editing/results/detext/food-food-01.input.png",
+   "output": ".temp/tasks/ai-image/files/editing/results/detext/food-food-01.lama.jpg",
+   "mask": ".temp/tasks/ai-image/files/editing/results/detext/food-food-01.mask.png",
+   "before": 143,
+   "boxes": 24,
+   "ms": 289,
+   "after": 1
+  },
+  {
+   "input": ".temp/tasks/ai-image/files/editing/results/detext/food-food-03.input.png",
+   "output": ".temp/tasks/ai-image/files/editing/results/detext/food-food-03.lama.jpg",
+   "mask": ".temp/tasks/ai-image/files/editing/results/detext/food-food-03.mask.png",
+   "before": 175,
+   "boxes": 18,
+   "ms": 204,
+   "after": 0
+  },
+  {
+   "input": ".temp/tasks/ai-image/files/editing/results/detext/map-map-01.input.png",
+   "output": ".temp/tasks/ai-image/files/editing/results/detext/map-map-01.lama.jpg",
+   "mask": ".temp/tasks/ai-image/files/editing/results/detext/map-map-01.mask.png",
+   "before": 659,
+   "boxes": 43,
+   "ms": 198,
+   "after": 16
+  },
+  {
+   "input": ".temp/tasks/ai-image/files/editing/results/detext/map-map-02.input.png",
+   "output": ".temp/tasks/ai-image/files/editing/results/detext/map-map-02.lama.jpg",
+   "mask": ".temp/tasks/ai-image/files/editing/results/detext/map-map-02.mask.png",
+   "before": 184,
+   "boxes": 18,
+   "ms": 200,
+   "after": 0
+  },
+  {
+   "input": ".temp/tasks/ai-image/files/editing/results/detext/map-map-03.input.png",
+   "output": ".temp/tasks/ai-image/files/editing/results/detext/map-map-03.lama.jpg",
+   "mask": ".temp/tasks/ai-image/files/editing/results/detext/map-map-03.mask.png",
+   "before": 439,
+   "boxes": 67,
+   "ms": 250,
+   "after": 25
+  },
+  {
+   "input": ".temp/tasks/ai-image/files/editing/results/detext/menu-menu-01.input.png",
+   "output": ".temp/tasks/ai-image/files/editing/results/detext/menu-menu-01.lama.jpg",
+   "mask": ".temp/tasks/ai-image/files/editing/results/detext/menu-menu-01.mask.png",
+   "before": 358,
+   "boxes": 24,
+   "ms": 199,
+   "after": 0
+  },
+  {
+   "input": ".temp/tasks/ai-image/files/editing/results/detext/menu-menu-02.input.png",
+   "output": ".temp/tasks/ai-image/files/editing/results/detext/menu-menu-02.lama.jpg",
+   "mask": ".temp/tasks/ai-image/files/editing/results/detext/menu-menu-02.mask.png",
+   "before": 426,
+   "boxes": 57,
+   "ms": 280,
+   "after": 17
+  },
+  {
+   "input": ".temp/tasks/ai-image/files/editing/results/detext/menu-menu-03.input.png",
+   "output": ".temp/tasks/ai-image/files/editing/results/detext/menu-menu-03.lama.jpg",
+   "mask": ".temp/tasks/ai-image/files/editing/results/detext/menu-menu-03.mask.png",
+   "before": 275,
+   "boxes": 12,
+   "ms": 250,
+   "after": 0
+  },
+  {
+   "input": ".temp/tasks/ai-image/files/editing/results/detext/old-town-old-town-01.input.png",
+   "output": ".temp/tasks/ai-image/files/editing/results/detext/old-town-old-town-01.lama.jpg",
+   "mask": ".temp/tasks/ai-image/files/editing/results/detext/old-town-old-town-01.mask.png",
+   "before": 97,
+   "boxes": 7,
+   "ms": 204,
+   "after": 0
+  },
+  {
+   "input": ".temp/tasks/ai-image/files/editing/results/detext/old-town-old-town-02.input.png",
+   "output": ".temp/tasks/ai-image/files/editing/results/detext/old-town-old-town-02.lama.jpg",
+   "mask": ".temp/tasks/ai-image/files/editing/results/detext/old-town-old-town-02.mask.png",
+   "before": 18,
+   "boxes": 2,
+   "ms": 216,
+   "after": 0
+  },
+  {
+   "input": ".temp/tasks/ai-image/files/editing/results/detext/old-town-old-town-03.input.png",
+   "output": ".temp/tasks/ai-image/files/editing/results/detext/old-town-old-town-03.lama.jpg",
+   "mask": ".temp/tasks/ai-image/files/editing/results/detext/old-town-old-town-03.mask.png",
+   "before": 52,
+   "boxes": 2,
+   "ms": 221,
+   "after": 0
+  },
+  {
+   "input": ".temp/tasks/ai-image/files/editing/results/detext/receipt-receipt-01.input.png",
+   "output": ".temp/tasks/ai-image/files/editing/results/detext/receipt-receipt-01.lama.jpg",
+   "mask": ".temp/tasks/ai-image/files/editing/results/detext/receipt-receipt-01.mask.png",
+   "before": 118,
+   "boxes": 14,
+   "ms": 204,
+   "after": 0
+  },
+  {
+   "input": ".temp/tasks/ai-image/files/editing/results/detext/receipt-receipt-02.input.png",
+   "output": ".temp/tasks/ai-image/files/editing/results/detext/receipt-receipt-02.lama.jpg",
+   "mask": ".temp/tasks/ai-image/files/editing/results/detext/receipt-receipt-02.mask.png",
+   "before": 136,
+   "boxes": 14,
+   "ms": 199,
+   "after": 0
+  },
+  {
+   "input": ".temp/tasks/ai-image/files/editing/results/detext/receipt-receipt-03.input.png",
+   "output": ".temp/tasks/ai-image/files/editing/results/detext/receipt-receipt-03.lama.jpg",
+   "mask": ".temp/tasks/ai-image/files/editing/results/detext/receipt-receipt-03.mask.png",
+   "before": 521,
+   "boxes": 45,
+   "ms": 203,
+   "after": 0
+  },
+  {
+   "input": ".temp/tasks/ai-image/files/editing/results/detext/sign-sign-02.input.png",
+   "output": ".temp/tasks/ai-image/files/editing/results/detext/sign-sign-02.lama.jpg",
+   "mask": ".temp/tasks/ai-image/files/editing/results/detext/sign-sign-02.mask.png",
+   "before": 70,
+   "boxes": 15,
+   "ms": 185,
+   "after": 4
+  },
+  {
+   "input": ".temp/tasks/ai-image/files/editing/results/detext/sign-sign-03.input.png",
+   "output": ".temp/tasks/ai-image/files/editing/results/detext/sign-sign-03.lama.jpg",
+   "mask": ".temp/tasks/ai-image/files/editing/results/detext/sign-sign-03.mask.png",
+   "before": 53,
+   "boxes": 14,
+   "ms": 201,
+   "after": 2
+  }
+ ]
+}

@@ -2,10 +2,11 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import path from 'path'
+import { editingWorker } from './scripts/editing/vite-worker'
 
 // 展示页：开发服务直接从工程根目录提供 data/ 和 .temp/ 下的报告与图片，不复制物料
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), editingWorker()],
   resolve: {
     alias: { '@': path.resolve(import.meta.dirname, './src') },
   },

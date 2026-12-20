@@ -1,0 +1,49 @@
+{
+  "note": "图片编辑调试入口能调的动作和模型，worker.py 和看板共用；input 是处理前缩到的长边上限，防止大图把内存撑爆",
+  "actions": {
+    "detext": {
+      "label": "去字",
+      "input": 1024,
+      "models": {
+        "lama": "Apple Vision 找字 + LaMa"
+      }
+    },
+    "cutout": {
+      "label": "抠图",
+      "input": 1024,
+      "models": {
+        "birefnet-general": "BiRefNet",
+        "birefnet-general-lite": "BiRefNet 轻量版",
+        "ben3": "BEN3",
+        "isnet-general-use": "ISNet",
+        "apple-vision": "Apple Vision"
+      }
+    },
+    "upscale": {
+      "label": "放大 4 倍",
+      "input": 512,
+      "models": {
+        "swinir": "SwinIR 经典版",
+        "realesrgan": "Real-ESRGAN",
+        "swinir-gan": "SwinIR GAN 版"
+      }
+    },
+    "face": {
+      "label": "修脸",
+      "input": 512,
+      "models": {
+        "codeformer": "CodeFormer",
+        "gfpgan": "GFPGAN v1.4",
+        "restoreformer": "RestoreFormer"
+      }
+    },
+    "colorize": {
+      "label": "上色",
+      "input": 1024,
+      "models": {
+        "ddcolor": "DDColor",
+        "ddcolor-tiny": "DDColor 轻量版"
+      }
+    }
+  }
+}

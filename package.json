@@ -19,7 +19,17 @@
     "vision:clip": "HF_HUB_OFFLINE=1 uv run --with torch --with transformers --with pillow --with sentencepiece --with protobuf python scripts/vision/clip-zero-shot.py",
     "vision:caption": "HF_HUB_OFFLINE=1 uv run --with mlx-vlm --with torch --with torchvision python scripts/vision/vlm-caption.py",
     "video:shots": "uv run --with scenedetect --with opencv-python-headless --with onnxruntime --with numpy python scripts/video/shots.py",
-    "video:keyframes": "HF_HUB_OFFLINE=1 uv run --with mlx-vlm --with torch --with torchvision --with sentencepiece --with protobuf python scripts/video/keyframes.py"
+    "video:keyframes": "HF_HUB_OFFLINE=1 uv run --with mlx-vlm --with torch --with torchvision --with sentencepiece --with protobuf python scripts/video/keyframes.py",
+    "editing:samples": "uv run --with pyarrow --with remotezip python scripts/editing/prepare-samples.py",
+    "editing:overlays": "uv run --with pillow --with numpy --with \"torch==2.8.*\" python scripts/editing/make-overlays.py",
+    "editing:erase": "uv run --with \"torch==2.8.*\" --with \"torchvision==0.23.*\" --with spandrel --with spandrel_extra_arches --with pyiqa --with pillow --with opencv-python-headless python scripts/editing/run-erase.py",
+    "editing:detext": "uv run --with \"torch==2.8.*\" --with \"torchvision==0.23.*\" --with spandrel --with spandrel_extra_arches --with pyiqa --with pillow python scripts/editing/run-detext.py",
+    "editing:cutout": "uv run --with \"rembg[cpu]\" --with pillow --with numpy --with \"torch==2.8.*\" --with pyiqa python scripts/editing/run-cutout.py",
+    "editing:upscale": "uv run --with \"torch==2.8.*\" --with \"torchvision==0.23.*\" --with spandrel --with spandrel_extra_arches --with pyiqa --with pillow python scripts/editing/run-upscale.py",
+    "editing:face": "uv run --with \"torch==2.8.*\" --with \"torchvision==0.23.*\" --with spandrel --with spandrel_extra_arches --with pyiqa --with pillow --with onnxruntime python scripts/editing/run-face.py",
+    "editing:colorize": "uv run --with \"torch==2.8.*\" --with \"torchvision==0.23.*\" --with spandrel --with spandrel_extra_arches --with pyiqa --with pillow --with huggingface_hub python scripts/editing/run-colorize.py",
+    "editing:sizes": "uv run --with pillow --with numpy --with \"torch==2.8.*\" python scripts/editing/image-sizes.py",
+    "editing:weights": "python3 scripts/editing/fetch-weights.py"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",

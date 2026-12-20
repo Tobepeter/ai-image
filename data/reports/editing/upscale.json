@@ -1,0 +1,1066 @@
+{
+ "methods": {
+  "bicubic": {
+   "psnr": 23.8187,
+   "ssim": 0.6809,
+   "lpips": 0.4401,
+   "musiq": 36.6875,
+   "ms": 1.7917
+  },
+  "realesrgan": {
+   "psnr": 22.9728,
+   "ssim": 0.6823,
+   "lpips": 0.2195,
+   "musiq": 66.59,
+   "ms": 245.7917
+  },
+  "swinir": {
+   "psnr": 27.6465,
+   "ssim": 0.8078,
+   "lpips": 0.2199,
+   "musiq": 64.7967,
+   "ms": 475.0417
+  },
+  "swinir-gan": {
+   "psnr": 22.8573,
+   "ssim": 0.6852,
+   "lpips": 0.2111,
+   "musiq": 65.5958,
+   "ms": 440.5833
+  }
+ },
+ "cases": [
+  {
+   "name": "Set14-baboon",
+   "input": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-baboon/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-baboon/truth.png",
+   "size": [
+    500,
+    480
+   ],
+   "outputs": {
+    "bicubic": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-baboon/bicubic.png",
+     "psnr": 20.2797,
+     "ssim": 0.4234,
+     "lpips": 0.6313,
+     "musiq": 32.67,
+     "ms": 1
+    },
+    "realesrgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-baboon/realesrgan.png",
+     "psnr": 18.8834,
+     "ssim": 0.4228,
+     "lpips": 0.3632,
+     "musiq": 73.92,
+     "ms": 640
+    },
+    "swinir": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-baboon/swinir.png",
+     "psnr": 20.7689,
+     "ssim": 0.5298,
+     "lpips": 0.4615,
+     "musiq": 71.08,
+     "ms": 941
+    },
+    "swinir-gan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-baboon/swinir-gan.png",
+     "psnr": 19.1098,
+     "ssim": 0.4489,
+     "lpips": 0.3949,
+     "musiq": 73.83,
+     "ms": 238
+    }
+   }
+  },
+  {
+   "name": "Set14-barbara",
+   "input": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-barbara/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-barbara/truth.png",
+   "size": [
+    720,
+    576
+   ],
+   "outputs": {
+    "bicubic": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-barbara/bicubic.png",
+     "psnr": 23.5823,
+     "ssim": 0.6682,
+     "lpips": 0.4598,
+     "musiq": 29.01,
+     "ms": 2
+    },
+    "realesrgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-barbara/realesrgan.png",
+     "psnr": 21.9953,
+     "ssim": 0.6552,
+     "lpips": 0.3755,
+     "musiq": 75.78,
+     "ms": 348
+    },
+    "swinir": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-barbara/swinir.png",
+     "psnr": 24.8256,
+     "ssim": 0.76,
+     "lpips": 0.3383,
+     "musiq": 63.06,
+     "ms": 565
+    },
+    "swinir-gan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-barbara/swinir-gan.png",
+     "psnr": 20.6634,
+     "ssim": 0.6642,
+     "lpips": 0.3536,
+     "musiq": 73.53,
+     "ms": 471
+    }
+   }
+  },
+  {
+   "name": "Set14-bridge",
+   "input": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-bridge/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-bridge/truth.png",
+   "size": [
+    512,
+    512
+   ],
+   "outputs": {
+    "bicubic": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-bridge/bicubic.png",
+     "psnr": 23.0582,
+     "ssim": 0.538,
+     "lpips": 0.6015,
+     "musiq": 24.32,
+     "ms": 1
+    },
+    "realesrgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-bridge/realesrgan.png",
+     "psnr": 21.8225,
+     "ssim": 0.5006,
+     "lpips": 0.2981,
+     "musiq": 57.19,
+     "ms": 123
+    },
+    "swinir": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-bridge/swinir.png",
+     "psnr": 24.2124,
+     "ssim": 0.6299,
+     "lpips": 0.4406,
+     "musiq": 48.65,
+     "ms": 253
+    },
+    "swinir-gan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-bridge/swinir-gan.png",
+     "psnr": 20.7087,
+     "ssim": 0.46,
+     "lpips": 0.3247,
+     "musiq": 57.23,
+     "ms": 272
+    }
+   }
+  },
+  {
+   "name": "Set14-coastguard",
+   "input": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-coastguard/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-coastguard/truth.png",
+   "size": [
+    352,
+    288
+   ],
+   "outputs": {
+    "bicubic": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-coastguard/bicubic.png",
+     "psnr": 23.9915,
+     "ssim": 0.4842,
+     "lpips": 0.576,
+     "musiq": 18.76,
+     "ms": 0
+    },
+    "realesrgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-coastguard/realesrgan.png",
+     "psnr": 23.3352,
+     "ssim": 0.4547,
+     "lpips": 0.2703,
+     "musiq": 55.83,
+     "ms": 227
+    },
+    "swinir": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-coastguard/swinir.png",
+     "psnr": 25.0479,
+     "ssim": 0.5492,
+     "lpips": 0.4662,
+     "musiq": 42.7,
+     "ms": 224
+    },
+    "swinir-gan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-coastguard/swinir-gan.png",
+     "psnr": 23.4307,
+     "ssim": 0.4661,
+     "lpips": 0.2594,
+     "musiq": 51.76,
+     "ms": 145
+    }
+   }
+  },
+  {
+   "name": "Set14-comic",
+   "input": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-comic/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-comic/truth.png",
+   "size": [
+    248,
+    360
+   ],
+   "outputs": {
+    "bicubic": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-comic/bicubic.png",
+     "psnr": 20.2519,
+     "ssim": 0.5716,
+     "lpips": 0.4992,
+     "musiq": 27.98,
+     "ms": 0
+    },
+    "realesrgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-comic/realesrgan.png",
+     "psnr": 19.0243,
+     "ssim": 0.5661,
+     "lpips": 0.2475,
+     "musiq": 62.18,
+     "ms": 158
+    },
+    "swinir": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-comic/swinir.png",
+     "psnr": 22.5021,
+     "ssim": 0.7614,
+     "lpips": 0.2045,
+     "musiq": 73.77,
+     "ms": 202
+    },
+    "swinir-gan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-comic/swinir-gan.png",
+     "psnr": 18.9463,
+     "ssim": 0.6082,
+     "lpips": 0.2396,
+     "musiq": 58.74,
+     "ms": 115
+    }
+   }
+  },
+  {
+   "name": "Set14-face",
+   "input": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-face/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-face/truth.png",
+   "size": [
+    276,
+    276
+   ],
+   "outputs": {
+    "bicubic": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-face/bicubic.png",
+     "psnr": 28.9282,
+     "ssim": 0.7192,
+     "lpips": 0.4083,
+     "musiq": 32.81,
+     "ms": 0
+    },
+    "realesrgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-face/realesrgan.png",
+     "psnr": 27.0428,
+     "ssim": 0.635,
+     "lpips": 0.2471,
+     "musiq": 51.29,
+     "ms": 179
+    },
+    "swinir": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-face/swinir.png",
+     "psnr": 30.0559,
+     "ssim": 0.772,
+     "lpips": 0.3102,
+     "musiq": 55.83,
+     "ms": 155
+    },
+    "swinir-gan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-face/swinir-gan.png",
+     "psnr": 26.9806,
+     "ssim": 0.5839,
+     "lpips": 0.1792,
+     "musiq": 53.1,
+     "ms": 114
+    }
+   }
+  },
+  {
+   "name": "Set14-flowers",
+   "input": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-flowers/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-flowers/truth.png",
+   "size": [
+    500,
+    360
+   ],
+   "outputs": {
+    "bicubic": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-flowers/bicubic.png",
+     "psnr": 23.8338,
+     "ssim": 0.7027,
+     "lpips": 0.4072,
+     "musiq": 25.84,
+     "ms": 1
+    },
+    "realesrgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-flowers/realesrgan.png",
+     "psnr": 23.3057,
+     "ssim": 0.7044,
+     "lpips": 0.2375,
+     "musiq": 57.81,
+     "ms": 206
+    },
+    "swinir": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-flowers/swinir.png",
+     "psnr": 27.0113,
+     "ssim": 0.8251,
+     "lpips": 0.1723,
+     "musiq": 67.77,
+     "ms": 268
+    },
+    "swinir-gan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-flowers/swinir-gan.png",
+     "psnr": 22.8055,
+     "ssim": 0.7161,
+     "lpips": 0.2167,
+     "musiq": 60.65,
+     "ms": 202
+    }
+   }
+  },
+  {
+   "name": "Set14-foreman",
+   "input": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-foreman/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-foreman/truth.png",
+   "size": [
+    352,
+    288
+   ],
+   "outputs": {
+    "bicubic": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-foreman/bicubic.png",
+     "psnr": 25.915,
+     "ssim": 0.8427,
+     "lpips": 0.3338,
+     "musiq": 19.27,
+     "ms": 1
+    },
+    "realesrgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-foreman/realesrgan.png",
+     "psnr": 23.4909,
+     "ssim": 0.8176,
+     "lpips": 0.164,
+     "musiq": 67.3,
+     "ms": 59
+    },
+    "swinir": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-foreman/swinir.png",
+     "psnr": 28.1713,
+     "ssim": 0.9191,
+     "lpips": 0.1376,
+     "musiq": 47.31,
+     "ms": 140
+    },
+    "swinir-gan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-foreman/swinir-gan.png",
+     "psnr": 24.9218,
+     "ssim": 0.84,
+     "lpips": 0.1404,
+     "musiq": 58.69,
+     "ms": 149
+    }
+   }
+  },
+  {
+   "name": "Set14-lenna",
+   "input": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-lenna/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-lenna/truth.png",
+   "size": [
+    512,
+    512
+   ],
+   "outputs": {
+    "bicubic": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-lenna/bicubic.png",
+     "psnr": 28.3505,
+     "ssim": 0.7904,
+     "lpips": 0.3475,
+     "musiq": 39.7,
+     "ms": 1
+    },
+    "realesrgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-lenna/realesrgan.png",
+     "psnr": 27.6183,
+     "ssim": 0.7916,
+     "lpips": 0.2135,
+     "musiq": 64.18,
+     "ms": 115
+    },
+    "swinir": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-lenna/swinir.png",
+     "psnr": 30.9326,
+     "ssim": 0.8517,
+     "lpips": 0.2274,
+     "musiq": 68.5,
+     "ms": 254
+    },
+    "swinir-gan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-lenna/swinir-gan.png",
+     "psnr": 27.2159,
+     "ssim": 0.7994,
+     "lpips": 0.2148,
+     "musiq": 64.17,
+     "ms": 252
+    }
+   }
+  },
+  {
+   "name": "Set14-man",
+   "input": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-man/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-man/truth.png",
+   "size": [
+    512,
+    512
+   ],
+   "outputs": {
+    "bicubic": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-man/bicubic.png",
+     "psnr": 24.4123,
+     "ssim": 0.6449,
+     "lpips": 0.5066,
+     "musiq": 27.3,
+     "ms": 1
+    },
+    "realesrgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-man/realesrgan.png",
+     "psnr": 23.6628,
+     "ssim": 0.6133,
+     "lpips": 0.2407,
+     "musiq": 63.72,
+     "ms": 110
+    },
+    "swinir": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-man/swinir.png",
+     "psnr": 26.3244,
+     "ssim": 0.7359,
+     "lpips": 0.3087,
+     "musiq": 63.18,
+     "ms": 249
+    },
+    "swinir-gan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-man/swinir-gan.png",
+     "psnr": 24.0117,
+     "ssim": 0.5973,
+     "lpips": 0.2205,
+     "musiq": 56.78,
+     "ms": 262
+    }
+   }
+  },
+  {
+   "name": "Set14-monarch",
+   "input": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-monarch/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-monarch/truth.png",
+   "size": [
+    768,
+    512
+   ],
+   "outputs": {
+    "bicubic": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-monarch/bicubic.png",
+     "psnr": 26.2459,
+     "ssim": 0.871,
+     "lpips": 0.2934,
+     "musiq": 57.91,
+     "ms": 2
+    },
+    "realesrgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-monarch/realesrgan.png",
+     "psnr": 26.0168,
+     "ssim": 0.8878,
+     "lpips": 0.1604,
+     "musiq": 68.6,
+     "ms": 182
+    },
+    "swinir": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-monarch/swinir.png",
+     "psnr": 32.9943,
+     "ssim": 0.9461,
+     "lpips": 0.1303,
+     "musiq": 71.82,
+     "ms": 346
+    },
+    "swinir-gan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-monarch/swinir-gan.png",
+     "psnr": 26.5043,
+     "ssim": 0.8944,
+     "lpips": 0.1529,
+     "musiq": 68.7,
+     "ms": 356
+    }
+   }
+  },
+  {
+   "name": "Set14-pepper",
+   "input": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-pepper/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-pepper/truth.png",
+   "size": [
+    512,
+    512
+   ],
+   "outputs": {
+    "bicubic": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-pepper/bicubic.png",
+     "psnr": 27.1807,
+     "ssim": 0.8091,
+     "lpips": 0.3279,
+     "musiq": 45.15,
+     "ms": 1
+    },
+    "realesrgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-pepper/realesrgan.png",
+     "psnr": 26.487,
+     "ssim": 0.8109,
+     "lpips": 0.1903,
+     "musiq": 67.86,
+     "ms": 106
+    },
+    "swinir": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-pepper/swinir.png",
+     "psnr": 30.1985,
+     "ssim": 0.8627,
+     "lpips": 0.1997,
+     "musiq": 72.0,
+     "ms": 239
+    },
+    "swinir-gan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-pepper/swinir-gan.png",
+     "psnr": 25.9608,
+     "ssim": 0.8098,
+     "lpips": 0.1814,
+     "musiq": 69.59,
+     "ms": 246
+    }
+   }
+  },
+  {
+   "name": "Set14-ppt3",
+   "input": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-ppt3/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-ppt3/truth.png",
+   "size": [
+    528,
+    656
+   ],
+   "outputs": {
+    "bicubic": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-ppt3/bicubic.png",
+     "psnr": 20.4376,
+     "ssim": 0.807,
+     "lpips": 0.3297,
+     "musiq": 35.28,
+     "ms": 1
+    },
+    "realesrgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-ppt3/realesrgan.png",
+     "psnr": 21.5692,
+     "ssim": 0.8813,
+     "lpips": 0.0882,
+     "musiq": 76.66,
+     "ms": 215
+    },
+    "swinir": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-ppt3/swinir.png",
+     "psnr": 26.1843,
+     "ssim": 0.9641,
+     "lpips": 0.0436,
+     "musiq": 76.5,
+     "ms": 371
+    },
+    "swinir-gan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-ppt3/swinir-gan.png",
+     "psnr": 21.8564,
+     "ssim": 0.8996,
+     "lpips": 0.0952,
+     "musiq": 76.02,
+     "ms": 398
+    }
+   }
+  },
+  {
+   "name": "Set14-zebra",
+   "input": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-zebra/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-zebra/truth.png",
+   "size": [
+    584,
+    388
+   ],
+   "outputs": {
+    "bicubic": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-zebra/bicubic.png",
+     "psnr": 22.8272,
+     "ssim": 0.654,
+     "lpips": 0.4179,
+     "musiq": 46.75,
+     "ms": 1
+    },
+    "realesrgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-zebra/realesrgan.png",
+     "psnr": 21.0834,
+     "ssim": 0.5689,
+     "lpips": 0.1816,
+     "musiq": 73.89,
+     "ms": 209
+    },
+    "swinir": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-zebra/swinir.png",
+     "psnr": 26.8866,
+     "ssim": 0.774,
+     "lpips": 0.2816,
+     "musiq": 67.64,
+     "ms": 282
+    },
+    "swinir-gan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Set14-zebra/swinir-gan.png",
+     "psnr": 21.7665,
+     "ssim": 0.5931,
+     "lpips": 0.188,
+     "musiq": 73.98,
+     "ms": 282
+    }
+   }
+  },
+  {
+   "name": "Urban100-img_029",
+   "input": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_029/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_029/truth.png",
+   "size": [
+    1024,
+    676
+   ],
+   "outputs": {
+    "bicubic": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_029/bicubic.png",
+     "psnr": 21.5264,
+     "ssim": 0.6886,
+     "lpips": 0.5577,
+     "musiq": 36.95,
+     "ms": 3
+    },
+    "realesrgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_029/realesrgan.png",
+     "psnr": 22.6967,
+     "ssim": 0.7629,
+     "lpips": 0.1606,
+     "musiq": 69.01,
+     "ms": 365
+    },
+    "swinir": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_029/swinir.png",
+     "psnr": 27.0985,
+     "ssim": 0.8931,
+     "lpips": 0.0863,
+     "musiq": 73.56,
+     "ms": 826
+    },
+    "swinir-gan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_029/swinir-gan.png",
+     "psnr": 22.1368,
+     "ssim": 0.749,
+     "lpips": 0.145,
+     "musiq": 68.35,
+     "ms": 713
+    }
+   }
+  },
+  {
+   "name": "Urban100-img_058",
+   "input": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_058/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_058/truth.png",
+   "size": [
+    1024,
+    692
+   ],
+   "outputs": {
+    "bicubic": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_058/bicubic.png",
+     "psnr": 21.0057,
+     "ssim": 0.7048,
+     "lpips": 0.3952,
+     "musiq": 43.65,
+     "ms": 3
+    },
+    "realesrgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_058/realesrgan.png",
+     "psnr": 21.0114,
+     "ssim": 0.7434,
+     "lpips": 0.1862,
+     "musiq": 70.82,
+     "ms": 304
+    },
+    "swinir": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_058/swinir.png",
+     "psnr": 26.2525,
+     "ssim": 0.8961,
+     "lpips": 0.084,
+     "musiq": 71.81,
+     "ms": 842
+    },
+    "swinir-gan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_058/swinir-gan.png",
+     "psnr": 20.4338,
+     "ssim": 0.755,
+     "lpips": 0.1726,
+     "musiq": 72.48,
+     "ms": 860
+    }
+   }
+  },
+  {
+   "name": "Urban100-img_076",
+   "input": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_076/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_076/truth.png",
+   "size": [
+    1024,
+    676
+   ],
+   "outputs": {
+    "bicubic": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_076/bicubic.png",
+     "psnr": 20.1366,
+     "ssim": 0.6144,
+     "lpips": 0.4838,
+     "musiq": 24.76,
+     "ms": 2
+    },
+    "realesrgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_076/realesrgan.png",
+     "psnr": 19.3977,
+     "ssim": 0.5986,
+     "lpips": 0.3275,
+     "musiq": 50.09,
+     "ms": 241
+    },
+    "swinir": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_076/swinir.png",
+     "psnr": 23.3655,
+     "ssim": 0.8121,
+     "lpips": 0.2363,
+     "musiq": 45.25,
+     "ms": 847
+    },
+    "swinir-gan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_076/swinir-gan.png",
+     "psnr": 19.1564,
+     "ssim": 0.6121,
+     "lpips": 0.2775,
+     "musiq": 47.11,
+     "ms": 768
+    }
+   }
+  },
+  {
+   "name": "Urban100-img_036",
+   "input": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_036/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_036/truth.png",
+   "size": [
+    700,
+    1024
+   ],
+   "outputs": {
+    "bicubic": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_036/bicubic.png",
+     "psnr": 23.9461,
+     "ssim": 0.7701,
+     "lpips": 0.4555,
+     "musiq": 42.6,
+     "ms": 3
+    },
+    "realesrgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_036/realesrgan.png",
+     "psnr": 24.3675,
+     "ssim": 0.7989,
+     "lpips": 0.1709,
+     "musiq": 62.6,
+     "ms": 327
+    },
+    "swinir": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_036/swinir.png",
+     "psnr": 28.3266,
+     "ssim": 0.8909,
+     "lpips": 0.1554,
+     "musiq": 63.13,
+     "ms": 642
+    },
+    "swinir-gan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_036/swinir-gan.png",
+     "psnr": 22.4505,
+     "ssim": 0.719,
+     "lpips": 0.1917,
+     "musiq": 66.24,
+     "ms": 759
+    }
+   }
+  },
+  {
+   "name": "Urban100-img_001",
+   "input": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_001/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_001/truth.png",
+   "size": [
+    1024,
+    644
+   ],
+   "outputs": {
+    "bicubic": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_001/bicubic.png",
+     "psnr": 23.6976,
+     "ssim": 0.636,
+     "lpips": 0.5445,
+     "musiq": 49.43,
+     "ms": 2
+    },
+    "realesrgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_001/realesrgan.png",
+     "psnr": 23.692,
+     "ssim": 0.6456,
+     "lpips": 0.177,
+     "musiq": 72.37,
+     "ms": 264
+    },
+    "swinir": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_001/swinir.png",
+     "psnr": 27.2487,
+     "ssim": 0.7763,
+     "lpips": 0.2146,
+     "musiq": 69.28,
+     "ms": 707
+    },
+    "swinir-gan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_001/swinir-gan.png",
+     "psnr": 23.986,
+     "ssim": 0.6328,
+     "lpips": 0.1829,
+     "musiq": 70.65,
+     "ms": 794
+    }
+   }
+  },
+  {
+   "name": "Urban100-img_098",
+   "input": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_098/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_098/truth.png",
+   "size": [
+    1024,
+    680
+   ],
+   "outputs": {
+    "bicubic": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_098/bicubic.png",
+     "psnr": 18.278,
+     "ssim": 0.3715,
+     "lpips": 0.6839,
+     "musiq": 42.93,
+     "ms": 3
+    },
+    "realesrgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_098/realesrgan.png",
+     "psnr": 17.6154,
+     "ssim": 0.4081,
+     "lpips": 0.309,
+     "musiq": 76.17,
+     "ms": 294
+    },
+    "swinir": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_098/swinir.png",
+     "psnr": 19.9959,
+     "ssim": 0.5853,
+     "lpips": 0.3714,
+     "musiq": 74.1,
+     "ms": 653
+    },
+    "swinir-gan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_098/swinir-gan.png",
+     "psnr": 17.4169,
+     "ssim": 0.4273,
+     "lpips": 0.3055,
+     "musiq": 74.65,
+     "ms": 747
+    }
+   }
+  },
+  {
+   "name": "Urban100-img_021",
+   "input": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_021/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_021/truth.png",
+   "size": [
+    796,
+    1200
+   ],
+   "outputs": {
+    "bicubic": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_021/bicubic.png",
+     "psnr": 26.2485,
+     "ssim": 0.686,
+     "lpips": 0.4888,
+     "musiq": 34.62,
+     "ms": 4
+    },
+    "realesrgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_021/realesrgan.png",
+     "psnr": 24.2623,
+     "ssim": 0.669,
+     "lpips": 0.2665,
+     "musiq": 68.37,
+     "ms": 467
+    },
+    "swinir": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_021/swinir.png",
+     "psnr": 29.1465,
+     "ssim": 0.7875,
+     "lpips": 0.2879,
+     "musiq": 60.69,
+     "ms": 1034
+    },
+    "swinir-gan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_021/swinir-gan.png",
+     "psnr": 24.8629,
+     "ssim": 0.6942,
+     "lpips": 0.264,
+     "musiq": 65.86,
+     "ms": 1042
+    }
+   }
+  },
+  {
+   "name": "Urban100-img_090",
+   "input": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_090/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_090/truth.png",
+   "size": [
+    1024,
+    680
+   ],
+   "outputs": {
+    "bicubic": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_090/bicubic.png",
+     "psnr": 29.1486,
+     "ssim": 0.8768,
+     "lpips": 0.242,
+     "musiq": 42.06,
+     "ms": 4
+    },
+    "realesrgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_090/realesrgan.png",
+     "psnr": 26.9022,
+     "ssim": 0.8719,
+     "lpips": 0.0981,
+     "musiq": 68.03,
+     "ms": 265
+    },
+    "swinir": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_090/swinir.png",
+     "psnr": 39.3082,
+     "ssim": 0.9822,
+     "lpips": 0.0263,
+     "musiq": 67.52,
+     "ms": 424
+    },
+    "swinir-gan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_090/swinir-gan.png",
+     "psnr": 27.705,
+     "ssim": 0.9009,
+     "lpips": 0.0785,
+     "musiq": 68.6,
+     "ms": 413
+    }
+   }
+  },
+  {
+   "name": "Urban100-img_055",
+   "input": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_055/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_055/truth.png",
+   "size": [
+    1024,
+    768
+   ],
+   "outputs": {
+    "bicubic": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_055/bicubic.png",
+     "psnr": 23.2491,
+     "ssim": 0.7651,
+     "lpips": 0.2953,
+     "musiq": 50.2,
+     "ms": 4
+    },
+    "realesrgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_055/realesrgan.png",
+     "psnr": 25.3516,
+     "ssim": 0.8848,
+     "lpips": 0.0602,
+     "musiq": 69.51,
+     "ms": 335
+    },
+    "swinir": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_055/swinir.png",
+     "psnr": 33.1942,
+     "ssim": 0.9533,
+     "lpips": 0.0427,
+     "musiq": 67.16,
+     "ms": 501
+    },
+    "swinir-gan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_055/swinir-gan.png",
+     "psnr": 24.8521,
+     "ssim": 0.8784,
+     "lpips": 0.0612,
+     "musiq": 69.45,
+     "ms": 488
+    }
+   }
+  },
+  {
+   "name": "Urban100-img_044",
+   "input": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_044/input.png",
+   "truth": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_044/truth.png",
+   "size": [
+    1024,
+    680
+   ],
+   "outputs": {
+    "bicubic": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_044/bicubic.png",
+     "psnr": 25.1176,
+     "ssim": 0.7015,
+     "lpips": 0.2753,
+     "musiq": 50.55,
+     "ms": 2
+    },
+    "realesrgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_044/realesrgan.png",
+     "psnr": 20.7119,
+     "ssim": 0.6809,
+     "lpips": 0.2331,
+     "musiq": 74.98,
+     "ms": 160
+    },
+    "swinir": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_044/swinir.png",
+     "psnr": 33.4625,
+     "ssim": 0.9301,
+     "lpips": 0.0496,
+     "musiq": 72.81,
+     "ms": 436
+    },
+    "swinir-gan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/upscale/Urban100-img_044/swinir-gan.png",
+     "psnr": 20.6916,
+     "ssim": 0.6945,
+     "lpips": 0.2265,
+     "musiq": 74.14,
+     "ms": 488
+    }
+   }
+  }
+ ]
+}

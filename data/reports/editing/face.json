@@ -1,0 +1,1192 @@
+{
+ "methods": {
+  "none": {
+   "celeba": {
+    "psnr": 21.309,
+    "ssim": 0.6525,
+    "lpips": 0.7309,
+    "identity": 0.1195,
+    "musiq": 14.041,
+    "ms": 0.0
+   },
+   "wider": {
+    "musiq": 14.969,
+    "ms": 0.0
+   }
+  },
+  "gfpgan": {
+   "celeba": {
+    "psnr": 19.0224,
+    "ssim": 0.5093,
+    "lpips": 0.4349,
+    "identity": 0.1714,
+    "musiq": 76.9825,
+    "ms": 101.25
+   },
+   "wider": {
+    "musiq": 76.709,
+    "ms": 52.8
+   }
+  },
+  "codeformer": {
+   "celeba": {
+    "psnr": 20.6708,
+    "ssim": 0.5267,
+    "lpips": 0.4112,
+    "identity": 0.2222,
+    "musiq": 75.642,
+    "ms": 294.6
+   },
+   "wider": {
+    "musiq": 72.789,
+    "ms": 143.9
+   }
+  },
+  "restoreformer": {
+   "celeba": {
+    "psnr": 20.5678,
+    "ssim": 0.5144,
+    "lpips": 0.4422,
+    "identity": 0.2067,
+    "musiq": 71.1135,
+    "ms": 184.25
+   },
+   "wider": {
+    "musiq": 67.838,
+    "ms": 143.7
+   }
+  }
+ },
+ "cases": [
+  {
+   "name": "celeba-00001138",
+   "input": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00001138.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00001138.truth.png",
+   "outputs": {
+    "none": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/none/celeba-00001138.png",
+     "musiq": 13.28,
+     "ms": 0,
+     "psnr": 21.9696,
+     "ssim": 0.6641,
+     "lpips": 0.649,
+     "identity": 0.1614
+    },
+    "gfpgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/gfpgan/celeba-00001138.png",
+     "musiq": 77.91,
+     "ms": 1074,
+     "psnr": 18.3089,
+     "ssim": 0.4344,
+     "lpips": 0.5321,
+     "identity": 0.1756
+    },
+    "codeformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/codeformer/celeba-00001138.png",
+     "musiq": 73.15,
+     "ms": 3346,
+     "psnr": 21.9794,
+     "ssim": 0.5643,
+     "lpips": 0.4303,
+     "identity": 0.3643
+    },
+    "restoreformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/restoreformer/celeba-00001138.png",
+     "musiq": 73.86,
+     "ms": 1201,
+     "psnr": 20.9113,
+     "ssim": 0.4769,
+     "lpips": 0.5046,
+     "identity": 0.3181
+    }
+   }
+  },
+  {
+   "name": "celeba-00000636",
+   "input": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00000636.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00000636.truth.png",
+   "outputs": {
+    "none": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/none/celeba-00000636.png",
+     "musiq": 13.5,
+     "ms": 0,
+     "psnr": 16.7901,
+     "ssim": 0.6081,
+     "lpips": 0.7878,
+     "identity": 0.0946
+    },
+    "gfpgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/gfpgan/celeba-00000636.png",
+     "musiq": 76.86,
+     "ms": 50,
+     "psnr": 15.7063,
+     "ssim": 0.4363,
+     "lpips": 0.5027,
+     "identity": 0.1294
+    },
+    "codeformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/codeformer/celeba-00000636.png",
+     "musiq": 77.94,
+     "ms": 133,
+     "psnr": 17.12,
+     "ssim": 0.456,
+     "lpips": 0.4992,
+     "identity": 0.1674
+    },
+    "restoreformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/restoreformer/celeba-00000636.png",
+     "musiq": 61.64,
+     "ms": 128,
+     "psnr": 17.2093,
+     "ssim": 0.5118,
+     "lpips": 0.4527,
+     "identity": 0.4272
+    }
+   }
+  },
+  {
+   "name": "celeba-00000881",
+   "input": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00000881.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00000881.truth.png",
+   "outputs": {
+    "none": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/none/celeba-00000881.png",
+     "musiq": 12.2,
+     "ms": 0,
+     "psnr": 20.5717,
+     "ssim": 0.6136,
+     "lpips": 0.761,
+     "identity": 0.1705
+    },
+    "gfpgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/gfpgan/celeba-00000881.png",
+     "musiq": 75.21,
+     "ms": 50,
+     "psnr": 18.9406,
+     "ssim": 0.5162,
+     "lpips": 0.5759,
+     "identity": 0.1537
+    },
+    "codeformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/codeformer/celeba-00000881.png",
+     "musiq": 60.71,
+     "ms": 132,
+     "psnr": 20.9098,
+     "ssim": 0.5256,
+     "lpips": 0.3878,
+     "identity": 0.2547
+    },
+    "restoreformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/restoreformer/celeba-00000881.png",
+     "musiq": 54.16,
+     "ms": 126,
+     "psnr": 20.5293,
+     "ssim": 0.5317,
+     "lpips": 0.5194,
+     "identity": 0.0626
+    }
+   }
+  },
+  {
+   "name": "celeba-00001378",
+   "input": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00001378.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00001378.truth.png",
+   "outputs": {
+    "none": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/none/celeba-00001378.png",
+     "musiq": 15.1,
+     "ms": 0,
+     "psnr": 21.7737,
+     "ssim": 0.5735,
+     "lpips": 0.8761,
+     "identity": 0.0983
+    },
+    "gfpgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/gfpgan/celeba-00001378.png",
+     "musiq": 76.19,
+     "ms": 50,
+     "psnr": 20.0445,
+     "ssim": 0.5162,
+     "lpips": 0.4064,
+     "identity": 0.0998
+    },
+    "codeformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/codeformer/celeba-00001378.png",
+     "musiq": 77.71,
+     "ms": 132,
+     "psnr": 20.2191,
+     "ssim": 0.4725,
+     "lpips": 0.4507,
+     "identity": 0.1316
+    },
+    "restoreformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/restoreformer/celeba-00001378.png",
+     "musiq": 75.78,
+     "ms": 128,
+     "psnr": 21.277,
+     "ssim": 0.4834,
+     "lpips": 0.4299,
+     "identity": 0.1106
+    }
+   }
+  },
+  {
+   "name": "celeba-00000418",
+   "input": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00000418.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00000418.truth.png",
+   "outputs": {
+    "none": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/none/celeba-00000418.png",
+     "musiq": 14.19,
+     "ms": 0,
+     "psnr": 20.9953,
+     "ssim": 0.5821,
+     "lpips": 0.7403,
+     "identity": 0.136
+    },
+    "gfpgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/gfpgan/celeba-00000418.png",
+     "musiq": 76.7,
+     "ms": 49,
+     "psnr": 19.1695,
+     "ssim": 0.4422,
+     "lpips": 0.3162,
+     "identity": 0.2017
+    },
+    "codeformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/codeformer/celeba-00000418.png",
+     "musiq": 76.47,
+     "ms": 132,
+     "psnr": 20.3353,
+     "ssim": 0.453,
+     "lpips": 0.3254,
+     "identity": 0.2326
+    },
+    "restoreformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/restoreformer/celeba-00000418.png",
+     "musiq": 74.97,
+     "ms": 129,
+     "psnr": 19.5409,
+     "ssim": 0.4319,
+     "lpips": 0.3852,
+     "identity": 0.2252
+    }
+   }
+  },
+  {
+   "name": "celeba-00000379",
+   "input": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00000379.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00000379.truth.png",
+   "outputs": {
+    "none": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/none/celeba-00000379.png",
+     "musiq": 13.28,
+     "ms": 0,
+     "psnr": 21.5723,
+     "ssim": 0.5354,
+     "lpips": 0.7872,
+     "identity": 0.1255
+    },
+    "gfpgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/gfpgan/celeba-00000379.png",
+     "musiq": 76.45,
+     "ms": 49,
+     "psnr": 19.7858,
+     "ssim": 0.4645,
+     "lpips": 0.6467,
+     "identity": 0.3977
+    },
+    "codeformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/codeformer/celeba-00000379.png",
+     "musiq": 74.67,
+     "ms": 133,
+     "psnr": 20.4827,
+     "ssim": 0.3978,
+     "lpips": 0.5212,
+     "identity": 0.4079
+    },
+    "restoreformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/restoreformer/celeba-00000379.png",
+     "musiq": 75.06,
+     "ms": 130,
+     "psnr": 20.6313,
+     "ssim": 0.428,
+     "lpips": 0.4734,
+     "identity": 0.4988
+    }
+   }
+  },
+  {
+   "name": "celeba-00001556",
+   "input": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00001556.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00001556.truth.png",
+   "outputs": {
+    "none": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/none/celeba-00001556.png",
+     "musiq": 16.63,
+     "ms": 0,
+     "psnr": 21.4039,
+     "ssim": 0.6705,
+     "lpips": 0.724,
+     "identity": 0.0728
+    },
+    "gfpgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/gfpgan/celeba-00001556.png",
+     "musiq": 75.75,
+     "ms": 49,
+     "psnr": 18.8309,
+     "ssim": 0.367,
+     "lpips": 0.4315,
+     "identity": 0.0679
+    },
+    "codeformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/codeformer/celeba-00001556.png",
+     "musiq": 76.1,
+     "ms": 132,
+     "psnr": 20.911,
+     "ssim": 0.4044,
+     "lpips": 0.5216,
+     "identity": 0.1427
+    },
+    "restoreformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/restoreformer/celeba-00001556.png",
+     "musiq": 67.0,
+     "ms": 129,
+     "psnr": 19.7074,
+     "ssim": 0.4427,
+     "lpips": 0.5113,
+     "identity": 0.1623
+    }
+   }
+  },
+  {
+   "name": "celeba-00000396",
+   "input": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00000396.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00000396.truth.png",
+   "outputs": {
+    "none": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/none/celeba-00000396.png",
+     "musiq": 17.54,
+     "ms": 0,
+     "psnr": 22.1094,
+     "ssim": 0.6109,
+     "lpips": 0.7683,
+     "identity": 0.1459
+    },
+    "gfpgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/gfpgan/celeba-00000396.png",
+     "musiq": 77.48,
+     "ms": 49,
+     "psnr": 19.0002,
+     "ssim": 0.4487,
+     "lpips": 0.4535,
+     "identity": 0.2534
+    },
+    "codeformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/codeformer/celeba-00000396.png",
+     "musiq": 76.33,
+     "ms": 132,
+     "psnr": 20.6968,
+     "ssim": 0.4865,
+     "lpips": 0.415,
+     "identity": 0.2307
+    },
+    "restoreformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/restoreformer/celeba-00000396.png",
+     "musiq": 68.19,
+     "ms": 128,
+     "psnr": 21.4594,
+     "ssim": 0.5058,
+     "lpips": 0.4011,
+     "identity": 0.0995
+    }
+   }
+  },
+  {
+   "name": "celeba-00001470",
+   "input": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00001470.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00001470.truth.png",
+   "outputs": {
+    "none": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/none/celeba-00001470.png",
+     "musiq": 13.38,
+     "ms": 0,
+     "psnr": 21.2736,
+     "ssim": 0.6606,
+     "lpips": 0.7289,
+     "identity": 0.1721
+    },
+    "gfpgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/gfpgan/celeba-00001470.png",
+     "musiq": 77.39,
+     "ms": 49,
+     "psnr": 18.4732,
+     "ssim": 0.503,
+     "lpips": 0.4096,
+     "identity": 0.0939
+    },
+    "codeformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/codeformer/celeba-00001470.png",
+     "musiq": 76.6,
+     "ms": 133,
+     "psnr": 20.3239,
+     "ssim": 0.5497,
+     "lpips": 0.385,
+     "identity": 0.1867
+    },
+    "restoreformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/restoreformer/celeba-00001470.png",
+     "musiq": 73.31,
+     "ms": 128,
+     "psnr": 20.3118,
+     "ssim": 0.4956,
+     "lpips": 0.3978,
+     "identity": 0.1807
+    }
+   }
+  },
+  {
+   "name": "celeba-00001408",
+   "input": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00001408.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00001408.truth.png",
+   "outputs": {
+    "none": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/none/celeba-00001408.png",
+     "musiq": 14.13,
+     "ms": 0,
+     "psnr": 20.5829,
+     "ssim": 0.5666,
+     "lpips": 0.8121,
+     "identity": 0.0954
+    },
+    "gfpgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/gfpgan/celeba-00001408.png",
+     "musiq": 77.25,
+     "ms": 49,
+     "psnr": 18.4482,
+     "ssim": 0.3971,
+     "lpips": 0.3826,
+     "identity": 0.1385
+    },
+    "codeformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/codeformer/celeba-00001408.png",
+     "musiq": 77.69,
+     "ms": 133,
+     "psnr": 19.4396,
+     "ssim": 0.4078,
+     "lpips": 0.4136,
+     "identity": 0.2213
+    },
+    "restoreformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/restoreformer/celeba-00001408.png",
+     "musiq": 71.93,
+     "ms": 130,
+     "psnr": 19.4392,
+     "ssim": 0.423,
+     "lpips": 0.4631,
+     "identity": 0.0602
+    }
+   }
+  },
+  {
+   "name": "celeba-00002472",
+   "input": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00002472.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00002472.truth.png",
+   "outputs": {
+    "none": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/none/celeba-00002472.png",
+     "musiq": 14.81,
+     "ms": 0,
+     "psnr": 24.2357,
+     "ssim": 0.8131,
+     "lpips": 0.6778,
+     "identity": 0.1625
+    },
+    "gfpgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/gfpgan/celeba-00002472.png",
+     "musiq": 77.12,
+     "ms": 49,
+     "psnr": 19.3798,
+     "ssim": 0.6597,
+     "lpips": 0.4922,
+     "identity": 0.0698
+    },
+    "codeformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/codeformer/celeba-00002472.png",
+     "musiq": 75.84,
+     "ms": 131,
+     "psnr": 21.8797,
+     "ssim": 0.6557,
+     "lpips": 0.4407,
+     "identity": 0.1452
+    },
+    "restoreformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/restoreformer/celeba-00002472.png",
+     "musiq": 68.86,
+     "ms": 128,
+     "psnr": 22.6546,
+     "ssim": 0.5776,
+     "lpips": 0.4808,
+     "identity": 0.2933
+    }
+   }
+  },
+  {
+   "name": "celeba-00001083",
+   "input": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00001083.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00001083.truth.png",
+   "outputs": {
+    "none": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/none/celeba-00001083.png",
+     "musiq": 13.4,
+     "ms": 0,
+     "psnr": 20.0339,
+     "ssim": 0.4633,
+     "lpips": 0.8636,
+     "identity": 0.2129
+    },
+    "gfpgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/gfpgan/celeba-00001083.png",
+     "musiq": 76.94,
+     "ms": 50,
+     "psnr": 18.3887,
+     "ssim": 0.3881,
+     "lpips": 0.436,
+     "identity": 0.1296
+    },
+    "codeformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/codeformer/celeba-00001083.png",
+     "musiq": 77.16,
+     "ms": 132,
+     "psnr": 18.787,
+     "ssim": 0.3693,
+     "lpips": 0.437,
+     "identity": 0.2135
+    },
+    "restoreformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/restoreformer/celeba-00001083.png",
+     "musiq": 75.73,
+     "ms": 130,
+     "psnr": 19.8432,
+     "ssim": 0.4022,
+     "lpips": 0.4376,
+     "identity": 0.3155
+    }
+   }
+  },
+  {
+   "name": "celeba-00000177",
+   "input": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00000177.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00000177.truth.png",
+   "outputs": {
+    "none": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/none/celeba-00000177.png",
+     "musiq": 13.46,
+     "ms": 0,
+     "psnr": 21.3799,
+     "ssim": 0.7379,
+     "lpips": 0.6735,
+     "identity": 0.0628
+    },
+    "gfpgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/gfpgan/celeba-00000177.png",
+     "musiq": 77.71,
+     "ms": 51,
+     "psnr": 19.2899,
+     "ssim": 0.5572,
+     "lpips": 0.475,
+     "identity": 0.2193
+    },
+    "codeformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/codeformer/celeba-00000177.png",
+     "musiq": 77.94,
+     "ms": 133,
+     "psnr": 21.309,
+     "ssim": 0.6091,
+     "lpips": 0.3499,
+     "identity": 0.3847
+    },
+    "restoreformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/restoreformer/celeba-00000177.png",
+     "musiq": 76.18,
+     "ms": 132,
+     "psnr": 20.3136,
+     "ssim": 0.498,
+     "lpips": 0.4497,
+     "identity": 0.3614
+    }
+   }
+  },
+  {
+   "name": "celeba-00002988",
+   "input": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00002988.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00002988.truth.png",
+   "outputs": {
+    "none": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/none/celeba-00002988.png",
+     "musiq": 12.7,
+     "ms": 0,
+     "psnr": 20.9195,
+     "ssim": 0.5925,
+     "lpips": 0.7865,
+     "identity": 0.0966
+    },
+    "gfpgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/gfpgan/celeba-00002988.png",
+     "musiq": 77.66,
+     "ms": 51,
+     "psnr": 19.5929,
+     "ssim": 0.5494,
+     "lpips": 0.4472,
+     "identity": 0.235
+    },
+    "codeformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/codeformer/celeba-00002988.png",
+     "musiq": 76.95,
+     "ms": 139,
+     "psnr": 20.1578,
+     "ssim": 0.5573,
+     "lpips": 0.4554,
+     "identity": 0.1786
+    },
+    "restoreformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/restoreformer/celeba-00002988.png",
+     "musiq": 72.93,
+     "ms": 133,
+     "psnr": 20.5404,
+     "ssim": 0.514,
+     "lpips": 0.5178,
+     "identity": 0.1112
+    }
+   }
+  },
+  {
+   "name": "celeba-00001881",
+   "input": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00001881.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00001881.truth.png",
+   "outputs": {
+    "none": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/none/celeba-00001881.png",
+     "musiq": 14.67,
+     "ms": 0,
+     "psnr": 19.9418,
+     "ssim": 0.6874,
+     "lpips": 0.6516,
+     "identity": 0.154
+    },
+    "gfpgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/gfpgan/celeba-00001881.png",
+     "musiq": 77.07,
+     "ms": 52,
+     "psnr": 18.6416,
+     "ssim": 0.5983,
+     "lpips": 0.3748,
+     "identity": 0.0231
+    },
+    "codeformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/codeformer/celeba-00001881.png",
+     "musiq": 76.9,
+     "ms": 138,
+     "psnr": 20.4993,
+     "ssim": 0.5991,
+     "lpips": 0.345,
+     "identity": 0.0755
+    },
+    "restoreformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/restoreformer/celeba-00001881.png",
+     "musiq": 73.0,
+     "ms": 139,
+     "psnr": 19.609,
+     "ssim": 0.5763,
+     "lpips": 0.4227,
+     "identity": 0.1278
+    }
+   }
+  },
+  {
+   "name": "celeba-00002196",
+   "input": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00002196.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00002196.truth.png",
+   "outputs": {
+    "none": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/none/celeba-00002196.png",
+     "musiq": 14.29,
+     "ms": 0,
+     "psnr": 20.6629,
+     "ssim": 0.6863,
+     "lpips": 0.7332,
+     "identity": 0.0882
+    },
+    "gfpgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/gfpgan/celeba-00002196.png",
+     "musiq": 76.55,
+     "ms": 55,
+     "psnr": 19.573,
+     "ssim": 0.597,
+     "lpips": 0.3111,
+     "identity": 0.2454
+    },
+    "codeformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/codeformer/celeba-00002196.png",
+     "musiq": 77.88,
+     "ms": 138,
+     "psnr": 20.3898,
+     "ssim": 0.5606,
+     "lpips": 0.3473,
+     "identity": 0.1701
+    },
+    "restoreformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/restoreformer/celeba-00002196.png",
+     "musiq": 77.35,
+     "ms": 133,
+     "psnr": 18.9997,
+     "ssim": 0.495,
+     "lpips": 0.474,
+     "identity": 0.0802
+    }
+   }
+  },
+  {
+   "name": "celeba-00000511",
+   "input": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00000511.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00000511.truth.png",
+   "outputs": {
+    "none": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/none/celeba-00000511.png",
+     "musiq": 14.36,
+     "ms": 0,
+     "psnr": 23.2457,
+     "ssim": 0.7688,
+     "lpips": 0.671,
+     "identity": 0.0267
+    },
+    "gfpgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/gfpgan/celeba-00000511.png",
+     "musiq": 76.88,
+     "ms": 50,
+     "psnr": 19.7321,
+     "ssim": 0.6183,
+     "lpips": 0.4181,
+     "identity": 0.1262
+    },
+    "codeformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/codeformer/celeba-00000511.png",
+     "musiq": 76.38,
+     "ms": 137,
+     "psnr": 21.9818,
+     "ssim": 0.6068,
+     "lpips": 0.4225,
+     "identity": 0.1676
+    },
+    "restoreformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/restoreformer/celeba-00000511.png",
+     "musiq": 72.93,
+     "ms": 132,
+     "psnr": 22.2487,
+     "ssim": 0.6015,
+     "lpips": 0.4129,
+     "identity": 0.1186
+    }
+   }
+  },
+  {
+   "name": "celeba-00001550",
+   "input": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00001550.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00001550.truth.png",
+   "outputs": {
+    "none": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/none/celeba-00001550.png",
+     "musiq": 12.8,
+     "ms": 0,
+     "psnr": 22.6484,
+     "ssim": 0.6757,
+     "lpips": 0.6908,
+     "identity": 0.1939
+    },
+    "gfpgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/gfpgan/celeba-00001550.png",
+     "musiq": 77.12,
+     "ms": 49,
+     "psnr": 19.849,
+     "ssim": 0.414,
+     "lpips": 0.4343,
+     "identity": 0.332
+    },
+    "codeformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/codeformer/celeba-00001550.png",
+     "musiq": 73.63,
+     "ms": 135,
+     "psnr": 22.4553,
+     "ssim": 0.4986,
+     "lpips": 0.4767,
+     "identity": 0.2809
+    },
+    "restoreformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/restoreformer/celeba-00001550.png",
+     "musiq": 66.14,
+     "ms": 132,
+     "psnr": 22.9907,
+     "ssim": 0.5911,
+     "lpips": 0.3553,
+     "identity": 0.2854
+    }
+   }
+  },
+  {
+   "name": "celeba-00000322",
+   "input": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00000322.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00000322.truth.png",
+   "outputs": {
+    "none": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/none/celeba-00000322.png",
+     "musiq": 13.13,
+     "ms": 0,
+     "psnr": 21.2776,
+     "ssim": 0.7912,
+     "lpips": 0.6437,
+     "identity": 0.062
+    },
+    "gfpgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/gfpgan/celeba-00000322.png",
+     "musiq": 77.53,
+     "ms": 50,
+     "psnr": 19.2196,
+     "ssim": 0.7281,
+     "lpips": 0.3072,
+     "identity": 0.1315
+    },
+    "codeformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/codeformer/celeba-00000322.png",
+     "musiq": 75.63,
+     "ms": 134,
+     "psnr": 20.6557,
+     "ssim": 0.7508,
+     "lpips": 0.3136,
+     "identity": 0.1521
+    },
+    "restoreformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/restoreformer/celeba-00000322.png",
+     "musiq": 69.5,
+     "ms": 135,
+     "psnr": 20.2589,
+     "ssim": 0.6728,
+     "lpips": 0.4707,
+     "identity": 0.038
+    }
+   }
+  },
+  {
+   "name": "celeba-00002261",
+   "input": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00002261.png",
+   "truth": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00002261.truth.png",
+   "outputs": {
+    "none": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/none/celeba-00002261.png",
+     "musiq": 13.97,
+     "ms": 0,
+     "psnr": 22.7926,
+     "ssim": 0.7485,
+     "lpips": 0.5916,
+     "identity": 0.0588
+    },
+    "gfpgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/gfpgan/celeba-00002261.png",
+     "musiq": 77.88,
+     "ms": 50,
+     "psnr": 20.0732,
+     "ssim": 0.5507,
+     "lpips": 0.3455,
+     "identity": 0.2049
+    },
+    "codeformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/codeformer/celeba-00002261.png",
+     "musiq": 77.16,
+     "ms": 137,
+     "psnr": 22.8824,
+     "ssim": 0.6096,
+     "lpips": 0.2857,
+     "identity": 0.3355
+    },
+    "restoreformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/restoreformer/celeba-00002261.png",
+     "musiq": 73.75,
+     "ms": 134,
+     "psnr": 22.8805,
+     "ssim": 0.6277,
+     "lpips": 0.2836,
+     "identity": 0.2581
+    }
+   }
+  },
+  {
+   "name": "wider-0300",
+   "input": ".temp/tasks/ai-image/files/editing/samples/face/wider-0300.png",
+   "truth": null,
+   "outputs": {
+    "none": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/none/wider-0300.png",
+     "musiq": 22.21,
+     "ms": 0
+    },
+    "gfpgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/gfpgan/wider-0300.png",
+     "musiq": 77.18,
+     "ms": 50
+    },
+    "codeformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/codeformer/wider-0300.png",
+     "musiq": 71.08,
+     "ms": 137
+    },
+    "restoreformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/restoreformer/wider-0300.png",
+     "musiq": 72.21,
+     "ms": 148
+    }
+   }
+  },
+  {
+   "name": "wider-0849",
+   "input": ".temp/tasks/ai-image/files/editing/samples/face/wider-0849.png",
+   "truth": null,
+   "outputs": {
+    "none": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/none/wider-0849.png",
+     "musiq": 13.65,
+     "ms": 0
+    },
+    "gfpgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/gfpgan/wider-0849.png",
+     "musiq": 77.78,
+     "ms": 53
+    },
+    "codeformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/codeformer/wider-0849.png",
+     "musiq": 77.28,
+     "ms": 144
+    },
+    "restoreformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/restoreformer/wider-0849.png",
+     "musiq": 73.98,
+     "ms": 144
+    }
+   }
+  },
+  {
+   "name": "wider-0643",
+   "input": ".temp/tasks/ai-image/files/editing/samples/face/wider-0643.png",
+   "truth": null,
+   "outputs": {
+    "none": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/none/wider-0643.png",
+     "musiq": 12.82,
+     "ms": 0
+    },
+    "gfpgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/gfpgan/wider-0643.png",
+     "musiq": 77.57,
+     "ms": 52
+    },
+    "codeformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/codeformer/wider-0643.png",
+     "musiq": 71.99,
+     "ms": 151
+    },
+    "restoreformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/restoreformer/wider-0643.png",
+     "musiq": 64.66,
+     "ms": 153
+    }
+   }
+  },
+  {
+   "name": "wider-0633",
+   "input": ".temp/tasks/ai-image/files/editing/samples/face/wider-0633.png",
+   "truth": null,
+   "outputs": {
+    "none": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/none/wider-0633.png",
+     "musiq": 22.38,
+     "ms": 0
+    },
+    "gfpgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/gfpgan/wider-0633.png",
+     "musiq": 76.31,
+     "ms": 55
+    },
+    "codeformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/codeformer/wider-0633.png",
+     "musiq": 74.77,
+     "ms": 149
+    },
+    "restoreformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/restoreformer/wider-0633.png",
+     "musiq": 75.24,
+     "ms": 167
+    }
+   }
+  },
+  {
+   "name": "wider-0906",
+   "input": ".temp/tasks/ai-image/files/editing/samples/face/wider-0906.png",
+   "truth": null,
+   "outputs": {
+    "none": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/none/wider-0906.png",
+     "musiq": 13.25,
+     "ms": 0
+    },
+    "gfpgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/gfpgan/wider-0906.png",
+     "musiq": 76.92,
+     "ms": 61
+    },
+    "codeformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/codeformer/wider-0906.png",
+     "musiq": 72.1,
+     "ms": 160
+    },
+    "restoreformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/restoreformer/wider-0906.png",
+     "musiq": 66.75,
+     "ms": 151
+    }
+   }
+  },
+  {
+   "name": "wider-0882",
+   "input": ".temp/tasks/ai-image/files/editing/samples/face/wider-0882.png",
+   "truth": null,
+   "outputs": {
+    "none": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/none/wider-0882.png",
+     "musiq": 13.69,
+     "ms": 0
+    },
+    "gfpgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/gfpgan/wider-0882.png",
+     "musiq": 77.93,
+     "ms": 54
+    },
+    "codeformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/codeformer/wider-0882.png",
+     "musiq": 73.32,
+     "ms": 145
+    },
+    "restoreformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/restoreformer/wider-0882.png",
+     "musiq": 70.93,
+     "ms": 142
+    }
+   }
+  },
+  {
+   "name": "wider-0370",
+   "input": ".temp/tasks/ai-image/files/editing/samples/face/wider-0370.png",
+   "truth": null,
+   "outputs": {
+    "none": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/none/wider-0370.png",
+     "musiq": 14.09,
+     "ms": 0
+    },
+    "gfpgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/gfpgan/wider-0370.png",
+     "musiq": 72.76,
+     "ms": 52
+    },
+    "codeformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/codeformer/wider-0370.png",
+     "musiq": 72.67,
+     "ms": 148
+    },
+    "restoreformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/restoreformer/wider-0370.png",
+     "musiq": 59.48,
+     "ms": 135
+    }
+   }
+  },
+  {
+   "name": "wider-0591",
+   "input": ".temp/tasks/ai-image/files/editing/samples/face/wider-0591.png",
+   "truth": null,
+   "outputs": {
+    "none": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/none/wider-0591.png",
+     "musiq": 12.97,
+     "ms": 0
+    },
+    "gfpgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/gfpgan/wider-0591.png",
+     "musiq": 76.28,
+     "ms": 50
+    },
+    "codeformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/codeformer/wider-0591.png",
+     "musiq": 72.2,
+     "ms": 136
+    },
+    "restoreformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/restoreformer/wider-0591.png",
+     "musiq": 72.88,
+     "ms": 133
+    }
+   }
+  },
+  {
+   "name": "wider-0196",
+   "input": ".temp/tasks/ai-image/files/editing/samples/face/wider-0196.png",
+   "truth": null,
+   "outputs": {
+    "none": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/none/wider-0196.png",
+     "musiq": 12.66,
+     "ms": 0
+    },
+    "gfpgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/gfpgan/wider-0196.png",
+     "musiq": 77.87,
+     "ms": 51
+    },
+    "codeformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/codeformer/wider-0196.png",
+     "musiq": 66.51,
+     "ms": 134
+    },
+    "restoreformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/restoreformer/wider-0196.png",
+     "musiq": 56.48,
+     "ms": 132
+    }
+   }
+  },
+  {
+   "name": "wider-0721",
+   "input": ".temp/tasks/ai-image/files/editing/samples/face/wider-0721.png",
+   "truth": null,
+   "outputs": {
+    "none": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/none/wider-0721.png",
+     "musiq": 11.97,
+     "ms": 0
+    },
+    "gfpgan": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/gfpgan/wider-0721.png",
+     "musiq": 76.49,
+     "ms": 50
+    },
+    "codeformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/codeformer/wider-0721.png",
+     "musiq": 75.97,
+     "ms": 135
+    },
+    "restoreformer": {
+     "image": ".temp/tasks/ai-image/files/editing/results/face/restoreformer/wider-0721.png",
+     "musiq": 65.77,
+     "ms": 132
+    }
+   }
+  }
+ ]
+}

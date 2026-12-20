@@ -1,0 +1,69 @@
+{
+  "note": "官方只发在 GitHub 发布页的权重，放 ~/.cache/ai-image/editing/；有官方 HF / 魔搭仓库的不在这里，脚本里用 org/repo:文件名 从 HF 缓存读。缺文件时跑 pnpm editing:weights",
+  "weights": [
+    {
+      "file": "big-lama.pt",
+      "name": "LaMa（擦除补全）",
+      "url": "https://github.com/Sanster/models/releases/download/add_big_lama/big-lama.pt",
+      "license": "Apache-2.0",
+      "sha256": "344c77bbcb158f17dd143070d1e789f38a66c04202311ae3a258ef66667a9ea9",
+      "bytes": 205669692
+    },
+    {
+      "file": "Places_512_FullData_G.pth",
+      "name": "MAT（擦除补全）",
+      "url": "https://github.com/Sanster/models/releases/download/add_mat/Places_512_FullData_G.pth",
+      "license": "待核实（MAT 作者仓库）",
+      "sha256": "0512e37ebba3986b0355130b2e2c1f95736d0778ac82e91b1212b4b21c231312",
+      "bytes": 250619359
+    },
+    {
+      "file": "RealESRGAN_x4plus.pth",
+      "name": "Real-ESRGAN（放大）",
+      "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth",
+      "license": "BSD-3-Clause",
+      "sha256": "4fa0d38905f75ac06eb49a7951b426670021be3018265fd191d2125df9d682f1",
+      "bytes": 67040989
+    },
+    {
+      "file": "001_classicalSR_DF2K_s64w8_SwinIR-M_x4.pth",
+      "name": "SwinIR 经典版（放大）",
+      "url": "https://github.com/JingyunLiang/SwinIR/releases/download/v0.0/001_classicalSR_DF2K_s64w8_SwinIR-M_x4.pth",
+      "license": "Apache-2.0",
+      "sha256": "4e78e33f22c1aa8a773db0cf4a7381bae97c2362c717f155439ebc690cbd9215",
+      "bytes": 67869037
+    },
+    {
+      "file": "003_realSR_BSRGAN_DFO_s64w8_SwinIR-M_x4_GAN.pth",
+      "name": "SwinIR GAN 版（放大）",
+      "url": "https://github.com/JingyunLiang/SwinIR/releases/download/v0.0/003_realSR_BSRGAN_DFO_s64w8_SwinIR-M_x4_GAN.pth",
+      "license": "Apache-2.0",
+      "sha256": "b9afb61e65e04eb7f8aba5095d070bbe9af28df76acd0c9405aeb33b814bcfc6",
+      "bytes": 67129861
+    },
+    {
+      "file": "GFPGANv1.4.pth",
+      "name": "GFPGAN v1.4（修脸）",
+      "url": "https://github.com/TencentARC/GFPGAN/releases/download/v1.3.0/GFPGANv1.4.pth",
+      "license": "Apache-2.0",
+      "sha256": "e2cd4703ab14f4d01fd1383a8a8b266f9a5833dacee8e6a79d3bf21a1b6be5ad",
+      "bytes": 348632874
+    },
+    {
+      "file": "codeformer.pth",
+      "name": "CodeFormer（修脸）",
+      "url": "https://github.com/sczhou/CodeFormer/releases/download/v0.1.0/codeformer.pth",
+      "license": "S-Lab License 1.0，非商用",
+      "sha256": "1009e537e0c2a07d4cabce6355f53cb66767cd4b4297ec7a4a64ca4b8a5684b7",
+      "bytes": 376637898
+    },
+    {
+      "file": "RestoreFormer.pth",
+      "name": "RestoreFormer（修脸）",
+      "url": "https://github.com/TencentARC/GFPGAN/releases/download/v1.3.4/RestoreFormer.pth",
+      "license": "待核实（RestoreFormer 作者仓库）",
+      "sha256": "07404d446d62ca3d5ed38b1de09a947a1e77d46dbccec961a74d713a8f24ace0",
+      "bytes": 290785322
+    }
+  ]
+}
