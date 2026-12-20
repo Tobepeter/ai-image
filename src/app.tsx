@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router'
 import { Aperture, Boxes, Brush, Clapperboard, MessageSquareText, Tags, Gamepad2, Image, LayoutGrid, Lightbulb, Palette, ScanEye, Scissors } from 'lucide-react'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { Alert, AlertTitle } from '@/components/ui/alert'
@@ -47,8 +47,22 @@ const pages = [
 
 // 视觉看板：shadcn 默认 Sidebar，右侧一页一个结论
 export function App() {
-  const [currId, setCurrId] = useHashPage()
-  const curr = pages.find(page => page.id === currId) ?? pages[0]
+  const location = useLocation()
+  // 兼容旧的 #editing 链接
+  if (location.hash.length > 1) return <Navigate to={`/${location.hash.slice(1)}`} replace />
+  return (
+    <Routes>
+      <Route path='/:page/:tab?' element={<Layout />} />
+      <Route path='*' element={<Navigate to={`/${pages[0].id}`} replace />} />
+    </Routes>
+  )
+}
+
+function Layout() {
+  const params = useParams()
+  const navigate = useNavigate()
+  const curr = pages.find(page => page.id === params.page)
+  if (!curr) return <Navigate to={`/${pages[0].id}`} replace />
   const Page = curr.page
 
   return (
@@ -76,7 +90,7 @@ export function App() {
               <SidebarMenu>
                 {pages.map(page => (
                   <SidebarMenuItem key={page.id}>
-                    <SidebarMenuButton isActive={page.id === curr.id} tooltip={page.label} onClick={() => setCurrId(page.id)}>
+                    <SidebarMenuButton isActive={page.id === curr.id} tooltip={page.label} onClick={() => navigate(`/${page.id}`)}>
                       <page.icon />
                       <span>{page.label}</span>
                     </SidebarMenuButton>
@@ -115,26 +129,9 @@ export function App() {
             <Lightbulb />
             <AlertTitle>{curr.claim}</AlertTitle>
           </Alert>
-          <Page />
+          <Page key={curr.id} />
         </div>
       </SidebarInset>
     </SidebarProvider>
   )
-}
-
-// 当前页记在地址 hash 里，刷新和前进后退都保留
-function useHashPage() {
-  const read = () => location.hash.slice(1)
-  const [id, setId] = useState(read)
-
-  useEffect(() => {
-    const onChange = () => setId(read())
-    window.addEventListener('hashchange', onChange)
-    return () => window.removeEventListener('hashchange', onChange)
-  }, [])
-
-  const go = (next: string) => {
-    location.hash = next
-  }
-  return [id, go] as const
 }

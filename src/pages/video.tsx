@@ -4,15 +4,18 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { VerdictIcon } from '@/components/verdict-icon'
 import { VideoReview } from '@/components/video-review'
+import { useQuery, useTab } from '@/lib/route'
 import { clock, detectorIds, detectorNames, videos } from '@/data/video'
 import type { Verdict } from '@/data/verdict'
 
 // 视频快速理解：结论（两张表）和体验（看视频 + 关键帧）分开
 export function VideoPage() {
   const bbc = videos.find(video => video.truth)
+  const [tab, setTab] = useTab('summary')
+  const [stem, setStem] = useQuery('video', videos[0]?.stem)
 
   return (
-    <Tabs defaultValue='summary'>
+    <Tabs value={tab} onValueChange={setTab}>
       <TabsList>
         <TabsTrigger value='summary'>结论</TabsTrigger>
         <TabsTrigger value='try'>体验</TabsTrigger>
@@ -151,7 +154,7 @@ export function VideoPage() {
 
       {/* 体验：选一段视频 */}
       <TabsContent value='try'>
-        <Tabs defaultValue={videos[0]?.stem}>
+        <Tabs value={stem} onValueChange={setStem}>
           <TabsList variant='line'>
             {videos.map(video => (
               <TabsTrigger key={video.stem} value={video.stem}>

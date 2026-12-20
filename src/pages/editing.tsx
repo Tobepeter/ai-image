@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useQuery, useTab } from '@/lib/route'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -10,8 +10,9 @@ import { fileUrl } from '@/lib/file'
 
 // 图片编辑：总览 + 每类一个标签；目前只有专用小模型，以后再加通用指令改图
 export function EditingPage() {
+  const [tab, setTab] = useTab('summary')
   return (
-    <Tabs defaultValue='summary'>
+    <Tabs value={tab} onValueChange={setTab}>
       <TabsList>
         <TabsTrigger value='summary'>总览</TabsTrigger>
         {editingCategories.map(category => (
@@ -113,15 +114,16 @@ export function EditingPage() {
 
 // 真实去字：选一张图，去字前后大图并排
 function DetextGallery() {
-  const [index, setIndex] = useState(0)
-  const row = detext.rows[index]
+  const [order, setOrder] = useQuery('case', '1')
+  const index = Number(order) - 1
+  const row = detext.rows[index] ?? detext.rows[0]
   const items = [row.input, row.output].map(image => ({ src: fileUrl(image.src), width: image.width, height: image.height }))
 
   return (
     <div className='grid gap-4'>
       <div className='flex flex-wrap gap-2'>
         {detext.rows.map((item, i) => (
-          <Button key={item.name} size='sm' variant={i === index ? 'secondary' : 'ghost'} onClick={() => setIndex(i)}>
+          <Button key={item.name} size='sm' variant={i === index ? 'secondary' : 'ghost'} onClick={() => setOrder(String(i + 1))}>
             {item.name}
           </Button>
         ))}

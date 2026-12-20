@@ -8,17 +8,19 @@ import { visionSampleRoot } from '@/data/apple-vision'
 import { captionExamples, captionPicks, captionRuns, captionSamples } from '@/data/caption'
 import { batchTime } from '@/data/classify'
 import { fileUrl } from '@/lib/file'
+import { useTab } from '@/lib/route'
 
 // 一句话描述：结论（三个候选怎么选、要点、同图对比）和明细（全部模型的对比表、每张图结果）分开
 export function CaptionPage() {
   const items = captionSamples.map(sample => ({ src: fileUrl(`${visionSampleRoot}/${sample.file}`), width: sample.width, height: sample.height }))
+  const [tab, setTab] = useTab('summary')
   const picks = captionPicks.map(pick => ({ ...pick, run: captionRuns.find(run => run.id === pick.id) }))
   const pickIndex = picks.map(pick => captionRuns.findIndex(run => run.id === pick.id))
   const examples = captionExamples.map(example => ({ ...example, sample: captionSamples.find(sample => sample.file === example.file) }))
   const exampleItems = examples.map(example => items[captionSamples.indexOf(example.sample)])
 
   return (
-    <Tabs defaultValue='summary'>
+    <Tabs value={tab} onValueChange={setTab}>
       <TabsList>
         <TabsTrigger value='summary'>结论</TabsTrigger>
         <TabsTrigger value='detail'>明细</TabsTrigger>

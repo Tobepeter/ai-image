@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { ImageFrame } from '@/components/common/image-frame/image-frame'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -8,12 +7,14 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { VerdictIcon } from '@/components/verdict-icon'
 import type { EditCategory, Img } from '@/data/editing'
 import { fileUrl } from '@/lib/file'
+import { useQuery } from '@/lib/route'
 
 // 一类编辑：先看图（选一个用例，各方法大图并排），数据放第二个标签
 export function EditCompare(props: { category: EditCategory }) {
   const { category } = props
+  const [view, setView] = useQuery('view', 'images')
   return (
-    <Tabs defaultValue='images'>
+    <Tabs value={view} onValueChange={setView}>
       <TabsList variant='line'>
         <TabsTrigger value='images'>对比</TabsTrigger>
         <TabsTrigger value='data'>数据</TabsTrigger>
@@ -31,8 +32,9 @@ export function EditCompare(props: { category: EditCategory }) {
 // 选用例 + 大图并排；点图预览时可在这一组里左右切换
 function CaseGallery(props: { category: EditCategory }) {
   const { category } = props
-  const [index, setIndex] = useState(0)
-  const row = category.rows[index]
+  const [order, setOrder] = useQuery('case', '1')
+  const index = Number(order) - 1
+  const row = category.rows[index] ?? category.rows[0]
   const metric = category.metrics[0]
   const tiles = [
     { label: '输入', image: row.input },
@@ -46,7 +48,7 @@ function CaseGallery(props: { category: EditCategory }) {
       {/* 用例选择 */}
       <div className='flex flex-wrap gap-2'>
         {category.rows.map((item, i) => (
-          <Button key={item.name + i} size='sm' variant={i === index ? 'secondary' : 'ghost'} onClick={() => setIndex(i)}>
+          <Button key={item.name + i} size='sm' variant={i === index ? 'secondary' : 'ghost'} onClick={() => setOrder(String(i + 1))}>
             {item.name}
           </Button>
         ))}

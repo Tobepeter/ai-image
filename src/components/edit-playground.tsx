@@ -1,8 +1,9 @@
 import { useRef, useState, type PropsWithChildren } from 'react'
 import { Upload } from 'lucide-react'
+import { useSearchParams } from 'react-router'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { BigImage } from '@/components/edit-compare'
 import { detext, editingCategories, type Img } from '@/data/editing'
 import { fileUrl } from '@/lib/file'
@@ -14,21 +15,29 @@ const actions: Record<string, { label: string; models: Record<string, string> }>
 
 // 试一试：选动作、模型、图，直接调本机模型；只在 pnpm dev 下可用
 export function EditPlayground() {
-  const [action, setAction] = useState('detext')
-  const [model, setModel] = useState('lama')
-  const [image, setImage] = useState<Img>(() => samplesOf('detext')[0])
+  // 动作、模型、样本记在 query 里，换动作时模型和样本回到默认
+  const [search, setSearch] = useSearchParams()
+  const action = actions[search.get('action')] ? search.get('action') : 'detext'
+  const model = search.get('model') ?? Object.keys(actions[action].models)[0]
+  const samples = samplesOf(action)
+  const sample = Number(search.get('sample') ?? 1)
+  const [uploaded, setUploaded] = useState<Img>()
+  const image = uploaded ?? samples[sample - 1] ?? samples[0]
   const [result, setResult] = useState<RunResult>()
   const [state, setState] = useState<'idle' | 'running' | 'error'>('idle')
   const [error, setError] = useState('')
   const [dragging, setDragging] = useState(false)
   const upload = useRef<HTMLInputElement>(null)
-  const samples = samplesOf(action)
 
-  function pickAction(id: string) {
-    setAction(id)
-    setModel(Object.keys(actions[id].models)[0])
-    setImage(samplesOf(id)[0])
+  function patch(next: Record<string, string>) {
+    setSearch(next, { replace: true })
     setResult(undefined)
+  }
+  const pickAction = (id: string) => patch(id === 'detext' ? {} : { action: id })
+  const pickModel = (id: string) => patch({ ...Object.fromEntries(search), model: id })
+  const pickSample = (i: number) => {
+    setUploaded(undefined)
+    patch({ ...Object.fromEntries(search), sample: String(i + 1) })
   }
 
   function pickFile(file: File) {
@@ -36,7 +45,7 @@ export function EditPlayground() {
     reader.onload = () => {
       const src = String(reader.result)
       const probe = new Image()
-      probe.onload = () => setImage({ src, width: probe.naturalWidth, height: probe.naturalHeight })
+      probe.onload = () => setUploaded({ src, width: probe.naturalWidth, height: probe.naturalHeight })
       probe.src = src
     }
     reader.readAsDataURL(file)
@@ -69,22 +78,17 @@ export function EditPlayground() {
       </Row>
       <Row label='模型'>
         {Object.entries(actions[action].models).map(([id, name]) => (
-          <Button key={id} size='sm' variant={id === model ? 'secondary' : 'ghost'} onClick={() => setModel(id)}>
+          <Button key={id} size='sm' variant={id === model ? 'secondary' : 'ghost'} onClick={() => pickModel(id)}>
             {name}
           </Button>
         ))}
       </Row>
-      <Row label='图片'>
-        {samples.map((sample, i) => (
-          <Button key={sample.src} size='sm' variant={sample.src === image.src ? 'secondary' : 'ghost'} onClick={() => (setImage(sample), setResult(undefined))}>
-            样本 {i + 1}
+      <Row label='样本'>
+        {samples.map((item, i) => (
+          <Button key={item.src} size='sm' variant={item.src === image.src ? 'secondary' : 'ghost'} onClick={() => pickSample(i)}>
+            {i + 1}
           </Button>
         ))}
-        <Button size='sm' variant='outline' onClick={() => upload.current.click()}>
-          <Upload />
-          上传
-        </Button>
-        <input ref={upload} type='file' accept='image/*' hidden onChange={e => e.target.files?.[0] && pickFile(e.target.files[0])} />
         <Button size='sm' className='ml-auto min-w-20' disabled={state === 'running'} onClick={run}>
           {state === 'running' ? '运行中…' : '运行'}
         </Button>
@@ -116,6 +120,14 @@ export function EditPlayground() {
             <CardDescription>
               {(result?.input ?? image).width}×{(result?.input ?? image).height}
             </CardDescription>
+            {/* 上传就在输入卡上，也能直接把图拖进来 */}
+            <CardAction>
+              <Button size='sm' variant='outline' onClick={() => upload.current.click()}>
+                <Upload />
+                上传图片
+              </Button>
+              <input ref={upload} type='file' accept='image/*' hidden onChange={e => e.target.files?.[0] && pickFile(e.target.files[0])} />
+            </CardAction>
           </CardHeader>
           <CardContent>
             <BigImage image={result?.input ?? image} index={0} items={items} />
