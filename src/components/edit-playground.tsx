@@ -3,8 +3,7 @@ import { Upload } from 'lucide-react'
 import { useSearchParams } from 'react-router'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { BigImage } from '@/components/edit-compare'
+import { fitGrid, ImageCard } from '@/components/edit-compare'
 import { detext, editingCategories, type Img } from '@/data/editing'
 import { fileUrl } from '@/lib/file'
 import { cn } from '@/lib/utils'
@@ -67,7 +66,7 @@ export function EditPlayground() {
   const items = result ? [result.input, result.output].map(toItem) : [toItem(image)]
 
   return (
-    <div className='grid gap-4'>
+    <div className='flex min-h-0 flex-1 flex-col gap-4'>
       {/* 动作 / 模型 / 图 */}
       <Row label='动作'>
         {Object.entries(actions).map(([id, item]) => (
@@ -101,10 +100,9 @@ export function EditPlayground() {
       ) : null}
 
       {/* 结果：输入、输出大图并排 */}
-      <div className='grid gap-4 lg:grid-cols-2'>
-        {/* 输入：图可以直接拖进来 */}
-        <Card
-          size='sm'
+      <div className={cn(fitGrid, 'lg:grid-cols-2')}>
+        {/* 输入：上传按钮在卡上，也能直接把图拖进来 */}
+        <ImageCard
           className={cn(dragging && 'ring-2 ring-primary')}
           onDragOver={e => (e.preventDefault(), setDragging(true))}
           onDragLeave={() => setDragging(false)}
@@ -114,32 +112,22 @@ export function EditPlayground() {
             const file = e.dataTransfer.files[0]
             if (file?.type.startsWith('image/')) pickFile(file)
           }}
-        >
-          <CardHeader>
-            <CardTitle>输入</CardTitle>
-            <CardDescription>
-              {(result?.input ?? image).width}×{(result?.input ?? image).height}
-            </CardDescription>
-            {/* 上传就在输入卡上，也能直接把图拖进来 */}
-            <CardAction>
+          label='输入'
+          description={`${(result?.input ?? image).width}×${(result?.input ?? image).height}`}
+          action={
+            <>
               <Button size='sm' variant='outline' onClick={() => upload.current.click()}>
                 <Upload />
                 上传图片
               </Button>
               <input ref={upload} type='file' accept='image/*' hidden onChange={e => e.target.files?.[0] && pickFile(e.target.files[0])} />
-            </CardAction>
-          </CardHeader>
-          <CardContent>
-            <BigImage image={result?.input ?? image} index={0} items={items} />
-          </CardContent>
-        </Card>
-        <Card size='sm'>
-          <CardHeader>
-            <CardTitle>{actions[action].models[model]}</CardTitle>
-            <CardDescription>{result ? describe(result) : '\u00a0'}</CardDescription>
-          </CardHeader>
-          <CardContent>{result ? <BigImage image={result.output} index={1} items={items} /> : null}</CardContent>
-        </Card>
+            </>
+          }
+          image={result?.input ?? image}
+          index={0}
+          items={items}
+        />
+        <ImageCard label={actions[action].models[model]} description={result ? describe(result) : null} image={result?.output} index={1} items={items} />
       </div>
     </div>
   )

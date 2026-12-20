@@ -200,7 +200,11 @@ export const detext = {
   removed: detextReport.removed,
   ms: Math.round(detextReport.cases.reduce((sum, c) => sum + c.ms, 0) / detextReport.cases.length),
   rows: detextReport.cases.map(c => ({
-    name: c.input.split('/').pop().replace('.input.png', '').replace(/^([a-z-]+?)-\1-/, '$1-'),
+    name: c.input
+      .split('/')
+      .pop()
+      .replace('.input.png', '')
+      .replace(/^([a-z-]+?)-\1-/, '$1-'),
     before: c.before,
     after: c.after,
     input: img(c.input),

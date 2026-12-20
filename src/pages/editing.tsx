@@ -2,17 +2,18 @@ import { useQuery, useTab } from '@/lib/route'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { BigImage, EditCompare } from '@/components/edit-compare'
+import { EditCompare, fitGrid, ImageCard } from '@/components/edit-compare'
 import { EditPlayground } from '@/components/edit-playground'
 import { Button } from '@/components/ui/button'
 import { detext, editingCategories } from '@/data/editing'
 import { fileUrl } from '@/lib/file'
+import { cn } from '@/lib/utils'
 
 // 图片编辑：总览 + 每类一个标签；目前只有专用小模型，以后再加通用指令改图
 export function EditingPage() {
   const [tab, setTab] = useTab('summary')
   return (
-    <Tabs value={tab} onValueChange={setTab}>
+    <Tabs value={tab} onValueChange={setTab} className='min-h-0 flex-1'>
       <TabsList>
         <TabsTrigger value='summary'>总览</TabsTrigger>
         {editingCategories.map(category => (
@@ -94,18 +95,18 @@ export function EditingPage() {
 
       {/* 各类 */}
       {editingCategories.map(category => (
-        <TabsContent key={category.id} value={category.id}>
+        <TabsContent key={category.id} value={category.id} className='flex min-h-0 flex-col'>
           <EditCompare category={category} />
         </TabsContent>
       ))}
 
       {/* 真实去字 */}
-      <TabsContent value='detext'>
+      <TabsContent value='detext' className='flex min-h-0 flex-col'>
         <DetextGallery />
       </TabsContent>
 
       {/* 调试入口 */}
-      <TabsContent value='playground'>
+      <TabsContent value='playground' className='flex min-h-0 flex-col'>
         <EditPlayground />
       </TabsContent>
     </Tabs>
@@ -120,7 +121,7 @@ function DetextGallery() {
   const items = [row.input, row.output].map(image => ({ src: fileUrl(image.src), width: image.width, height: image.height }))
 
   return (
-    <div className='grid gap-4'>
+    <div className='flex min-h-0 flex-1 flex-col gap-4'>
       <div className='flex flex-wrap gap-2'>
         {detext.rows.map((item, i) => (
           <Button key={item.name} size='sm' variant={i === index ? 'secondary' : 'ghost'} onClick={() => setOrder(String(i + 1))}>
@@ -128,20 +129,12 @@ function DetextGallery() {
           </Button>
         ))}
       </div>
-      <div className='grid gap-4 lg:grid-cols-2'>
+      <div className={cn(fitGrid, 'lg:grid-cols-2')}>
         {[
           { label: '原图', image: row.input, chars: row.before },
           { label: '去字后', image: row.output, chars: row.after },
         ].map((tile, i) => (
-          <Card key={tile.label} size='sm'>
-            <CardHeader>
-              <CardTitle>{tile.label}</CardTitle>
-              <CardDescription>{tile.chars} 个字</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <BigImage image={tile.image} index={i} items={items} />
-            </CardContent>
-          </Card>
+          <ImageCard key={tile.label} label={tile.label} description={`${tile.chars} 个字`} image={tile.image} index={i} items={items} />
         ))}
       </div>
     </div>
