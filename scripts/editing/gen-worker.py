@@ -4,7 +4,6 @@
 大模型一次只留一个，换模型先卸掉旧的；闲置 10 分钟自动卸载
 """
 
-import gc
 import json
 import sys
 import threading
@@ -15,11 +14,7 @@ from pathlib import Path
 rpc_out = sys.stdout
 sys.stdout = sys.stderr
 
-import mlx.core as mx  # noqa: E402
-from mflux.models.common.config import ModelConfig  # noqa: E402
-from mflux.models.flux3.variants import Flux3KleinEdit  # noqa: E402
-from mflux.models.qwen.variants.edit.qwen_image_edit import QwenImageEdit  # noqa: E402
-
+import edit_models  # noqa: E402
 from common import read_image, rel, task  # noqa: E402
 
 out_dir = task / 'playground'
@@ -27,11 +22,6 @@ out_dir.mkdir(parents=True, exist_ok=True)
 idle_seconds = 600
 catalog = json.loads((Path(__file__).parent / 'playground.json').read_text())['actions']
 
-# 模型：mflux-community 预量化版，权重在 HF 缓存；steps 用 mflux 默认
-models = {
-    'qwen-edit-2511': {'steps': 20, 'load': lambda: QwenImageEdit(model_path='mflux-community/qwen-image-edit-2511-mflux-q6', model_config=ModelConfig.qwen_image_edit_2511())},
-    'flux3-klein': {'steps': 16, 'load': lambda: Flux3KleinEdit(model_path='mflux-community/flux-3-image-klein-mflux-q8', model_config=ModelConfig.flux3_image_klein())},
-}
 loaded = {}  # 模型名 -> {'model', 'last', 'load_ms'}
 lock = threading.Lock()
 
@@ -43,7 +33,8 @@ def get_model(name):
             return loaded[name]['model'], 0
         unload_all()  # 几十 GB 的模型，同时只留一个
         start = time.time()
-        model = models[name]['load']()
+        model = edit_models.load(name)
+        edit_models.throttle(model)
         ms = round((time.time() - start) * 1000)
         loaded[name] = {'model': model, 'last': time.time(), 'load_ms': ms}
         return model, ms
@@ -51,8 +42,7 @@ def get_model(name):
 
 def unload_all():
     loaded.clear()
-    gc.collect()
-    mx.clear_cache()
+    edit_models.release()
 
 
 def janitor():
@@ -68,25 +58,13 @@ def run(params):
     action, name = params['action'], params['model']
     if name not in catalog[action]['models']:
         raise ValueError(f'{action} 没有模型 {name}')
-    image = read_image(params['image'])
-    image.thumbnail((catalog[action]['input'],) * 2)
-    image = image.resize((image.width // 16 * 16, image.height // 16 * 16))  # 宽高要是 16 的倍数
+    image = edit_models.fit(read_image(params['image']), name)
     work = out_dir / f'{time.strftime("%H%M%S")}-{action}-{name}'
     input_path, output_path = work.with_suffix('.in.png'), work.with_suffix('.out.png')
     image.save(input_path)
 
     model, load_ms = get_model(name)
-    start = time.time()
-    result = model.generate_image(
-        seed=params.get('seed', 42),
-        prompt=params['prompt'],
-        image_paths=[str(input_path)],
-        num_inference_steps=models[name]['steps'],
-        width=image.width,
-        height=image.height,
-    )
-    ms = round((time.time() - start) * 1000)
-    output = result.image
+    output, ms = edit_models.edit(model, name, input_path, params['prompt'], image.size, params.get('seed', 42))
     output.save(output_path)
     return {
         'input': {'src': rel(input_path), 'width': image.width, 'height': image.height},

@@ -1,27 +1,31 @@
 import { useQuery, useTab } from '@/lib/route'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { EditCompare, fitGrid, ImageCard } from '@/components/edit-compare'
 import { EditPlayground } from '@/components/edit-playground'
 import { Button } from '@/components/ui/button'
+import { Link } from 'react-router'
 import { detext, editingCategories } from '@/data/editing'
+import { capabilities } from '@/data/editing-instruct'
+import { InstructGallery } from '@/components/instruct-gallery'
 import { fileUrl } from '@/lib/file'
 import { cn } from '@/lib/utils'
 
-// 图片编辑：总览 + 每类一个标签；目前只有专用小模型，以后再加通用指令改图
+// 图片编辑：按能力分标签；专用小模型和通用大模型能重叠的放一起比，只有大模型能做的单独一个标签
 export function EditingPage() {
   const [tab, setTab] = useTab('summary')
+  const [erase, ...rest] = editingCategories
+  const tabs = [erase, { id: 'detext', label: '截图去字' }, ...rest, { id: 'instruct', label: '大模型独有' }]
   return (
     <Tabs value={tab} onValueChange={setTab} className='min-h-0 flex-1'>
       <TabsList>
         <TabsTrigger value='summary'>总览</TabsTrigger>
-        {editingCategories.map(category => (
-          <TabsTrigger key={category.id} value={category.id}>
-            {category.label}
+        {tabs.map(item => (
+          <TabsTrigger key={item.id} value={item.id}>
+            {item.label}
           </TabsTrigger>
         ))}
-        <TabsTrigger value='detext'>真实去字</TabsTrigger>
         <TabsTrigger value='playground'>试一试</TabsTrigger>
       </TabsList>
 
@@ -29,39 +33,31 @@ export function EditingPage() {
       <TabsContent value='summary' className='grid gap-4 xl:grid-cols-2'>
         <Card>
           <CardHeader>
-            <CardTitle>每类首选</CardTitle>
+            <CardTitle>能力清单</CardTitle>
           </CardHeader>
           <CardContent>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>类别</TableHead>
-                  <TableHead>首选</TableHead>
-                  <TableHead>每张</TableHead>
-                  <TableHead>结论</TableHead>
+                  <TableHead>能力</TableHead>
+                  <TableHead>专用小模型</TableHead>
+                  <TableHead>通用大模型</TableHead>
+                  <TableHead>选哪个</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {editingCategories.map(category => {
-                  // 取评价最高的一个
-                  const best = ['best', 'good', 'ok'].map(v => category.methods.find(method => method.verdict === v)).find(Boolean)
-                  return (
-                    <TableRow key={category.id}>
-                      <TableCell className='font-medium'>{category.label}</TableCell>
-                      <TableCell>{best?.name ?? '—'}</TableCell>
-                      <TableCell>{best ? `${Math.round(best.scores.ms)}ms` : '—'}</TableCell>
-                      <TableCell className='whitespace-normal'>{category.claim}</TableCell>
-                    </TableRow>
-                  )
-                })}
-                <TableRow>
-                  <TableCell className='font-medium'>真实去字</TableCell>
-                  <TableCell>Apple Vision 找字 + LaMa</TableCell>
-                  <TableCell>{detext.ms}ms</TableCell>
-                  <TableCell className='whitespace-normal'>
-                    能读出的字从 {detext.before} 个降到 {detext.after} 个
-                  </TableCell>
-                </TableRow>
+                {capabilities.map(item => (
+                  <TableRow key={item.label}>
+                    <TableCell className='font-medium'>
+                      <Link className='underline-offset-4 hover:underline' to={`/editing/${item.tab}${item.group ? `?group=${item.group}` : ''}`}>
+                        {item.label}
+                      </Link>
+                    </TableCell>
+                    <TableCell className={cn(item.small === '做不了' && 'text-muted-foreground')}>{item.small}</TableCell>
+                    <TableCell>{item.large}</TableCell>
+                    <TableCell>{item.pick}</TableCell>
+                  </TableRow>
+                ))}
               </TableBody>
             </Table>
           </CardContent>
@@ -93,16 +89,21 @@ export function EditingPage() {
         </Card>
       </TabsContent>
 
-      {/* 各类 */}
+      {/* 各类：小模型和大模型能重叠的并排比 */}
       {editingCategories.map(category => (
         <TabsContent key={category.id} value={category.id} className='flex min-h-0 flex-col'>
           <EditCompare category={category} />
         </TabsContent>
       ))}
 
-      {/* 真实去字 */}
+      {/* 截图去字 */}
       <TabsContent value='detext' className='flex min-h-0 flex-col'>
         <DetextGallery />
+      </TabsContent>
+
+      {/* 大模型独有 */}
+      <TabsContent value='instruct' className='flex min-h-0 flex-col'>
+        <InstructGallery />
       </TabsContent>
 
       {/* 调试入口 */}

@@ -6,7 +6,8 @@ import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle }
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { VerdictIcon } from '@/components/verdict-icon'
-import type { EditCategory, Img } from '@/data/editing'
+import type { EditCategory, EditMethod } from '@/data/editing'
+import type { Img } from '@/data/editing-image'
 import { fileUrl } from '@/lib/file'
 import { useQuery } from '@/lib/route'
 import { cn } from '@/lib/utils'
@@ -57,7 +58,7 @@ function CaseGallery(props: { category: EditCategory }) {
       </div>
 
       {/* 大图并排 */}
-      <div className={cn(fitGrid, 'md:grid-cols-2 xl:grid-cols-3')}>
+      <div className={cn(fitGrid, 'md:grid-cols-2', tiles.length > 6 ? 'xl:grid-cols-4' : 'xl:grid-cols-3')}>
         {tiles.map((tile, i) => {
           const value = tile.image.scores?.[metric.key]
           return (
@@ -112,7 +113,7 @@ function MethodTable(props: { category: EditCategory }) {
                   </div>
                 </TableCell>
                 {category.metrics.map(metric => (
-                  <TableCell key={metric.key}>{method.scores[metric.key]?.toFixed(metric.digits ?? 2) ?? '—'}</TableCell>
+                  <TableCell key={metric.key}>{score(category, method, metric.key)?.toFixed(metric.digits ?? 2) ?? '—'}</TableCell>
                 ))}
                 <TableCell className='whitespace-normal'>{method.note}</TableCell>
                 <TableCell>
@@ -125,6 +126,13 @@ function MethodTable(props: { category: EditCategory }) {
       </CardContent>
     </Card>
   )
+}
+
+// 某方法的一项分数：subset 时按看图这几张的逐张分数现算平均，否则用报告里的全量平均
+function score(category: EditCategory, method: EditMethod, key: string) {
+  if (!category.subset) return method.scores?.[key]
+  const values = category.rows.map(row => row.outputs[method.id]?.scores?.[key]).filter(value => typeof value === 'number')
+  return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : undefined
 }
 
 // 看图区的网格：撑满剩余高度，每行平分；太矮时保住最小高度，改成滚动

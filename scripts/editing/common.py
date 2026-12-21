@@ -4,6 +4,7 @@
 - 有原图：PSNR / SSIM（越高越好）、LPIPS（越低越好，用神经网络比两张图的感知差异，最接近人眼）
 - 抠图：和人工蒙版比 IoU（重合度）、MAE（平均像素误差）、F 值
 - 无原图：MUSIQ（无参考画质分，越高越好）
+- 补全区 PSNR、鲜艳度、人脸相似度（AuraFace）
 """
 
 import base64
@@ -78,6 +79,41 @@ def full_ref(output, truth):
 def no_ref(output):
     a = torch.from_numpy(np.asarray(output.convert('RGB'), dtype=np.float32) / 255).permute(2, 0, 1)[None]
     return {'musiq': round(float(metric('musiq')(a)), 2)}
+
+
+def masked_psnr(output, truth, mask):
+    # 只在要补的区域算 PSNR，比整图更能拉开差距
+    a = np.asarray(output, dtype=np.float32)
+    b = np.asarray(truth, dtype=np.float32)
+    m = np.asarray(mask) > 127
+    mse = ((a - b) ** 2)[m].mean() if m.any() else 0
+    return round(float(10 * np.log10(255**2 / max(mse, 1e-8))), 2)
+
+
+def colorfulness(image):
+    # Hasler–Süsstrunk 鲜艳度，越大越鲜艳
+    a = np.asarray(image.convert('RGB'), dtype=np.float32)
+    rg = a[..., 0] - a[..., 1]
+    yb = (a[..., 0] + a[..., 1]) / 2 - a[..., 2]
+    return round(float(np.hypot(rg.std(), yb.std()) + 0.3 * np.hypot(rg.mean(), yb.mean())), 2)
+
+
+@cache
+def face_id():
+    # AuraFace 的 glintr100 人脸识别，比“还像不像同一个人”
+    import onnxruntime as ort
+
+    return ort.InferenceSession(str(next(Path.home().glob('.cache/huggingface/hub/models--fal--AuraFace-v1/snapshots/*/glintr100.onnx'))))
+
+
+def face_embed(image):
+    # 512 对齐人脸：取脸部中间区域缩到 112，近似识别模型要的裁剪；只用来比相对差异
+    w, h = image.size
+    face = image.convert('RGB').crop((int(w * 0.18), int(h * 0.22), int(w * 0.82), int(h * 0.86))).resize((112, 112))
+    x = (np.asarray(face, dtype=np.float32) - 127.5) / 127.5
+    session = face_id()
+    v = session.run(None, {session.get_inputs()[0].name: x.transpose(2, 0, 1)[None]})[0][0]
+    return v / np.linalg.norm(v)
 
 
 def mask_scores(pred, truth):

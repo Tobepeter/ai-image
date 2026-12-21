@@ -29,7 +29,10 @@
     "editing:face": "uv run --with \"torch==2.8.*\" --with \"torchvision==0.23.*\" --with spandrel --with spandrel_extra_arches --with pyiqa --with pillow --with onnxruntime python scripts/editing/run-face.py",
     "editing:colorize": "uv run --with \"torch==2.8.*\" --with \"torchvision==0.23.*\" --with spandrel --with spandrel_extra_arches --with pyiqa --with pillow --with huggingface_hub python scripts/editing/run-colorize.py",
     "editing:sizes": "uv run --with pillow --with numpy --with \"torch==2.8.*\" python scripts/editing/image-sizes.py",
-    "editing:weights": "python3 scripts/editing/fetch-weights.py"
+    "editing:weights": "python3 scripts/editing/fetch-weights.py",
+    "editing:instruct-samples": "uv run --with huggingface_hub --with pyarrow --with pillow --with numpy --with \"torch==2.8.*\" python scripts/editing/prepare-instruct.py",
+    "editing:instruct": "taskpolicy -b uv run --with mflux --with pillow --with numpy --with psutil python scripts/editing/run-instruct.py",
+    "editing:instruct-score": "uv run --with \"torch==2.8.*\" --with \"torchvision==0.23.*\" --with pyiqa --with pillow --with onnxruntime python scripts/editing/score-instruct.py"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",

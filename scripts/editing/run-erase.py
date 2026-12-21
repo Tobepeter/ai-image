@@ -11,18 +11,9 @@ import numpy as np
 import torch
 from PIL import Image
 
-from common import Timer, average, full_ref, load_model, mask_tensor, rel, repo, results, samples, to_image, to_tensor, write_report
+from common import Timer, average, full_ref, load_model, mask_tensor, masked_psnr, rel, repo, results, samples, to_image, to_tensor, write_report
 
 cases = json.loads((samples / 'erase/cases.json').read_text())
-
-
-def masked_psnr(output, truth, mask):
-    # 只在要补的区域算 PSNR，比整图更能拉开差距
-    a = np.asarray(output, dtype=np.float32)
-    b = np.asarray(truth, dtype=np.float32)
-    m = np.asarray(mask) > 127
-    mse = ((a - b) ** 2)[m].mean() if m.any() else 0
-    return round(float(10 * np.log10(255**2 / max(mse, 1e-8))), 2)
 
 
 def opencv(image, mask):

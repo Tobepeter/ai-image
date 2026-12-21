@@ -12,18 +12,10 @@ import numpy as np
 import torch
 from PIL import Image
 
-from common import Timer, average, full_ref, load_model, rel, repo, results, samples, to_image, to_tensor, write_report
+from common import Timer, average, colorfulness, full_ref, load_model, rel, repo, results, samples, to_image, to_tensor, write_report
 
 cases = [c for c in json.loads((samples / 'erase/cases.json').read_text()) if c['kind'] == 'holes']
 work = results / 'colorize'
-
-
-def colorfulness(image):
-    # Hasler–Süsstrunk 鲜艳度，越大越鲜艳
-    a = np.asarray(image.convert('RGB'), dtype=np.float32)
-    rg = a[..., 0] - a[..., 1]
-    yb = (a[..., 0] + a[..., 1]) / 2 - a[..., 2]
-    return round(float(np.hypot(rg.std(), yb.std()) + 0.3 * np.hypot(rg.mean(), yb.mean())), 2)
 
 
 def ddcolor(file):

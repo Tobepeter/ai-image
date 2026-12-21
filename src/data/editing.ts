@@ -4,10 +4,11 @@ import cutoutReport from '../../data/reports/editing/cutout.json'
 import upscaleReport from '../../data/reports/editing/upscale.json'
 import faceReport from '../../data/reports/editing/face.json'
 import colorizeReport from '../../data/reports/editing/colorize.json'
-import sizeTable from '../../data/reports/editing/sizes.json'
+import { img, type Img } from './editing-image'
+import { largeOutputs } from './editing-instruct'
 import type { Verdict } from './verdict'
 
-// 图片编辑：每类专用小模型的分数、人眼判断、逐张对比；输出图在任务目录 .temp/tasks/ai-image/files/editing/results/
+// 图片编辑：每类专用小模型的分数、人眼判断、逐张对比，能重叠的并入通用大模型；输出图在任务目录 .temp/tasks/ai-image/files/editing/results/
 
 export type EditMethod = {
   id: string
@@ -28,24 +29,15 @@ export type EditRow = {
   outputs: Record<string, Img>
 }
 
-export type Img = { src: string; width: number; height: number; scores?: Record<string, unknown> } // scores：这张输出图自己的分数
-
 export type EditCategory = {
   id: string
   label: string
   claim: string // 一句话结论
   scoring: string // 分数怎么来的
+  subset?: boolean // 表里按看图这几张算平均（大模型只跑了这几张）
   metrics: EditMetric[]
   methods: EditMethod[]
   rows: EditRow[]
-}
-
-// 真实宽高来自 sizes.json（scripts/editing/image-sizes.py 生成），预览不给真实尺寸会拉扁
-const sizes: Record<string, number[]> = sizeTable
-
-function img(src: string, scores?: Record<string, unknown>): Img {
-  const [width, height] = sizes[src] ?? [1024, 1024]
-  return { src, width, height, scores }
 }
 
 const kindName: Record<string, string> = { subtitle: '字幕', watermark: '水印 + 播放键', holes: '挖洞' }
@@ -64,17 +56,24 @@ const eraseRows: EditRow[] = Object.entries(erasePicks).flatMap(([kind, names]) 
       name: `${kindName[kind]} · ${name}`,
       input: img(`${c.dir}/input.png`),
       truth: img(`${c.dir}/clean.png`),
-      outputs: Object.fromEntries(Object.entries(c.outputs).map(([id, o]) => [id, img(o.image, o)])),
+      outputs: { ...Object.fromEntries(Object.entries(c.outputs).map(([id, o]) => [id, img(o.image, o)])), ...largeOutputs(`erase-${kind}-${name}`) },
     }
   })
 )
 
+// 通用指令改图大模型，和小模型并排比；判断按各类看图结果写
+const large: Record<string, Omit<EditMethod, 'id' | 'scores'>> = {
+  'flux3-klein': { name: 'FLUX 3 Klein', verdict: 'ok', note: '待看' },
+  'qwen-edit-2511': { name: 'Qwen-Image-Edit-2511', verdict: 'ok', note: '待看' },
+}
+
 export const editingCategories: EditCategory[] = [
   {
     id: 'erase',
-    label: '擦除补全',
+    label: '删除',
     claim: 'LaMa 最好：字幕、水印、播放键基本看不出痕迹',
-    scoring: '干净原图上人为加字幕、水印、笔刷挖洞，补完和原图比；LPIPS 越低越接近人眼感受',
+    scoring: '干净原图上人为加字幕、水印、笔刷挖洞，补完和原图比；LPIPS 越低越接近人眼感受。小模型给遮罩，大模型只给一句话；大模型慢，只跑了看图这 6 张（Qwen 2 张），表里都按这几张算平均',
+    subset: true,
     metrics: [
       { key: 'lpips', label: 'LPIPS↓', digits: 4 },
       { key: 'mpsnr', label: '补全区 PSNR↑', digits: 1 },
@@ -85,6 +84,7 @@ export const editingCategories: EditCategory[] = [
       opencv: { name: 'OpenCV 修补', base: true, verdict: 'weak', note: '传统算法，留下糊斑和横向拖影' },
       lama: { name: 'LaMa', verdict: 'best', note: '几乎看不出痕迹；偶尔在字的位置补出像字的纹理' },
       mat: { name: 'MAT', verdict: 'ok', note: '只吃 512 尺寸，挖洞处留下灰色残影' },
+      ...large,
     }),
     rows: eraseRows,
   },
@@ -144,7 +144,8 @@ export const editingCategories: EditCategory[] = [
     id: 'face',
     label: '修脸',
     claim: 'CodeFormer 最像本人；GFPGAN 最好看但会换人',
-    scoring: 'CelebA 有高清原图：比画质，再用人脸识别比“还是不是同一人”（同一人约 0.97，不同人约 0.08）；WIDER 是真实低清，只看无参考画质',
+    scoring: 'CelebA 有高清原图：比画质，再用人脸识别比“还是不是同一人”（同一人约 0.97，不同人约 0.08）；WIDER 是真实低清，只看无参考画质。表里按看图这 5 张算平均',
+    subset: true,
     metrics: [
       { key: 'identity', label: '像本人↑', digits: 3 },
       { key: 'lpips', label: 'LPIPS↓', digits: 3 },
@@ -156,6 +157,7 @@ export const editingCategories: EditCategory[] = [
       gfpgan: { name: 'GFPGAN v1.4', verdict: 'ok', note: '画面最干净，但有一张把戴牛仔帽的老人修成了年轻女性' },
       codeformer: { name: 'CodeFormer', verdict: 'best', note: '年龄、五官最贴近原图' },
       restoreformer: { name: 'RestoreFormer', verdict: 'weak', note: '多张脸扭曲' },
+      'flux3-klein': large['flux3-klein'],
     }),
     rows: faceReport.cases
       .filter((c, i) => (c.truth ? i < 3 : i >= 20 && i < 22))
@@ -163,14 +165,15 @@ export const editingCategories: EditCategory[] = [
         name: c.truth ? `CelebA 人为降质 ${i + 1}` : `WIDER 真实低清 ${i - 2}`,
         input: img(c.input),
         truth: c.truth ? img(c.truth) : undefined,
-        outputs: Object.fromEntries(Object.entries(c.outputs).map(([id, o]) => [id, img(o.image, o)])),
+        outputs: { ...Object.fromEntries(Object.entries(c.outputs).map(([id, o]) => [id, img(o.image, o)])), ...largeOutputs(`face-${c.name}`) },
       })),
   },
   {
     id: 'colorize',
     label: '上色',
     claim: 'DDColor 完整版颜色自然；轻量版快 5 倍但会配错色',
-    scoring: '彩色原图转黑白再上色，和原图比；上色本来有多种合理答案，以人眼为主，另看鲜艳度（原图平均约 39）',
+    scoring: '彩色原图转黑白再上色，和原图比；上色本来有多种合理答案，以人眼为主，另看鲜艳度（原图平均约 39）。表里按看图这 4 张算平均',
+    subset: true,
     metrics: [
       { key: 'lpips', label: 'LPIPS↓', digits: 3 },
       { key: 'colorfulness', label: '鲜艳度', digits: 1 },
@@ -180,6 +183,7 @@ export const editingCategories: EditCategory[] = [
       gray: { name: '黑白原样', base: true, sameAsInput: true, verdict: 'weak', note: '基线' },
       ddcolor: { name: 'DDColor', verdict: 'good', note: '湖景、夜景自然；腊肉偏红' },
       'ddcolor-tiny': { name: 'DDColor 轻量版', verdict: 'ok', note: '分数略好，但把一盘肉配成了绿色' },
+      'flux3-klein': large['flux3-klein'],
     }),
     rows: ['food-02', 'lake-02', 'night-02', 'old-town-01'].map(name => {
       const c = colorizeReport.cases.find(item => item.name === name)
@@ -187,7 +191,7 @@ export const editingCategories: EditCategory[] = [
         name,
         input: img(c.input),
         truth: img(c.truth),
-        outputs: Object.fromEntries(Object.entries(c.outputs).map(([id, o]) => [id, img(o.image, o)])),
+        outputs: { ...Object.fromEntries(Object.entries(c.outputs).map(([id, o]) => [id, img(o.image, o)])), ...largeOutputs(`colorize-${name}`) },
       }
     }),
   },
