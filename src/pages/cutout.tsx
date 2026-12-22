@@ -11,9 +11,9 @@ import { useQuery } from '@/lib/route'
 // 去背景：同一张图，四种方法
 export function CutoutPage() {
   const best = cutoutMethods[0].id
-  const [show, setShow] = useQuery('show', best)
+  const [show, setShow] = useQuery('show', '')
   const wanted = cutoutMethods.filter(method => show.split(',').includes(method.id))
-  const shown = wanted.length ? wanted : cutoutMethods.slice(0, 1)
+  const shown = wanted.length ? wanted : cutoutMethods
   const all = shown.length === cutoutMethods.length
 
   return (
@@ -41,9 +41,9 @@ export function CutoutPage() {
           multiple
           value={shown.map(method => method.id)}
           options={cutoutMethods.map(method => ({ id: method.id, label: method.name, icon: <KindMarks compact name={method.name} /> }))}
-          change={ids => setShow(ids.join(',') || best)}
+          change={ids => setShow(ids.length === cutoutMethods.length ? '' : ids.join(','))}
           action={
-            <Button size='xs' variant='ghost' onClick={() => setShow(all ? best : cutoutMethods.map(method => method.id).join(','))}>
+            <Button size='xs' variant='ghost' onClick={() => setShow(all ? best : '')}>
               {all ? '只看最好' : '全部'}
             </Button>
           }

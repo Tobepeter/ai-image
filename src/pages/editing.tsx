@@ -88,9 +88,9 @@ function AbilityView(props: { ability: Ability; header: ReactNode; children: Rea
             multiple
             value={shown.map(item => item.id)}
             options={curr.outputs.map(item => ({ id: item.id, label: item.label, icon: <KindMarks compact name={item.label} /> }))}
-            change={ids => setShow(ids.join(','))}
+            change={ids => setShow(ids.length === curr.outputs.length ? '' : ids.join(','))}
             action={
-              <Button size='xs' variant='ghost' onClick={() => setShow(all ? '' : curr.outputs.map(item => item.id).join(','))}>
+              <Button size='xs' variant='ghost' onClick={() => setShow(all ? 'best' : '')}>
                 {all ? '只看最好' : '全部'}
               </Button>
             }
@@ -105,11 +105,12 @@ function AbilityView(props: { ability: Ability; header: ReactNode; children: Rea
   )
 }
 
-// 当前用例和要看的输出：默认只看最好的；换图后没有的自动忽略
+// 当前用例和要看的输出：默认全部，best 是只看最好；换图后没有的自动忽略
 function pickView(ability: Ability, caseId: string, show: string) {
   const curr = ability.cases.find(item => item.id === caseId) ?? ability.cases[0]
-  const wanted = curr.outputs.filter(item => show.split(',').includes(item.id))
-  const shown = wanted.length ? wanted : curr.outputs.filter(item => item.id === curr.pick)
+  const ids = show === 'best' ? [curr.pick] : show.split(',')
+  const wanted = curr.outputs.filter(item => ids.includes(item.id))
+  const shown = wanted.length ? wanted : curr.outputs
   return { ability, curr, shown }
 }
 

@@ -13,13 +13,13 @@ import { captionExamples, captionPicks, captionRuns, captionSamples } from '@/da
 import { picks } from '@/data/picks'
 import { useQuery } from '@/lib/route'
 
-// 一句话描述：一张图，各模型怎么写；默认看三个候选
+// 一句话描述：一张图，各模型怎么写；默认全部，可以只看三个候选
 export function CaptionPage() {
   const candidates = captionPicks.map(pick => pick.id).join(',')
   const [file, setFile] = useQuery('case', captionExamples[0].file)
-  const [show, setShow] = useQuery('show', candidates)
+  const [show, setShow] = useQuery('show', '')
   const curr = captionSamples.find(sample => sample.file === file) ?? captionSamples[0]
-  const ids = show.split(',')
+  const ids = show ? show.split(',') : captionRuns.map(run => run.id)
   const all = ids.length === captionRuns.length
   const note = captionExamples.find(example => example.file === curr.file)?.note
 
@@ -53,9 +53,9 @@ export function CaptionPage() {
           multiple
           value={ids}
           options={captionRuns.map(run => ({ id: run.id, label: run.name, icon: <KindMarks compact name={run.name} /> }))}
-          change={next => setShow(next.join(',') || candidates)}
+          change={next => setShow(next.length === captionRuns.length ? '' : next.join(','))}
           action={
-            <Button size='xs' variant='ghost' onClick={() => setShow(all ? candidates : captionRuns.map(run => run.id).join(','))}>
+            <Button size='xs' variant='ghost' onClick={() => setShow(all ? candidates : '')}>
               {all ? '只看候选' : '全部'}
             </Button>
           }

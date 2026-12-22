@@ -59,7 +59,7 @@ const firstImages = [
   ...pixelSuites.map(suite => suite.items[0]),
   ...visionSamples.map(visionShot),
   ...abilities[0].cases.map(item => item.input),
-  abilities[0].cases[0].outputs.find(item => item.id === abilities[0].cases[0].pick).image,
+  ...abilities[0].cases[0].outputs.map(item => item.image),
 ]
 
 // 视觉看板：shadcn 默认 Sidebar，右侧一页一个专题
