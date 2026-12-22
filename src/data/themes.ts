@@ -4,7 +4,7 @@ import type { Verdict } from './verdict'
 // SDXL base 主题套件，结论取自 data/reports/sdxl-theme-suite.md
 const root = 'data/outputs/comfyui/built-in/sdxl-theme-suite'
 
-export const themes: Theme[] = [
+const themes: Theme[] = [
   { id: 'landscape', name: '风景', verdict: 'best', cases: ['alpine-lake', 'coastal-cliff', 'forest-trail', 'desert-dunes', 'waterfall-valley'] },
   { id: 'clear-portrait', name: '人像', verdict: 'good', issue: '脸型雷同', cases: ['window-light', 'studio-softbox', 'golden-hour', 'black-white', 'profile'] },
   { id: 'city-night', name: '夜景', verdict: 'good', issue: '招牌伪文字', cases: ['rainy-alley', 'rooftop-skyline', 'subway-entrance', 'empty-street', 'food-stall'] },
@@ -21,9 +21,12 @@ export const themes: Theme[] = [
   { id: 'pixel-art', name: '像素', verdict: 'weak', issue: '不是真像素格', cases: ['forest-cabin', 'hero-idle', 'city-rain', 'treasure-chest', 'platformer-level'] },
 ]
 
-export function themeImage(theme: Theme, name: string) {
+function themeImage(theme: Theme, name: string) {
   return square(`${root}/${theme.id}/${theme.prefix ?? theme.id}-${name}-seed42.png`, 1024)
 }
+
+// 每个题材一套图
+export const themeSuites = themes.map(theme => ({ ...theme, items: theme.cases.map(name => themeImage(theme, name)) }))
 
 export type Theme = {
   id: string

@@ -1,25 +1,53 @@
-import { ImageGrid } from '@/components/image-grid'
-import { ResultCard } from '@/components/result-card'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { CompareStage } from '@/components/compare-stage'
+import { LabChoice } from '@/components/lab-choice'
+import { LabField } from '@/components/lab-field'
+import { LabPanel } from '@/components/lab-panel'
+import { Button } from '@/components/ui/button'
+import { VerdictMark } from '@/components/verdict-icon'
 import { cutoutInput, cutoutMethods } from '@/data/postprocess'
+import { useQuery } from '@/lib/route'
 
 // 去背景：同一张图，四种方法
 export function CutoutPage() {
+  const best = cutoutMethods[0].id
+  const [show, setShow] = useQuery('show', best)
+  const wanted = cutoutMethods.filter(method => show.split(',').includes(method.id))
+  const shown = wanted.length ? wanted : cutoutMethods.slice(0, 1)
+  const all = shown.length === cutoutMethods.length
+
   return (
-    <div className='grid gap-4 md:grid-cols-3 xl:grid-cols-5'>
-      <Card>
-        <CardHeader>
-          <CardTitle>原图</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <ImageGrid shots={[cutoutInput]} fit='contain' className='grid-cols-1' />
-        </CardContent>
-      </Card>
-      {cutoutMethods.map(method => (
-        <ResultCard key={method.name} name={method.name} verdict={method.verdict} issue={method.issue}>
-          <ImageGrid shots={[method.shot]} fit='contain' className='grid-cols-1' />
-        </ResultCard>
-      ))}
-    </div>
+    <>
+      <CompareStage
+        panes={[
+          { id: 'input', label: '输入', image: cutoutInput },
+          ...shown.map(method => ({
+            id: method.id,
+            label: (
+              <>
+                <span className='text-foreground'>{method.name}</span>
+                <VerdictMark verdict={method.verdict} />
+              </>
+            ),
+            image: method.shot,
+          })),
+        ]}
+      />
+      <LabPanel>
+        <LabField label='用哪个'>像素图用纯色抠除，模型只做补救</LabField>
+        <LabChoice
+          label='对比'
+          multiple
+          value={shown.map(method => method.id)}
+          options={cutoutMethods.map(method => ({ id: method.id, label: method.name }))}
+          change={ids => setShow(ids.join(',') || best)}
+          action={
+            <Button size='xs' variant='ghost' onClick={() => setShow(all ? best : cutoutMethods.map(method => method.id).join(','))}>
+              {all ? '只看最好' : '全部'}
+            </Button>
+          }
+        />
+        {shown.length === 1 && shown[0].issue ? <LabField label='问题'>{shown[0].issue}</LabField> : null}
+      </LabPanel>
+    </>
   )
 }

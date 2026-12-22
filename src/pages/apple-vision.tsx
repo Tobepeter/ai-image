@@ -1,99 +1,92 @@
-import { ImageFrame } from '@/components/common/image-frame/image-frame'
-import { Item, ItemContent, ItemDescription, ItemHeader, ItemTitle } from '@/components/ui/item'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { CompareStage } from '@/components/compare-stage'
+import { DataSheet } from '@/components/data-sheet'
+import { LabChoice } from '@/components/lab-choice'
+import { LabField } from '@/components/lab-field'
+import { LabPanel } from '@/components/lab-panel'
+import { ResultList } from '@/components/result-list'
+import { ThumbGrid } from '@/components/thumb-grid'
+import { Badge } from '@/components/ui/badge'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { VerdictIcon } from '@/components/verdict-icon'
-import { appleVisionChecks, visionSampleRoot, visionSamples, type VisionSample } from '@/data/apple-vision'
+import { appleVisionChecks, visionSamples, visionShot, type VisionSample } from '@/data/apple-vision'
 import { specificLabels } from '@/data/vision-labels'
-import { fileUrl } from '@/lib/file'
+import { useQuery } from '@/lib/route'
+import { useSettled } from '@/lib/settled'
 
-// Apple Vision：能力一览 + 按“文字图判断”分流后的样本
+// 按“文字图判断”分流，场景图按美学分从高到低
+const groups = [
+  { id: 'scene', label: '场景图', samples: visionSamples.filter(sample => !sample.aesthetics.utility).sort((a, b) => b.aesthetics.score - a.aesthetics.score) },
+  { id: 'text', label: '文字图', samples: visionSamples.filter(sample => sample.aesthetics.utility) },
+]
+
+// Apple Vision：一张图，系统自带能力都认出了什么
 export function AppleVisionPage() {
-  const textual = visionSamples.filter(sample => sample.aesthetics.utility)
-  const scenes = visionSamples.filter(sample => !sample.aesthetics.utility).sort((a, b) => b.aesthetics.score - a.aesthetics.score)
+  const [file, setFile] = useQuery('case', groups[0].samples[0].file)
+  const wanted = visionSamples.find(sample => sample.file === file) ?? groups[0].samples[0]
+  const next = { curr: wanted, group: groups.find(item => item.samples.includes(wanted)) }
+  // 换组时缩略图和大图一次换完
+  const { curr, group } = useSettled(
+    next,
+    next.group.samples.map(sample => visionShot(sample).src)
+  )
 
   return (
-    <div className='grid gap-4'>
-      {/* 能力一览 */}
-      <Card>
-        <CardHeader>
-          <CardTitle>能力一览</CardTitle>
-          <CardDescription>30 张 Commons 旅游样本，耗时是单张平均</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>能力</TableHead>
-                <TableHead>效果</TableHead>
-                <TableHead>每张耗时</TableHead>
-                <TableHead>评价</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {appleVisionChecks.map(check => (
-                <TableRow key={check.name}>
-                  <TableCell className='font-medium'>{check.name}</TableCell>
-                  <TableCell>{check.note}</TableCell>
-                  <TableCell>{check.ms}ms</TableCell>
-                  <TableCell>
-                    <VerdictIcon verdict={check.verdict} />
-                  </TableCell>
+    <>
+      <CompareStage
+        panes={[
+          { id: 'input', label: '输入', image: visionShot(curr) },
+          { id: 'output', label: '认出了什么', content: <ResultList items={results(curr)} /> },
+        ]}
+      />
+      <LabPanel
+        footer={
+          <DataSheet title='Apple Vision · 能力' description='30 张旅游图，耗时是单张平均'>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>能力</TableHead>
+                  <TableHead>效果</TableHead>
+                  <TableHead>每张耗时</TableHead>
+                  <TableHead>评价</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </CardContent>
-      </Card>
-
-      <SampleSection title='文字图 → 走 OCR' description='“文字图判断”挑出来的，下面是识别出的字数和前两行' samples={textual} mode='text' />
-      <SampleSection title='场景图 → 打标签' description='按美学分从高到低排，下面是美学分、人脸数和最具体的三个标签' samples={scenes} mode='scene' />
-    </div>
+              </TableHeader>
+              <TableBody>
+                {appleVisionChecks.map(check => (
+                  <TableRow key={check.name}>
+                    <TableCell className='font-medium'>{check.name}</TableCell>
+                    <TableCell className='whitespace-normal'>{check.note}</TableCell>
+                    <TableCell>{check.ms}ms</TableCell>
+                    <TableCell>
+                      <VerdictIcon verdict={check.verdict} />
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </DataSheet>
+        }
+      >
+        <LabField label='用来做什么'>分出文字图、读印刷字，每张 0.25 秒；场景只认大类</LabField>
+        <LabChoice label='自动分成两类' value={next.group.id} options={groups} change={id => setFile(groups.find(item => item.id === id).samples[0].file)} />
+        <ThumbGrid
+          value={curr.file}
+          change={setFile}
+          items={group.samples.map(sample => ({
+            id: sample.file,
+            label: group.id === 'text' ? `${sample.text.chars} 字` : `美学 ${sample.aesthetics.score.toFixed(2)}`,
+            image: visionShot(sample),
+          }))}
+        />
+      </LabPanel>
+    </>
   )
 }
 
-// 一组样本，点图可在组内左右切换
-function SampleSection(props: { title: string; description: string; samples: VisionSample[]; mode: 'text' | 'scene' }) {
-  const items = props.samples.map(sample => ({
-    src: fileUrl(`${visionSampleRoot}/${sample.file}`),
-    width: sample.width,
-    height: sample.height,
-  }))
-
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{props.title}</CardTitle>
-        <CardDescription>{props.description}</CardDescription>
-      </CardHeader>
-      <CardContent className='grid grid-cols-2 gap-4 md:grid-cols-4 xl:grid-cols-6 2xl:grid-cols-8'>
-        {props.samples.map((sample, index) => (
-          <Item key={sample.file} variant='outline'>
-            <ItemHeader>
-              <ImageFrame
-                src={items[index].src}
-                alt=''
-                width={sample.width}
-                height={sample.height}
-                fit='cover'
-                loading='lazy'
-                className='aspect-square w-full rounded-md'
-                previewGroup={{ index, items }}
-              />
-            </ItemHeader>
-            <ItemContent>
-              <ItemTitle>{props.mode === 'text' ? `${sample.text.chars} 字` : sceneTitle(sample)}</ItemTitle>
-              <ItemDescription>{props.mode === 'text' ? sample.text.lines.slice(0, 2).join(' / ') : specificLabels(sample.labels, 3).join('、')}</ItemDescription>
-            </ItemContent>
-          </Item>
-        ))}
-      </CardContent>
-    </Card>
-  )
-}
-
-// 场景图标题：美学分，有人脸再带人脸数
-function sceneTitle(sample: VisionSample) {
-  const score = `美学 ${sample.aesthetics.score.toFixed(2)}`
-  return sample.faces ? `${score} · ${sample.faces} 张脸` : score
+function results(sample: VisionSample) {
+  return [
+    { id: 'score', name: '美学分', meta: sample.aesthetics.score.toFixed(2) },
+    { id: 'faces', name: '人脸', meta: `${sample.faces} 张` },
+    { id: 'labels', name: '场景标签', meta: specificLabels(sample.labels, 3).map(label => <Badge key={label} variant='outline' children={label} />) },
+    { id: 'text', name: '文字', meta: `${sample.text.chars} 字`, text: sample.text.lines.length ? <p className='whitespace-pre-line'>{sample.text.lines.join('\n')}</p> : null },
+  ]
 }

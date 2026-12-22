@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { CompareStage } from '@/components/compare-stage'
 import { EditPlayground } from '@/components/edit-playground'
 import { LabChoice } from '@/components/lab-choice'
+import { LabField } from '@/components/lab-field'
 import { LabPanel } from '@/components/lab-panel'
 import { ScoreSheet } from '@/components/score-sheet'
 import { ThumbGrid } from '@/components/thumb-grid'
@@ -11,6 +12,7 @@ import { VerdictMark } from '@/components/verdict-icon'
 import { abilities, type Ability } from '@/data/editing-abilities'
 import type { Img } from '@/data/editing-image'
 import { useQuery, useTab } from '@/lib/route'
+import { useSettled } from '@/lib/settled'
 
 // 图片编辑：中间看图对照，右栏选能力、图、模型；试一试是同一布局换成现跑
 export function EditingPage() {
@@ -28,21 +30,21 @@ export function EditingPage() {
   if (mode === 'playground') return <EditPlayground header={header} />
 
   return (
-    <AbilityView key={ability.id} ability={ability} header={header}>
+    <AbilityView ability={ability} header={header}>
       <LabChoice label='想做什么' value={ability.id} options={abilities} change={setTab} />
     </AbilityView>
   )
 }
 
 function AbilityView(props: { ability: Ability; header: ReactNode; children: ReactNode }) {
-  const { ability } = props
-  const [caseId, setCase] = useQuery('case', ability.cases[0].id)
-  const curr = ability.cases.find(item => item.id === caseId) ?? ability.cases[0]
-
-  // 看哪些输出：默认只看最好的；换图后没有的自动忽略
+  const [caseId, setCase] = useQuery('case', props.ability.cases[0].id)
   const [show, setShow] = useQuery('show', '')
-  const wanted = curr.outputs.filter(item => show.split(',').includes(item.id))
-  const shown = wanted.length ? wanted : curr.outputs.filter(item => item.id === curr.pick)
+  const next = pickView(props.ability, caseId, show)
+  // 缩略图和大图都下好再换，整页一次换完
+  const { ability, curr, shown } = useSettled(
+    next,
+    [...next.ability.cases.map(item => item.input), next.curr.input, ...next.curr.refs, ...next.shown.map(item => item.image)].map(image => image.src)
+  )
   const all = shown.length === curr.outputs.length
 
   const panes = [
@@ -66,7 +68,7 @@ function AbilityView(props: { ability: Ability; header: ReactNode; children: Rea
       <CompareStage panes={panes} />
       <LabPanel header={props.header} footer={ability.category ? <ScoreSheet category={ability.category} /> : null}>
         {props.children}
-        <Field label='用哪个'>{ability.pick}</Field>
+        <LabField label='用哪个'>{ability.pick}</LabField>
         <ThumbGrid
           value={curr.id}
           change={setCase}
@@ -92,23 +94,20 @@ function AbilityView(props: { ability: Ability; header: ReactNode; children: Rea
             }
           />
         ) : null}
-        {curr.prompt ? <Field label='指令'>{curr.prompt}</Field> : null}
+        {curr.prompt ? <LabField label='指令'>{curr.prompt}</LabField> : null}
         {/* 对比多个时不写评语，看图就行 */}
-        {shown.length === 1 && shown[0].note ? <Field label='效果'>{shown[0].note}</Field> : null}
+        {shown.length === 1 && shown[0].note ? <LabField label='效果'>{shown[0].note}</LabField> : null}
       </LabPanel>
     </>
   )
 }
 
-function Field(props: { label: string; children: string }) {
-  return (
-    <div className='grid gap-1'>
-      {props.label}
-      <p className='line-clamp-3 text-xs leading-5 text-muted-foreground' title={props.children}>
-        {props.children}
-      </p>
-    </div>
-  )
+// 当前用例和要看的输出：默认只看最好的；换图后没有的自动忽略
+function pickView(ability: Ability, caseId: string, show: string) {
+  const curr = ability.cases.find(item => item.id === caseId) ?? ability.cases[0]
+  const wanted = curr.outputs.filter(item => show.split(',').includes(item.id))
+  const shown = wanted.length ? wanted : curr.outputs.filter(item => item.id === curr.pick)
+  return { ability, curr, shown }
 }
 
 function seconds(image: Img) {

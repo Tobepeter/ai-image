@@ -1,59 +1,64 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { LabChoice } from '@/components/lab-choice'
+import { LabField } from '@/components/lab-field'
+import { LabPanel } from '@/components/lab-panel'
 import { Progress, ProgressLabel } from '@/components/ui/progress'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { VerdictIcon } from '@/components/verdict-icon'
 import { modelGroups } from '@/data/models'
+import { useQuery } from '@/lib/route'
 
 // 模型总览：每组内比体积和耗时，条长按组内最大值
 export function ModelsPage() {
-  return (
-    <div className='grid gap-4'>
-      {modelGroups.map(group => {
-        const maxMb = Math.max(...group.models.map(model => model.mb))
-        const maxSec = Math.max(...group.models.map(model => model.sec))
+  const [group, setGroup] = useQuery('group', 'all')
+  const shown = modelGroups.filter(item => group === 'all' || item.name === group)
 
-        return (
-          <Card key={group.name}>
-            <CardHeader>
-              <CardTitle>{group.name}</CardTitle>
-              <CardDescription>体积和耗时的条长按组内最大值比</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>模型</TableHead>
-                    <TableHead>做了什么</TableHead>
-                    <TableHead>问题</TableHead>
-                    <TableHead>体积</TableHead>
-                    <TableHead>每张耗时</TableHead>
-                    <TableHead>评价</TableHead>
+  return (
+    <>
+      <section className='min-h-0 min-w-0 flex-1 overflow-y-auto px-4 pb-4'>
+        {shown.map(item => {
+          const maxMb = Math.max(...item.models.map(model => model.mb))
+          const maxSec = Math.max(...item.models.map(model => model.sec))
+
+          return (
+            // 固定列宽，各组对齐，切换时不跳
+            <Table key={item.name} className='mb-6 min-w-2xl table-fixed'>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className='w-[20%]'>{item.name}</TableHead>
+                  <TableHead className='w-[20%]'>做了什么</TableHead>
+                  <TableHead className='w-[16%]'>问题</TableHead>
+                  <TableHead className='w-[17%]'>体积</TableHead>
+                  <TableHead className='w-[17%]'>每张耗时</TableHead>
+                  <TableHead className='w-[10%]'>评价</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {item.models.map(model => (
+                  <TableRow key={model.name}>
+                    <TableCell className='font-medium'>{model.name}</TableCell>
+                    <TableCell className='whitespace-normal'>{model.task}</TableCell>
+                    <TableCell className='whitespace-normal'>{model.issue ?? '—'}</TableCell>
+                    <TableCell>
+                      <Bar value={model.mb / maxMb} label={formatSize(model.mb)} />
+                    </TableCell>
+                    <TableCell>
+                      <Bar value={model.sec / maxSec} label={`${model.sec} 秒`} />
+                    </TableCell>
+                    <TableCell>
+                      <VerdictIcon verdict={model.verdict} />
+                    </TableCell>
                   </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {group.models.map(model => (
-                    <TableRow key={model.name}>
-                      <TableCell className='font-medium'>{model.name}</TableCell>
-                      <TableCell>{model.task}</TableCell>
-                      <TableCell>{model.issue ?? '—'}</TableCell>
-                      <TableCell>
-                        <Bar value={model.mb / maxMb} label={formatSize(model.mb)} />
-                      </TableCell>
-                      <TableCell>
-                        <Bar value={model.sec / maxSec} label={`${model.sec}s`} />
-                      </TableCell>
-                      <TableCell>
-                        <VerdictIcon verdict={model.verdict} />
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </CardContent>
-          </Card>
-        )
-      })}
-    </div>
+                ))}
+              </TableBody>
+            </Table>
+          )
+        })}
+      </section>
+      <LabPanel>
+        <LabChoice label='用途' value={group} options={[{ id: 'all', label: '全部' }, ...modelGroups.map(item => ({ id: item.name, label: item.name }))]} change={setGroup} />
+        <LabField label='用哪个'>出图用 SDXL，分类用 SigLIP 2，一句话用 Qwen3.5-2B</LabField>
+      </LabPanel>
+    </>
   )
 }
 

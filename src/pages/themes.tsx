@@ -1,16 +1,7 @@
-import { ImageGrid } from '@/components/image-grid'
-import { ResultCard } from '@/components/result-card'
-import { themeImage, themes } from '@/data/themes'
+import { SuiteView } from '@/components/suite-view'
+import { themeSuites } from '@/data/themes'
 
 // SDXL base 各题材效果
 export function ThemesPage() {
-  return (
-    <div className='grid gap-4'>
-      {themes.map(theme => (
-        <ResultCard key={theme.id} name={theme.name} verdict={theme.verdict} issue={theme.issue}>
-          <ImageGrid shots={theme.cases.map(name => themeImage(theme, name))} />
-        </ResultCard>
-      ))}
-    </div>
-  )
+  return <SuiteView pick='SDXL base 风景最稳，像素和文字是短板' suites={themeSuites} />
 }

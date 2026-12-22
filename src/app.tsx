@@ -1,8 +1,7 @@
-import type { ComponentType } from 'react'
+import { useEffect, type ComponentType } from 'react'
 import { Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router'
-import { Aperture, Boxes, Brush, Clapperboard, MessageSquareText, Tags, Gamepad2, Image, LayoutGrid, Lightbulb, Palette, ScanEye, Scissors, type LucideIcon } from 'lucide-react'
+import { Aperture, Boxes, Brush, Clapperboard, MessageSquareText, Tags, Gamepad2, Image, LayoutGrid, Palette, ScanEye, Scissors, type LucideIcon } from 'lucide-react'
 import { ThemeToggle } from '@/components/theme-toggle'
-import { Alert, AlertTitle } from '@/components/ui/alert'
 import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb'
 import { Separator } from '@/components/ui/separator'
 import {
@@ -19,6 +18,11 @@ import {
   SidebarRail,
   SidebarTrigger,
 } from '@/components/ui/sidebar'
+import { visionSamples, visionShot } from '@/data/apple-vision'
+import { abilities } from '@/data/editing-abilities'
+import { pixelSuites } from '@/data/pixel'
+import { themeSuites } from '@/data/themes'
+import { preload } from '@/lib/settled'
 import { AppleVisionPage } from '@/pages/apple-vision'
 import { CaptionPage } from '@/pages/caption'
 import { EditingPage } from '@/pages/editing'
@@ -31,24 +35,38 @@ import { ThemesPage } from '@/pages/themes'
 import { VideoPage } from '@/pages/video'
 import { VisionPage } from '@/pages/vision'
 
-// 每页只说一件事，claim 就是那件事；没有 claim 的是占满窗口的左中右页，自己排画面和右栏
-const pages: { id: string; label: string; icon: LucideIcon; claim?: string; page: ComponentType }[] = [
-  { id: 'models', label: '模型', icon: Boxes, claim: '出图靠 SDXL，分类用 SigLIP 2，一句话用 Qwen3.5-2B', page: ModelsPage },
-  { id: 'themes', label: '题材', icon: Palette, claim: 'SDXL base 风景最稳，像素和文字是短板', page: ThemesPage },
-  { id: 'pixel', label: '像素素材', icon: Gamepad2, claim: '道具图标能用，精灵图还不行', page: PixelPage },
-  { id: 'vision', label: '识别', icon: ScanEye, claim: '本地小模型能认全，只拿来给素材起名', page: VisionPage },
-  { id: 'apple-vision', label: 'Apple Vision', icon: Aperture, claim: '每张 0.25 秒：文字图分得出、印刷字读得准，场景只认大类', page: AppleVisionPage },
-  { id: 'classify', label: '分类', icon: Tags, claim: '分类用 SigLIP 2 + 英文提示：29/30，每张 13ms', page: ClassifyPage },
-  { id: 'caption', label: '一句话描述', icon: MessageSquareText, claim: '默认用 Qwen3.5-2B：会读图里的字；要画面准换 4B，要快换 MiniCPM-V 1B', page: CaptionPage },
-  { id: 'video', label: '视频理解', icon: Clapperboard, claim: '切镜头 TransNetV2 最准、自适应检测快 30 倍，关键帧去重后约剩一半', page: VideoPage },
+// 每页占满窗口：中间画面 + 右栏，由页面自己排
+const pages: { id: string; label: string; icon: LucideIcon; page: ComponentType }[] = [
+  { id: 'models', label: '模型', icon: Boxes, page: ModelsPage },
+  { id: 'themes', label: '题材', icon: Palette, page: ThemesPage },
+  { id: 'pixel', label: '像素素材', icon: Gamepad2, page: PixelPage },
+  { id: 'vision', label: '识别', icon: ScanEye, page: VisionPage },
+  { id: 'apple-vision', label: 'Apple Vision', icon: Aperture, page: AppleVisionPage },
+  { id: 'classify', label: '分类', icon: Tags, page: ClassifyPage },
+  { id: 'caption', label: '一句话描述', icon: MessageSquareText, page: CaptionPage },
+  { id: 'video', label: '视频理解', icon: Clapperboard, page: VideoPage },
   { id: 'editing', label: '图片编辑', icon: Brush, page: EditingPage },
-  { id: 'cutout', label: '去背景', icon: Scissors, claim: '像素图用纯色抠除，模型只做补救', page: CutoutPage },
-  { id: 'slicing', label: '拆图集', icon: LayoutGrid, claim: '假透明的图集也能自动拆开', page: SlicingPage },
+  { id: 'cutout', label: '去背景', icon: Scissors, page: CutoutPage },
+  { id: 'slicing', label: '拆图集', icon: LayoutGrid, page: SlicingPage },
 ]
 
-// 视觉看板：shadcn 默认 Sidebar，右侧一页一个结论
+const firstImages = [
+  ...themeSuites[0].items,
+  ...themeSuites.map(suite => suite.items[0]),
+  ...pixelSuites.map(suite => suite.items[0]),
+  ...visionSamples.map(visionShot),
+  ...abilities[0].cases.map(item => item.input),
+  abilities[0].cases[0].outputs.find(item => item.id === abilities[0].cases[0].pick).image,
+]
+
+// 视觉看板：shadcn 默认 Sidebar，右侧一页一个专题
 export function App() {
   const location = useLocation()
+  // 打开看板后先把各页一进去就要的图下好，切页时不会晚一步冒出来
+  useEffect(() => {
+    const timer = setTimeout(() => preload(firstImages.map(image => image.src)), 500)
+    return () => clearTimeout(timer)
+  }, [])
   // 兼容旧的 #editing 链接
   if (location.hash.length > 1) return <Navigate to={`/${location.hash.slice(1)}`} replace />
   return (
@@ -125,20 +143,9 @@ function Layout() {
             <ThemeToggle />
           </div>
         </header>
-        {curr.claim ? (
-          <div className='flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4 pt-0'>
-            {/* 本页结论 */}
-            <Alert>
-              <Lightbulb />
-              <AlertTitle>{curr.claim}</AlertTitle>
-            </Alert>
-            <Page key={curr.id} />
-          </div>
-        ) : (
-          <div className='flex min-h-0 flex-1 flex-col border-t md:flex-row'>
-            <Page key={curr.id} />
-          </div>
-        )}
+        <div className='flex min-h-0 flex-1 flex-col border-t md:flex-row'>
+          <Page key={curr.id} />
+        </div>
       </SidebarInset>
     </SidebarProvider>
   )

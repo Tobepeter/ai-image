@@ -2,9 +2,14 @@ import report from '../../data/reports/vision/apple-vision-samples.json'
 import type { Verdict } from './verdict'
 
 // Apple Vision 跑 30 张 Commons 旅游样本，原始结果在 data/reports/vision/apple-vision-samples.json
-export const visionSampleRoot = 'data/input/samples/vision'
+const visionSampleRoot = 'data/input/samples/vision'
 
 export const visionSamples: VisionSample[] = report.images
+
+// 样本图，分类和描述两页也用同一批
+export function visionShot(sample: { file: string; width: number; height: number }) {
+  return { src: `${visionSampleRoot}/${sample.file}`, width: sample.width, height: sample.height }
+}
 
 // 每项能力一句话，耗时是单张平均
 export const appleVisionChecks: AppleVisionCheck[] = [

@@ -1,6 +1,5 @@
+import { DataSheet } from '@/components/data-sheet'
 import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { VerdictIcon } from '@/components/verdict-icon'
 import type { EditCategory, EditMethod } from '@/data/editing'
@@ -9,48 +8,39 @@ import type { EditCategory, EditMethod } from '@/data/editing'
 export function ScoreSheet(props: { category: EditCategory }) {
   const { category } = props
   return (
-    <Sheet>
-      <SheetTrigger render={<Button size='sm' variant='outline' />}>看分数</SheetTrigger>
-      <SheetContent side='bottom' className='max-h-[80svh] overflow-y-auto'>
-        <SheetHeader>
-          <SheetTitle>{category.label} · 分数</SheetTitle>
-          <SheetDescription>{category.scoring}</SheetDescription>
-        </SheetHeader>
-        <div className='px-4 pb-4'>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>方法</TableHead>
-                {category.metrics.map(metric => (
-                  <TableHead key={metric.key}>{metric.label}</TableHead>
-                ))}
-                <TableHead>人眼看</TableHead>
-                <TableHead>评价</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {category.methods.map(method => (
-                <TableRow key={method.id}>
-                  <TableCell className='font-medium'>
-                    <div className='flex items-center gap-2'>
-                      {method.name}
-                      {method.base ? <Badge variant='outline'>基线</Badge> : null}
-                    </div>
-                  </TableCell>
-                  {category.metrics.map(metric => (
-                    <TableCell key={metric.key}>{score(category, method, metric.key)?.toFixed(metric.digits ?? 2) ?? '—'}</TableCell>
-                  ))}
-                  <TableCell className='whitespace-normal'>{method.note}</TableCell>
-                  <TableCell>
-                    <VerdictIcon verdict={method.verdict} />
-                  </TableCell>
-                </TableRow>
+    <DataSheet title={`${category.label} · 分数`} description={category.scoring}>
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>方法</TableHead>
+            {category.metrics.map(metric => (
+              <TableHead key={metric.key}>{metric.label}</TableHead>
+            ))}
+            <TableHead>人眼看</TableHead>
+            <TableHead>评价</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {category.methods.map(method => (
+            <TableRow key={method.id}>
+              <TableCell className='font-medium'>
+                <div className='flex items-center gap-2'>
+                  {method.name}
+                  {method.base ? <Badge variant='outline'>基线</Badge> : null}
+                </div>
+              </TableCell>
+              {category.metrics.map(metric => (
+                <TableCell key={metric.key}>{score(category, method, metric.key)?.toFixed(metric.digits ?? 2) ?? '—'}</TableCell>
               ))}
-            </TableBody>
-          </Table>
-        </div>
-      </SheetContent>
-    </Sheet>
+              <TableCell className='whitespace-normal'>{method.note}</TableCell>
+              <TableCell>
+                <VerdictIcon verdict={method.verdict} />
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </DataSheet>
   )
 }
 

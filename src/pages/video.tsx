@@ -1,185 +1,93 @@
-import { Badge } from '@/components/ui/badge'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { VerdictIcon } from '@/components/verdict-icon'
-import { VideoReview } from '@/components/video-review'
-import { useQuery, useTab } from '@/lib/route'
-import { clock, detectorIds, detectorNames, videos } from '@/data/video'
-import type { Verdict } from '@/data/verdict'
+import { useRef, useState } from 'react'
+import { DataSheet } from '@/components/data-sheet'
+import { LabChoice } from '@/components/lab-choice'
+import { LabField } from '@/components/lab-field'
+import { LabPanel } from '@/components/lab-panel'
+import { ThumbGrid } from '@/components/thumb-grid'
+import { VideoScores } from '@/components/video-scores'
+import { clock, videoSourceRoot, videos, type VideoItem } from '@/data/video'
+import { fileUrl } from '@/lib/file'
+import { useQuery } from '@/lib/route'
+import { useSettled } from '@/lib/settled'
 
-// 视频快速理解：结论（两张表）和体验（看视频 + 关键帧）分开
+// 视频快速理解：中间播放 + 当前画面一句话，右栏选视频、点代表帧跳转
 export function VideoPage() {
-  const bbc = videos.find(video => video.truth)
-  const [tab, setTab] = useTab('summary')
-  const [stem, setStem] = useQuery('video', videos[0]?.stem)
+  const [stem, setStem] = useQuery('video', videos[0].stem)
+  const wanted = videos.find(item => item.stem === stem) ?? videos[0]
+  // 封面下好再换，不闪黑
+  const video = useSettled(wanted, [cover(wanted)])
+  const player = useRef<HTMLVideoElement>(null)
+  const [picked, setPicked] = useState({ stem: '', order: 0 })
+  const order = picked.stem === video.stem ? picked.order : 0
+  const items = coverage(video)
+  const curr = items[order]
+
+  // 点缩略图：选中并跳过去
+  const pick = (id: string) => {
+    setPicked({ stem: video.stem, order: Number(id) })
+    player.current.currentTime = items[Number(id)].start
+    player.current.play()
+  }
+
+  // 播放时选中跟着走
+  const follow = (seconds: number) => {
+    const next = items.findIndex(item => seconds >= item.start && seconds < item.end)
+    if (next >= 0 && next !== order) setPicked({ stem: video.stem, order: next })
+  }
 
   return (
-    <Tabs value={tab} onValueChange={setTab}>
-      <TabsList>
-        <TabsTrigger value='summary'>结论</TabsTrigger>
-        <TabsTrigger value='try'>体验</TabsTrigger>
-      </TabsList>
-
-      {/* 结论 */}
-      <TabsContent value='summary' className='grid gap-4 xl:grid-cols-2'>
-        {bbc ? (
-          <Card>
-            <CardHeader>
-              <CardTitle>切镜头准不准</CardTitle>
-              <CardDescription>BBC 纪录片 48 分钟，人工标了 {bbc.truth.length} 个切点；综合分（F1）把“切对”和“不漏”合成一个数，1 最好</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>方法</TableHead>
-                    <TableHead>综合分（F1）</TableHead>
-                    <TableHead>切对</TableHead>
-                    <TableHead>漏掉</TableHead>
-                    <TableHead>耗时</TableHead>
-                    <TableHead>评价</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {detectorIds.map(id => {
-                    const run = bbc.runs[id]
-                    return (
-                      <TableRow key={id}>
-                        <TableCell className='font-medium'>{detectorNames[id]}</TableCell>
-                        <TableCell>{run.score.f1}</TableCell>
-                        <TableCell>{Math.round(run.score.precision * 100)}%</TableCell>
-                        <TableCell>{Math.round((1 - run.score.recall) * 100)}%</TableCell>
-                        <TableCell>{Math.round(run.seconds)} 秒</TableCell>
-                        <TableCell>
-                          <VerdictIcon verdict={cutVerdicts[id]} />
-                        </TableCell>
-                      </TableRow>
-                    )
-                  })}
-                </TableBody>
-              </Table>
-            </CardContent>
-          </Card>
-        ) : null}
-
-        <Card>
-          <CardHeader>
-            <CardTitle>一段视频压成几张图</CardTitle>
-            <CardDescription>切镜头 → 每段一帧 → 去重 → 每张一句话</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>视频</TableHead>
-                  <TableHead>时长</TableHead>
-                  <TableHead>镜头段</TableHead>
-                  <TableHead>剩几张</TableHead>
-                  <TableHead>总耗时</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {videos.map(video => {
-                  const frames = video.frames
-                  const total = frames ? Object.values(frames.timing).reduce((sum, value) => sum + value, 0) : 0
-                  return (
-                    <TableRow key={video.stem}>
-                      <TableCell className='font-medium'>{video.title}</TableCell>
-                      <TableCell>{clock(video.duration)}</TableCell>
-                      <TableCell>{frames?.scenes.length}</TableCell>
-                      <TableCell>
-                        <Badge variant='secondary'>{frames?.reps.length} 张</Badge>
-                      </TableCell>
-                      <TableCell>{Math.round(total)} 秒</TableCell>
-                    </TableRow>
-                  )
-                })}
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>每一步是谁做的</CardTitle>
-            <CardDescription>切镜头不靠语言模型；描述和概括都是 Qwen3.5-2B 看图写的</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>步骤</TableHead>
-                  <TableHead>谁来做</TableHead>
-                  <TableHead>怎么做</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {steps.map(step => (
-                  <TableRow key={step.name}>
-                    <TableCell className='font-medium'>{step.name}</TableCell>
-                    <TableCell>
-                      <Badge variant='outline'>{step.who}</Badge>
-                    </TableCell>
-                    <TableCell className='whitespace-normal'>{step.how}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>要点</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <ul className='grid list-disc gap-2 pl-5'>
-              <li>
-                <strong>切镜头用自适应检测就够</strong>：三种方法都几乎不切错，差在漏掉淡入淡出；TransNetV2 漏得最少，但慢 30 倍
-              </li>
-              <li>
-                <strong>一镜到底要补帧</strong>：街拍没有剪辑、切不出镜头，长镜头每 10 秒补一帧，再靠去重合并
-              </li>
-              <li>
-                <strong>去重还偏松</strong>：纪录片 48 分钟剩 230 张，阈值放宽一点能到 110 张左右
-              </li>
-              <li>
-                <strong>整段概括能用</strong>：拉面那段概括成“擀面 → 切条 → 拉面 → 下锅”
-              </li>
-            </ul>
-          </CardContent>
-        </Card>
-      </TabsContent>
-
-      {/* 体验：选一段视频 */}
-      <TabsContent value='try'>
-        <Tabs value={stem} onValueChange={setStem}>
-          <TabsList variant='line'>
-            {videos.map(video => (
-              <TabsTrigger key={video.stem} value={video.stem}>
-                {video.title}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-          {videos.map(video => (
-            <TabsContent key={video.stem} value={video.stem}>
-              <VideoReview video={video} />
-            </TabsContent>
-          ))}
-        </Tabs>
-      </TabsContent>
-    </Tabs>
+    <>
+      <section className='flex min-h-0 min-w-0 flex-1 flex-col'>
+        <video
+          key={video.stem}
+          ref={player}
+          src={fileUrl(`${videoSourceRoot}/${video.file}`)}
+          poster={fileUrl(cover(video))}
+          controls
+          preload='metadata'
+          className='min-h-0 w-full flex-1 bg-black object-contain'
+          onTimeUpdate={event => follow(event.currentTarget.currentTime)}
+        />
+        {/* 当前画面一句话：固定高度，换句子不跳 */}
+        <div className='flex h-20 shrink-0 gap-3 overflow-y-auto border-t p-4 text-sm leading-6'>
+          <span className='font-medium tabular-nums'>{clock(curr.start)}</span>
+          <p>{curr.scene.desc}</p>
+        </div>
+      </section>
+      <LabPanel
+        footer={
+          <>
+            <DataSheet button='整段概括' title={`${video.title} · 整段概括`}>
+              <p className='leading-6 whitespace-pre-line'>{video.frames.summary.text.replaceAll('**', '')}</p>
+            </DataSheet>
+            <VideoScores />
+          </>
+        }
+      >
+        <LabChoice label='视频' value={wanted.stem} options={videos.map(item => ({ id: item.stem, label: item.title }))} change={setStem} />
+        <LabField label='用哪个'>切镜头用自适应检测就够；TransNetV2 漏得最少，但慢 30 倍</LabField>
+        <div className='grid gap-2'>
+          代表帧 {items.length} 张
+          <ThumbGrid key={video.stem} wide value={String(order)} change={pick} items={items.map((item, i) => ({ id: String(i), label: clock(item.start), image: { src: item.scene.image } }))} />
+        </div>
+      </LabPanel>
+    </>
   )
 }
 
-// 流水线每一步
-const steps = [
-  { name: '切镜头', who: '自适应检测 / TransNetV2', how: '算法比相邻帧颜色差，突变就切；TransNetV2 是 31MB 的小模型，专认转场' },
-  { name: '每段取一帧', who: 'ffmpeg', how: '取每段中间一帧；超过 10 秒的长镜头每 10 秒补一帧' },
-  { name: '去重', who: 'SigLIP 2', how: '把每帧变成向量，和已留下的帧相似度 ≥ 0.9 就算重复' },
-  { name: '每张一句话', who: 'Qwen3.5-2B', how: '逐张看留下的代表帧，各写一句中文' },
-  { name: '整段概括', who: 'Qwen3.5-2B', how: '一次看 8 张均匀挑出的代表帧，写几句话说讲了什么、有几个场景' },
-]
+function cover(video: VideoItem) {
+  return video.frames.scenes[video.frames.reps[0]].image
+}
 
-const cutVerdicts: Record<string, Verdict> = { content: 'ok', adaptive: 'good', transnet: 'best' }
+// 每张代表帧覆盖的时间：从它开始，到下一张代表帧开始
+function coverage(video: VideoItem) {
+  const { reps, scenes } = video.frames
+  return reps.map((index, order) => {
+    const next = reps[order + 1]
+    return {
+      start: scenes[index].start / video.fps,
+      end: next === undefined ? video.duration : scenes[next].start / video.fps,
+      scene: scenes[index],
+    }
+  })
+}
