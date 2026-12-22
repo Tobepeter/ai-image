@@ -1,5 +1,6 @@
+import type { ComponentType } from 'react'
 import { Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router'
-import { Aperture, Boxes, Brush, Clapperboard, MessageSquareText, Tags, Gamepad2, Image, LayoutGrid, Lightbulb, Palette, ScanEye, Scissors } from 'lucide-react'
+import { Aperture, Boxes, Brush, Clapperboard, MessageSquareText, Tags, Gamepad2, Image, LayoutGrid, Lightbulb, Palette, ScanEye, Scissors, type LucideIcon } from 'lucide-react'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { Alert, AlertTitle } from '@/components/ui/alert'
 import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb'
@@ -30,8 +31,8 @@ import { ThemesPage } from '@/pages/themes'
 import { VideoPage } from '@/pages/video'
 import { VisionPage } from '@/pages/vision'
 
-// 每页只说一件事，claim 就是那件事
-const pages = [
+// 每页只说一件事，claim 就是那件事；没有 claim 的是占满窗口的左中右页，自己排画面和右栏
+const pages: { id: string; label: string; icon: LucideIcon; claim?: string; page: ComponentType }[] = [
   { id: 'models', label: '模型', icon: Boxes, claim: '出图靠 SDXL，分类用 SigLIP 2，一句话用 Qwen3.5-2B', page: ModelsPage },
   { id: 'themes', label: '题材', icon: Palette, claim: 'SDXL base 风景最稳，像素和文字是短板', page: ThemesPage },
   { id: 'pixel', label: '像素素材', icon: Gamepad2, claim: '道具图标能用，精灵图还不行', page: PixelPage },
@@ -40,7 +41,7 @@ const pages = [
   { id: 'classify', label: '分类', icon: Tags, claim: '分类用 SigLIP 2 + 英文提示：29/30，每张 13ms', page: ClassifyPage },
   { id: 'caption', label: '一句话描述', icon: MessageSquareText, claim: '默认用 Qwen3.5-2B：会读图里的字；要画面准换 4B，要快换 MiniCPM-V 1B', page: CaptionPage },
   { id: 'video', label: '视频理解', icon: Clapperboard, claim: '切镜头 TransNetV2 最准、自适应检测快 30 倍，关键帧去重后约剩一半', page: VideoPage },
-  { id: 'editing', label: '图片编辑', icon: Brush, claim: '删除、抠图、放大、修脸、上色用小模型，又快又准；要靠一句话改图才用 FLUX 3 Klein，一张要几分钟', page: EditingPage },
+  { id: 'editing', label: '图片编辑', icon: Brush, page: EditingPage },
   { id: 'cutout', label: '去背景', icon: Scissors, claim: '像素图用纯色抠除，模型只做补救', page: CutoutPage },
   { id: 'slicing', label: '拆图集', icon: LayoutGrid, claim: '假透明的图集也能自动拆开', page: SlicingPage },
 ]
@@ -124,14 +125,20 @@ function Layout() {
             <ThemeToggle />
           </div>
         </header>
-        <div className='flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4 pt-0'>
-          {/* 本页结论 */}
-          <Alert>
-            <Lightbulb />
-            <AlertTitle>{curr.claim}</AlertTitle>
-          </Alert>
-          <Page key={curr.id} />
-        </div>
+        {curr.claim ? (
+          <div className='flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4 pt-0'>
+            {/* 本页结论 */}
+            <Alert>
+              <Lightbulb />
+              <AlertTitle>{curr.claim}</AlertTitle>
+            </Alert>
+            <Page key={curr.id} />
+          </div>
+        ) : (
+          <div className='flex min-h-0 flex-1 flex-col border-t md:flex-row'>
+            <Page key={curr.id} />
+          </div>
+        )}
       </SidebarInset>
     </SidebarProvider>
   )

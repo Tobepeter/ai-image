@@ -32,7 +32,6 @@ export type EditRow = {
 export type EditCategory = {
   id: string
   label: string
-  claim: string // 一句话结论
   scoring: string // 分数怎么来的
   subset?: boolean // 表里按看图这几张算平均（大模型只跑了这几张）
   metrics: EditMetric[]
@@ -65,7 +64,6 @@ export const editingCategories: EditCategory[] = [
   {
     id: 'erase',
     label: '删除',
-    claim: 'LaMa 最好：字幕、水印、播放键基本看不出痕迹',
     scoring:
       '干净原图上人为加字幕、水印、笔刷挖洞，补完和原图比；LPIPS 越低越接近人眼感受。小模型给遮罩，大模型只给一句话；大模型慢，只跑了看图这 6 张，表里都按这 6 张算平均；大模型整张重画，LPIPS、SSIM 天然吃亏',
     subset: true,
@@ -86,7 +84,6 @@ export const editingCategories: EditCategory[] = [
   {
     id: 'cutout',
     label: '抠图',
-    claim: 'BiRefNet 最准，细线也抠得出；Apple Vision 只认显眼主体',
     scoring: 'DIS5K 的人工精细蒙版当答案，比重合度 IoU；ISNet、BiRefNet 训练用过同数据集的训练部分，分数会偏高一些',
     metrics: [
       { key: 'iou', label: 'IoU↑', digits: 3 },
@@ -112,7 +109,6 @@ export const editingCategories: EditCategory[] = [
   {
     id: 'upscale',
     label: '放大',
-    claim: '要还原用 SwinIR，要看着锐利用 Real-ESRGAN',
     scoring: '原图缩小 4 倍再放大回去，和原图比；这种标准缩小方式对 SwinIR 经典版有利，真实糊图更偏向 GAN 类',
     metrics: [
       { key: 'psnr', label: 'PSNR↑', digits: 1 },
@@ -138,7 +134,6 @@ export const editingCategories: EditCategory[] = [
   {
     id: 'face',
     label: '修脸',
-    claim: 'CodeFormer 又快又稳；Klein 最像照片；GFPGAN 最好看但会换人',
     scoring:
       'CelebA 有高清原图：比画质，再用人脸识别比“还是不是同一人”（同一人约 0.97，不同人约 0.08）；WIDER 是真实低清，只看无参考画质。表里按看图这 5 张算平均，能比“像本人”的只有 3 张，差 0.01 不算数；小模型跑满 20 张时 CodeFormer 最像',
     subset: true,
@@ -167,7 +162,6 @@ export const editingCategories: EditCategory[] = [
   {
     id: 'colorize',
     label: '上色',
-    claim: 'DDColor 完整版颜色自然；轻量版快 5 倍但会配错色',
     scoring: '彩色原图转黑白再上色，和原图比；上色本来有多种合理答案，以人眼为主，另看鲜艳度（原图平均约 39）。表里按看图这 4 张算平均',
     subset: true,
     metrics: [
