@@ -19,7 +19,6 @@ export type ReportItem = {
   bars?: (Bar | undefined)[] // 和 columns 一一对应，没测为空
   facts: { label: string; text: string }[]
   image?: Img // 有图就排成图墙
-  rating?: { topic: string; method: string; id?: string } // 我的打分从哪取，有 id 只取那一张
 }
 
 export type Bar = { value: number; text: string }
@@ -68,7 +67,6 @@ function scoredReport(ability: Ability): Report {
             .filter(metric => metric.key !== main.key && metric.key !== 'ms')
             .map(metric => ({ label: metric.label, text: score(category, method, metric.key)?.toFixed(metric.digits ?? 2) ?? '—' })),
         ],
-        rating: { topic: ability.id, method: method.id },
       }
     }),
   }
@@ -93,7 +91,6 @@ const detextReport: Report = {
       name: 'Apple Vision + LaMa',
       bars: [{ value: 1 - detext.after / detext.before, text: `${Math.round((1 - detext.after / detext.before) * 100)}%` }, time(detext.ms)],
       facts: [{ label: '字数', text: `原来 ${detext.before} 个，去完剩 ${detext.after} 个` }],
-      rating: { topic: 'detext', method: 'detext' },
     },
   ],
 }
@@ -120,7 +117,6 @@ const instructReport: Report = {
             { label: '指令', text: item.prompt },
             { label: '人眼看', text: output.note ?? '—' },
           ],
-          rating: { topic: ability.id, method: output.id, id: item.id },
         }
       })
   ),
@@ -165,7 +161,6 @@ const captionReport: Report = {
       { label: '冷启动', text: cold(run.coldS) },
       { label: '估 200 张', text: batchTime(run.coldS, run.ms) },
     ],
-    rating: { topic: 'caption', method: run.id },
   })),
 }
 

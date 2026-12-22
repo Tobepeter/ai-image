@@ -8,7 +8,6 @@ import { CompareStage } from '@/components/compare-stage'
 import { LabChoice } from '@/components/lab-choice'
 import { LabPanel } from '@/components/lab-panel'
 import { KindMarks } from '@/components/model-kind'
-import { RateField } from '@/components/rate-field'
 import { ThumbGrid } from '@/components/thumb-grid'
 import { detext, editingCategories } from '@/data/editing'
 import type { Img } from '@/data/editing-image'
@@ -30,7 +29,6 @@ export function EditPlayground(props: { header: ReactNode }) {
   const [prompt, setPrompt] = useState(() => actions[action].prompt ?? '')
   const image = uploaded ?? samples[sample - 1] ?? samples[0]
   const [result, setResult] = useState<RunResult>()
-  const [rateId, setRateId] = useState('') // 这次结果记到哪条打分
   const [state, setState] = useState<'idle' | 'running' | 'error'>('idle')
   const [error, setError] = useState('')
   const [dragging, setDragging] = useState(false)
@@ -68,8 +66,6 @@ export function EditPlayground(props: { header: ReactNode }) {
     setError('')
     try {
       setResult(await rpc<RunResult>('run', { action, model, image: image.src, prompt }))
-      // 看结果里有同一张、同一模型的就算同一条；自己传的图、自己写的指令每次单独记，不留图
-      setRateId(uploaded || action === 'instruct' ? `try-${Date.now()}` : action === 'detext' ? detext.rows[samples.indexOf(image)].name : String(samples.indexOf(image) + 1))
       setState('idle')
     } catch (e) {
       setError((e as Error).message)
@@ -133,7 +129,6 @@ export function EditPlayground(props: { header: ReactNode }) {
             <Textarea aria-label='指令' value={prompt} onChange={e => setPrompt(e.target.value)} />
           </div>
         ) : null}
-        {result ? <RateField topic={action} id={rateId} methods={[{ id: action === 'detext' ? 'detext' : model, label: actions[action].models[model] }]} /> : null}
         {state === 'error' ? (
           <Alert variant='destructive'>
             <AlertDescription>{error}</AlertDescription>

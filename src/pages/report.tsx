@@ -5,9 +5,8 @@ import { LabSelect } from '@/components/lab-select'
 import { Progress, ProgressLabel } from '@/components/ui/progress'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { VerdictIcon, VerdictMark } from '@/components/verdict-icon'
-import { reportGroups, type Report, type ReportItem } from '@/data/reports'
+import { reportGroups, type Report } from '@/data/reports'
 import { fileUrl } from '@/lib/file'
-import { averageOf, useRatings } from '@/lib/ratings'
 import { useQuery, useTab } from '@/lib/route'
 import { useSettled } from '@/lib/settled'
 
@@ -60,7 +59,6 @@ function BarTable(props: ViewProps) {
   const { columns, items } = props.report
   const max = columns.map((_, i) => Math.max(...items.map(item => item.bars[i]?.value ?? 0)))
   const judged = items.some(item => item.verdict)
-  const rated = items.some(item => item.rating)
 
   return (
     <Table className='min-w-2xl table-fixed'>
@@ -68,7 +66,6 @@ function BarTable(props: ViewProps) {
         <TableRow>
           <TableHead className='w-[30%]'>名字</TableHead>
           {judged ? <TableHead className='w-24'>评价</TableHead> : null}
-          {rated ? <TableHead className='w-28'>我的打分</TableHead> : null}
           {columns.map(label => (
             <TableHead key={label}>{label}</TableHead>
           ))}
@@ -84,11 +81,6 @@ function BarTable(props: ViewProps) {
               </button>
             </TableCell>
             {judged ? <TableCell>{item.verdict ? <VerdictIcon verdict={item.verdict} /> : null}</TableCell> : null}
-            {rated ? (
-              <TableCell>
-                <MyScore item={item} />
-              </TableCell>
-            ) : null}
             {columns.map((label, i) => (
               <TableCell key={label} className='pr-6'>
                 {item.bars[i] ? (
@@ -123,27 +115,11 @@ function ImageWall(props: ViewProps) {
           <span className='flex items-center justify-between gap-2 px-2 py-1.5'>
             <span className='truncate'>{item.name}</span>
             <span className='flex shrink-0 items-center gap-2 text-xs'>
-              <MyScore item={item} />
               <VerdictMark verdict={item.verdict} />
             </span>
           </span>
         </button>
       ))}
     </div>
-  )
-}
-
-// 我打的平均分；没打过，表格里画横线，图墙里不显示
-function MyScore(props: { item: ReportItem }) {
-  const ratings = useRatings()
-  const { rating, image } = props.item
-  if (!rating) return null
-  const single = rating.id ? ratings[rating.topic]?.[rating.method]?.[rating.id] : undefined
-  const average = rating.id ? single && { score: single, count: 1 } : averageOf(ratings, rating.topic, rating.method)
-  if (!average) return image ? null : '—'
-  return (
-    <span className='tabular-nums'>
-      {average.count > 1 ? average.score.toFixed(1) : average.score} 分{image ? null : <span className='text-xs text-muted-foreground'> · {average.count} 张</span>}
-    </span>
   )
 }

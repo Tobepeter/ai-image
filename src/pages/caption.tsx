@@ -3,7 +3,6 @@ import { LabChoice } from '@/components/lab-choice'
 import { LabField } from '@/components/lab-field'
 import { LabPanel } from '@/components/lab-panel'
 import { KindMarks } from '@/components/model-kind'
-import { RateField } from '@/components/rate-field'
 import { ResultList } from '@/components/result-list'
 import { ThumbGrid } from '@/components/thumb-grid'
 import { Badge } from '@/components/ui/badge'
@@ -60,7 +59,6 @@ export function CaptionPage() {
             </Button>
           }
         />
-        <RateField topic='caption' id={curr.file} methods={captionRuns.filter(run => ids.includes(run.id)).map(run => ({ id: run.id, label: run.name }))} />
         {/* 能看出差别的几张排在最前 */}
         <ThumbGrid value={curr.file} change={setFile} items={thumbs} />
       </LabPanel>

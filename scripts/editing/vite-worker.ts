@@ -3,7 +3,6 @@ import path from 'path'
 import readline from 'readline'
 import type { Plugin } from 'vite'
 import playground from './playground.json'
-import { ratingMethods } from './ratings'
 
 // 图片编辑调试入口：开发服务上挂 /rpc，第一次调用才拉起 Python 常驻进程（stdin / stdout 通信，不占端口），闲置太久整个关掉
 const idleMs = 15 * 60 * 1000
@@ -30,8 +29,6 @@ export function editingWorker(): Plugin {
           const { method, params } = JSON.parse(body || '{}')
           res.setHeader('content-type', 'application/json')
           try {
-            // 打分只读写文件，不用拉起模型进程
-            if (ratingMethods[method]) return res.end(JSON.stringify({ result: ratingMethods[method](params) }))
             const worker = procs[actions[params?.action]?.worker ?? 'editing']
             res.end(JSON.stringify({ result: await worker.call(method, params) }))
           } catch (error) {

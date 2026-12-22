@@ -22,7 +22,6 @@ import { visionSamples, visionShot } from '@/data/apple-vision'
 import { abilities } from '@/data/editing-abilities'
 import { pixelSuites } from '@/data/pixel'
 import { themeSuites } from '@/data/themes'
-import { loadRatings } from '@/lib/ratings'
 import { preload } from '@/lib/settled'
 import { AppleVisionPage } from '@/pages/apple-vision'
 import { CaptionPage } from '@/pages/caption'
@@ -65,9 +64,6 @@ const firstImages = [
 // 视觉看板：shadcn 默认 Sidebar，右侧一页一个专题
 export function App() {
   const location = useLocation()
-  useEffect(() => {
-    loadRatings().catch(() => {})
-  }, [])
   // 打开看板后先把各页一进去就要的图下好，切页时不会晚一步冒出来
   useEffect(() => {
     const timer = setTimeout(() => preload(firstImages.map(image => image.src)), 500)
