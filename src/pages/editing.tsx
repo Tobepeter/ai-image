@@ -5,6 +5,7 @@ import { LabChoice } from '@/components/lab-choice'
 import { LabField } from '@/components/lab-field'
 import { LabPanel } from '@/components/lab-panel'
 import { KindMarks } from '@/components/model-kind'
+import { RateField } from '@/components/rate-field'
 import { ThumbGrid } from '@/components/thumb-grid'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -95,6 +96,7 @@ function AbilityView(props: { ability: Ability; header: ReactNode; children: Rea
             }
           />
         ) : null}
+        <RateField topic={ability.id} id={curr.id} methods={shown.filter(item => item.id !== 'truth')} />
         {curr.prompt ? <LabField label='指令'>{curr.prompt}</LabField> : null}
         {/* 对比多个时不写评语，看图就行 */}
         {shown.length === 1 && shown[0].note ? <LabField label='效果'>{shown[0].note}</LabField> : null}
