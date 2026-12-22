@@ -25,12 +25,13 @@ export function VerdictIcon(props: { verdict: Verdict }) {
 
 const colors = { best: 'text-primary', good: 'text-primary', ok: 'text-muted-foreground', weak: 'text-destructive' }
 
-// 只有图标的评级，悬停看文字；solid 压在图上用，带底色
+// 小号评级：图标 + 中文；solid 压在缩略图上用，带底色、只写字
 export function VerdictMark(props: { verdict: Verdict; solid?: boolean }) {
   const Icon = styles[props.verdict].icon
   return (
-    <span title={verdictLabel[props.verdict]} className={cn('flex', colors[props.verdict], props.solid && 'rounded-full bg-card p-0.5')}>
-      <Icon className='size-3' aria-label={verdictLabel[props.verdict]} />
+    <span className={cn('flex items-center gap-0.5', colors[props.verdict], props.solid && 'rounded-sm bg-card px-1 text-[10px] leading-4')}>
+      {props.solid ? null : <Icon className='size-3' />}
+      {verdictLabel[props.verdict]}
     </span>
   )
 }

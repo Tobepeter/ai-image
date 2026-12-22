@@ -52,8 +52,8 @@ function AbilityView(props: { ability: Ability; header: ReactNode; children: Rea
       id: item.id,
       label: (
         <>
-          {item.verdict ? <VerdictMark verdict={item.verdict} /> : null}
           <span className='text-foreground'>{item.label}</span>
+          {item.verdict ? <VerdictMark verdict={item.verdict} /> : null}
           {seconds(item.image)}
         </>
       ),

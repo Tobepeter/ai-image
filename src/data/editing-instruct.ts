@@ -33,7 +33,7 @@ const reviews: Record<string, { label: string; verdict?: Verdict; note?: string;
   'gedit-text_change-f4f263ee': { label: '中文改字', verdict: 'good', note: '字写对了，字体和位置跟原来一致' },
   'gedit-text_change-853bc02c': { label: '英文改字', verdict: 'good', note: '字写对了，字体、粗细一致；白底略微发灰' },
   'gedit2-in_image_text_translation_000007': { label: '英译中', verdict: 'weak', note: '满屏假汉字，一个词都没翻对；画面本身没动' },
-  'gedit2-chart_editing_000009': { label: '图表加趋势线', verdict: 'weak', note: '线画上了，但斜率明显不对，是随手画的，不是算出来的' },
+  'gedit2-chart_editing_000009': { label: '加趋势线', verdict: 'weak', note: '线画上了，但斜率明显不对，是随手画的，不是算出来的' },
   'gedit-background_change-10082563': { label: '换背景', verdict: 'ok', note: '球场逼真，动作和衣服保住；人被放大，墨镜和脸画坏，广告牌是乱码' },
   'gedit-style_change-84111b91': { label: '水墨风格', verdict: 'ok', note: '更像褪色旧画，没有水墨的笔触和留白，人还是彩色照片' },
   'gedit-tone_transfer-5c01bd87': { label: '调亮', verdict: 'ok', note: '只亮了一点，暗处发灰' },
