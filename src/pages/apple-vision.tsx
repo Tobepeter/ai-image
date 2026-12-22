@@ -1,14 +1,12 @@
 import { CompareStage } from '@/components/compare-stage'
-import { DataSheet } from '@/components/data-sheet'
 import { LabChoice } from '@/components/lab-choice'
 import { LabField } from '@/components/lab-field'
 import { LabPanel } from '@/components/lab-panel'
 import { ResultList } from '@/components/result-list'
 import { ThumbGrid } from '@/components/thumb-grid'
 import { Badge } from '@/components/ui/badge'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { VerdictIcon } from '@/components/verdict-icon'
-import { appleVisionChecks, visionSamples, visionShot, type VisionSample } from '@/data/apple-vision'
+import { visionSamples, visionShot, type VisionSample } from '@/data/apple-vision'
+import { picks } from '@/data/picks'
 import { specificLabels } from '@/data/vision-labels'
 import { useQuery } from '@/lib/route'
 import { useSettled } from '@/lib/settled'
@@ -38,35 +36,8 @@ export function AppleVisionPage() {
           { id: 'output', label: '认出了什么', content: <ResultList items={results(curr)} /> },
         ]}
       />
-      <LabPanel
-        footer={
-          <DataSheet title='Apple Vision · 能力' description='30 张旅游图，耗时是单张平均'>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>能力</TableHead>
-                  <TableHead>效果</TableHead>
-                  <TableHead>每张耗时</TableHead>
-                  <TableHead>评价</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {appleVisionChecks.map(check => (
-                  <TableRow key={check.name}>
-                    <TableCell className='font-medium'>{check.name}</TableCell>
-                    <TableCell className='whitespace-normal'>{check.note}</TableCell>
-                    <TableCell>{check.ms}ms</TableCell>
-                    <TableCell>
-                      <VerdictIcon verdict={check.verdict} />
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </DataSheet>
-        }
-      >
-        <LabField label='用来做什么'>分出文字图、读印刷字，每张 0.25 秒；场景只认大类</LabField>
+      <LabPanel>
+        <LabField label='用来做什么'>{picks.appleVision}</LabField>
         <LabChoice label='自动分成两类' value={next.group.id} options={groups} change={id => setFile(groups.find(item => item.id === id).samples[0].file)} />
         <ThumbGrid
           value={curr.file}

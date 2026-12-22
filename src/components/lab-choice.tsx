@@ -27,8 +27,8 @@ export function LabChoice(props: LabChoiceProps) {
             value={option.id}
             className='max-w-full min-w-0 grow rounded-md px-2 text-xs font-normal text-muted-foreground aria-pressed:border-primary/40 aria-pressed:bg-primary/10 aria-pressed:text-foreground'
           >
-            <span className='truncate'>{option.label}</span>
             {option.icon}
+            <span className='truncate'>{option.label}</span>
           </ToggleGroupItem>
         ))}
         {/* 占位：吃掉最后一行的剩余空间，最后一行的按钮不拉伸 */}

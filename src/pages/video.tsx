@@ -1,10 +1,9 @@
 import { useRef, useState } from 'react'
-import { DataSheet } from '@/components/data-sheet'
 import { LabChoice } from '@/components/lab-choice'
 import { LabField } from '@/components/lab-field'
 import { LabPanel } from '@/components/lab-panel'
 import { ThumbGrid } from '@/components/thumb-grid'
-import { VideoScores } from '@/components/video-scores'
+import { picks } from '@/data/picks'
 import { clock, videoSourceRoot, videos, type VideoItem } from '@/data/video'
 import { fileUrl } from '@/lib/file'
 import { useQuery } from '@/lib/route'
@@ -48,24 +47,21 @@ export function VideoPage() {
           className='min-h-0 w-full flex-1 bg-black object-contain'
           onTimeUpdate={event => follow(event.currentTarget.currentTime)}
         />
-        {/* 当前画面一句话：固定高度，换句子不跳 */}
-        <div className='flex h-20 shrink-0 gap-3 overflow-y-auto border-t p-4 text-sm leading-6'>
-          <span className='font-medium tabular-nums'>{clock(curr.start)}</span>
-          <p>{curr.scene.desc}</p>
+        {/* 当前画面一句话 + 整段概括：固定高度，换句子不跳 */}
+        <div className='grid h-36 shrink-0 grid-cols-2 divide-x border-t text-sm leading-6'>
+          <div className='overflow-y-auto p-4'>
+            <span className='font-medium tabular-nums'>{clock(curr.start)}</span>
+            <p>{curr.scene.desc}</p>
+          </div>
+          <div className='overflow-y-auto p-4'>
+            <span className='font-medium'>整段概括</span>
+            <p className='whitespace-pre-line'>{video.frames.summary.text.replaceAll('**', '')}</p>
+          </div>
         </div>
       </section>
-      <LabPanel
-        footer={
-          <>
-            <DataSheet button='整段概括' title={`${video.title} · 整段概括`}>
-              <p className='leading-6 whitespace-pre-line'>{video.frames.summary.text.replaceAll('**', '')}</p>
-            </DataSheet>
-            <VideoScores />
-          </>
-        }
-      >
+      <LabPanel>
         <LabChoice label='视频' value={wanted.stem} options={videos.map(item => ({ id: item.stem, label: item.title }))} change={setStem} />
-        <LabField label='用哪个'>切镜头用自适应检测就够；TransNetV2 漏得最少，但慢 30 倍</LabField>
+        <LabField label='用哪个'>{picks.video}</LabField>
         <div className='grid gap-2'>
           代表帧 {items.length} 张
           <ThumbGrid key={video.stem} wide value={String(order)} change={pick} items={items.map((item, i) => ({ id: String(i), label: clock(item.start), image: { src: item.scene.image } }))} />

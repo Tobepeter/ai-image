@@ -5,9 +5,9 @@ import keyframesReport from '../../data/reports/video/keyframes.json'
 export const videoSourceRoot = '.temp/tasks/ai-image/files/video/source'
 
 export const detectorNames: Record<DetectorId, string> = {
-  content: '内容检测（算法）',
-  adaptive: '自适应检测（算法）',
-  transnet: 'TransNetV2（小模型）',
+  content: '内容检测',
+  adaptive: '自适应检测',
+  transnet: 'TransNetV2',
 }
 
 export const detectorIds: DetectorId[] = ['content', 'adaptive', 'transnet']

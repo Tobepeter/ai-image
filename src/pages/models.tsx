@@ -1,16 +1,25 @@
 import { LabChoice } from '@/components/lab-choice'
 import { LabField } from '@/components/lab-field'
 import { LabPanel } from '@/components/lab-panel'
+import { KindMark, KindMarks } from '@/components/model-kind'
 import { Progress, ProgressLabel } from '@/components/ui/progress'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { VerdictIcon } from '@/components/verdict-icon'
+import { kindLabel, kindsOf, type ModelKind } from '@/data/model-kind'
 import { modelGroups } from '@/data/models'
 import { useQuery } from '@/lib/route'
+
+// 总览里没有纯算法
+const kinds: ModelKind[] = ['special', 'general', 'system']
 
 // 模型总览：每组内比体积和耗时，条长按组内最大值
 export function ModelsPage() {
   const [group, setGroup] = useQuery('group', 'all')
-  const shown = modelGroups.filter(item => group === 'all' || item.name === group)
+  const [kind, setKind] = useQuery('kind', 'all')
+  const shown = modelGroups
+    .filter(item => group === 'all' || item.name === group)
+    .map(item => ({ ...item, models: item.models.filter(model => kind === 'all' || kindsOf(model.name).includes(kind as ModelKind)) }))
+    .filter(item => item.models.length)
 
   return (
     <>
@@ -24,11 +33,12 @@ export function ModelsPage() {
             <Table key={item.name} className='mb-6 min-w-2xl table-fixed'>
               <TableHeader>
                 <TableRow>
-                  <TableHead className='w-[20%]'>{item.name}</TableHead>
-                  <TableHead className='w-[20%]'>做了什么</TableHead>
-                  <TableHead className='w-[16%]'>问题</TableHead>
-                  <TableHead className='w-[17%]'>体积</TableHead>
-                  <TableHead className='w-[17%]'>每张耗时</TableHead>
+                  <TableHead className='w-[18%]'>{item.name}</TableHead>
+                  <TableHead className='w-[10%]'>类型</TableHead>
+                  <TableHead className='w-[17%]'>做了什么</TableHead>
+                  <TableHead className='w-[15%]'>问题</TableHead>
+                  <TableHead className='w-[15%]'>体积</TableHead>
+                  <TableHead className='w-[15%]'>每张耗时</TableHead>
                   <TableHead className='w-[10%]'>评价</TableHead>
                 </TableRow>
               </TableHeader>
@@ -36,6 +46,9 @@ export function ModelsPage() {
                 {item.models.map(model => (
                   <TableRow key={model.name}>
                     <TableCell className='font-medium'>{model.name}</TableCell>
+                    <TableCell>
+                      <KindMarks name={model.name} />
+                    </TableCell>
                     <TableCell className='whitespace-normal'>{model.task}</TableCell>
                     <TableCell className='whitespace-normal'>{model.issue ?? '—'}</TableCell>
                     <TableCell>
@@ -56,7 +69,8 @@ export function ModelsPage() {
       </section>
       <LabPanel>
         <LabChoice label='用途' value={group} options={[{ id: 'all', label: '全部' }, ...modelGroups.map(item => ({ id: item.name, label: item.name }))]} change={setGroup} />
-        <LabField label='用哪个'>出图用 SDXL，分类用 SigLIP 2，一句话用 Qwen3.5-2B</LabField>
+        <LabChoice label='类型' value={kind} options={[{ id: 'all', label: '全部' }, ...kinds.map(id => ({ id, label: kindLabel[id], icon: <KindMark compact kind={id} /> }))]} change={setKind} />
+        <LabField label='用哪个'>出图用 SDXL，分类用 SigLIP 2，一句话用 Qwen3.5-2B；改图先用专用的，说得清、圈不出来再用 FLUX 3 Klein</LabField>
       </LabPanel>
     </>
   )

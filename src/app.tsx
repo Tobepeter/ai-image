@@ -1,6 +1,6 @@
 import { useEffect, type ComponentType } from 'react'
 import { Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router'
-import { Aperture, Boxes, Brush, Clapperboard, MessageSquareText, Tags, Gamepad2, Image, LayoutGrid, Palette, ScanEye, Scissors, type LucideIcon } from 'lucide-react'
+import { Aperture, Boxes, Brush, ChartColumn, Clapperboard, MessageSquareText, Tags, Gamepad2, Image, LayoutGrid, Palette, ScanEye, Scissors, type LucideIcon } from 'lucide-react'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb'
 import { Separator } from '@/components/ui/separator'
@@ -30,6 +30,7 @@ import { ClassifyPage } from '@/pages/classify'
 import { CutoutPage } from '@/pages/cutout'
 import { ModelsPage } from '@/pages/models'
 import { PixelPage } from '@/pages/pixel'
+import { ReportPage } from '@/pages/report'
 import { SlicingPage } from '@/pages/slicing'
 import { ThemesPage } from '@/pages/themes'
 import { VideoPage } from '@/pages/video'
@@ -38,6 +39,7 @@ import { VisionPage } from '@/pages/vision'
 // 每页占满窗口：中间画面 + 右栏，由页面自己排
 const pages: { id: string; label: string; icon: LucideIcon; page: ComponentType }[] = [
   { id: 'models', label: '模型', icon: Boxes, page: ModelsPage },
+  { id: 'report', label: '报告', icon: ChartColumn, page: ReportPage },
   { id: 'themes', label: '题材', icon: Palette, page: ThemesPage },
   { id: 'pixel', label: '像素素材', icon: Gamepad2, page: PixelPage },
   { id: 'vision', label: '识别', icon: ScanEye, page: VisionPage },

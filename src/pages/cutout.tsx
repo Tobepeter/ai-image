@@ -2,6 +2,7 @@ import { CompareStage } from '@/components/compare-stage'
 import { LabChoice } from '@/components/lab-choice'
 import { LabField } from '@/components/lab-field'
 import { LabPanel } from '@/components/lab-panel'
+import { KindMarks } from '@/components/model-kind'
 import { Button } from '@/components/ui/button'
 import { VerdictMark } from '@/components/verdict-icon'
 import { cutoutInput, cutoutMethods } from '@/data/postprocess'
@@ -24,6 +25,7 @@ export function CutoutPage() {
             id: method.id,
             label: (
               <>
+                <KindMarks name={method.name} />
                 <span className='text-foreground'>{method.name}</span>
                 <VerdictMark verdict={method.verdict} />
               </>
@@ -38,7 +40,7 @@ export function CutoutPage() {
           label='对比'
           multiple
           value={shown.map(method => method.id)}
-          options={cutoutMethods.map(method => ({ id: method.id, label: method.name }))}
+          options={cutoutMethods.map(method => ({ id: method.id, label: method.name, icon: <KindMarks compact name={method.name} /> }))}
           change={ids => setShow(ids.join(',') || best)}
           action={
             <Button size='xs' variant='ghost' onClick={() => setShow(all ? best : cutoutMethods.map(method => method.id).join(','))}>

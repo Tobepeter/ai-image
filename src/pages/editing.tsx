@@ -4,7 +4,7 @@ import { EditPlayground } from '@/components/edit-playground'
 import { LabChoice } from '@/components/lab-choice'
 import { LabField } from '@/components/lab-field'
 import { LabPanel } from '@/components/lab-panel'
-import { ScoreSheet } from '@/components/score-sheet'
+import { KindMarks } from '@/components/model-kind'
 import { ThumbGrid } from '@/components/thumb-grid'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -54,6 +54,7 @@ function AbilityView(props: { ability: Ability; header: ReactNode; children: Rea
       id: item.id,
       label: (
         <>
+          <KindMarks name={item.label} />
           <span className='text-foreground'>{item.label}</span>
           {item.verdict ? <VerdictMark verdict={item.verdict} /> : null}
           {seconds(item.image)}
@@ -66,7 +67,7 @@ function AbilityView(props: { ability: Ability; header: ReactNode; children: Rea
   return (
     <>
       <CompareStage panes={panes} />
-      <LabPanel header={props.header} footer={ability.category ? <ScoreSheet category={ability.category} /> : null}>
+      <LabPanel header={props.header}>
         {props.children}
         <LabField label='用哪个'>{ability.pick}</LabField>
         <ThumbGrid
@@ -85,7 +86,7 @@ function AbilityView(props: { ability: Ability; header: ReactNode; children: Rea
             label='对比'
             multiple
             value={shown.map(item => item.id)}
-            options={curr.outputs.map(item => ({ id: item.id, label: item.label }))}
+            options={curr.outputs.map(item => ({ id: item.id, label: item.label, icon: <KindMarks compact name={item.label} /> }))}
             change={ids => setShow(ids.join(','))}
             action={
               <Button size='xs' variant='ghost' onClick={() => setShow(all ? '' : curr.outputs.map(item => item.id).join(','))}>

@@ -28,6 +28,27 @@ export const modelGroups: ModelGroup[] = [
     ],
   },
   {
+    name: '改图',
+    models: [
+      { name: 'LaMa', task: '删除、去字', mb: 196, sec: 0.24, verdict: 'best', issue: '要先圈出来' },
+      { name: 'BiRefNet', task: '抠图', mb: 928, sec: 6.79, verdict: 'best', issue: '抠图里最慢' },
+      { name: 'SwinIR 经典版', task: '放大 4 倍', mb: 65, sec: 0.48, verdict: 'best', issue: '略软' },
+      { name: 'CodeFormer', task: '修脸', mb: 359, sec: 0.29, verdict: 'best' },
+      { name: 'DDColor', task: '黑白上色', mb: 870, sec: 0.22, verdict: 'good', issue: '腊肉偏红' },
+      { name: 'FLUX 3 Klein', task: '一句话改图', mb: 9200, sec: 135, verdict: 'good', issue: '慢，加换挪不稳' },
+      { name: 'Real-ESRGAN', task: '放大 4 倍', mb: 64, sec: 0.25, verdict: 'good', issue: '石材像画' },
+      { name: 'BiRefNet 轻量版', task: '抠图', mb: 214, sec: 2.13, verdict: 'good' },
+      { name: 'BEN3', task: '抠图', mb: 414, sec: 2.43, verdict: 'good' },
+      { name: 'ISNet', task: '抠图', mb: 170, sec: 0.39, verdict: 'good', issue: '分数偏高' },
+      { name: 'SwinIR GAN 版', task: '放大 4 倍', mb: 64, sec: 0.44, verdict: 'good', issue: '细节是编的' },
+      { name: 'DDColor 轻量版', task: '黑白上色', mb: 210, sec: 0.04, verdict: 'ok', issue: '配错色' },
+      { name: 'GFPGAN v1.4', task: '修脸', mb: 332, sec: 0.1, verdict: 'ok', issue: '会换人' },
+      { name: 'MAT', task: '删除', mb: 239, sec: 0.24, verdict: 'ok', issue: '有灰色残影' },
+      { name: 'RestoreFormer', task: '修脸', mb: 277, sec: 0.18, verdict: 'weak', issue: '脸会扭曲' },
+      { name: 'u2net', task: '抠图', mb: 168, sec: 0.15, verdict: 'weak', issue: '抓错区域' },
+    ],
+  },
+  {
     name: '分割',
     models: [
       { name: 'SAM2 small', task: '框选切宝箱', mb: 176, sec: 0.46, verdict: 'good', issue: '要先给框' },

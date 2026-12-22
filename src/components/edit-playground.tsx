@@ -7,6 +7,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { CompareStage } from '@/components/compare-stage'
 import { LabChoice } from '@/components/lab-choice'
 import { LabPanel } from '@/components/lab-panel'
+import { KindMarks } from '@/components/model-kind'
 import { ThumbGrid } from '@/components/thumb-grid'
 import { detext, editingCategories } from '@/data/editing'
 import type { Img } from '@/data/editing-image'
@@ -79,7 +80,16 @@ export function EditPlayground(props: { header: ReactNode }) {
       <CompareStage
         panes={[
           { id: 'input', label: '输入', image: result?.input ?? image },
-          { id: 'output', label: result ? describe(result) : actions[action].models[model], image: result?.output },
+          {
+            id: 'output',
+            label: (
+              <>
+                <KindMarks name={actions[action].models[model]} />
+                {result ? describe(result) : actions[action].models[model]}
+              </>
+            ),
+            image: result?.output,
+          },
         ]}
         className={cn(dragging && 'ring-2 ring-primary ring-inset')}
         onDragOver={e => (e.preventDefault(), setDragging(true))}
@@ -112,7 +122,7 @@ export function EditPlayground(props: { header: ReactNode }) {
           </button>
         </ThumbGrid>
         <input ref={upload} type='file' accept='image/*' hidden onChange={e => e.target.files?.[0] && pickFile(e.target.files[0])} />
-        <LabChoice label='模型' value={model} options={Object.entries(actions[action].models).map(([id, label]) => ({ id, label }))} change={pickModel} />
+        <LabChoice label='模型' value={model} options={Object.entries(actions[action].models).map(([id, label]) => ({ id, label, icon: <KindMarks compact name={label} /> }))} change={pickModel} />
         {actions[action].prompt !== undefined ? (
           <div className='grid gap-2'>
             指令
