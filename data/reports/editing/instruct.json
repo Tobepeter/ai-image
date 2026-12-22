@@ -387,7 +387,13 @@
    "prompt": "Remove the woman's headband and replace the background with a beach sunset scene.",
    "image": ".temp/tasks/ai-image/files/editing/samples/instruct/gedit2-hybrid_000008.png",
    "source": "GEditBench v2",
-   "outputs": {}
+   "outputs": {
+    "flux3-klein": {
+     "image": ".temp/tasks/ai-image/files/editing/results/instruct/flux3-klein/gedit2-hybrid_000008.png",
+     "ms": 202668,
+     "changed": 0.4979
+    }
+   }
   },
   {
    "id": "gedit2-in_image_text_translation_000007",
@@ -396,7 +402,13 @@
    "prompt": "Translate all English text in the image into Chinese, matching the original font style exactly.",
    "image": ".temp/tasks/ai-image/files/editing/samples/instruct/gedit2-in_image_text_translation_000007.png",
    "source": "GEditBench v2",
-   "outputs": {}
+   "outputs": {
+    "flux3-klein": {
+     "image": ".temp/tasks/ai-image/files/editing/results/instruct/flux3-klein/gedit2-in_image_text_translation_000007.png",
+     "ms": 497261,
+     "changed": 0.0609
+    }
+   }
   },
   {
    "id": "gedit2-line2image_000020",
@@ -405,7 +417,13 @@
    "prompt": "Turn this line art of two students walking at sunset into a colored image. Use light peach for the girl's hair and white for both their shirts. Ensure her bow is painted red, and his tie appears in a soft green. Fill in the background and details autonomously to capture the sunset's warm ambiance.",
    "image": ".temp/tasks/ai-image/files/editing/samples/instruct/gedit2-line2image_000020.png",
    "source": "GEditBench v2",
-   "outputs": {}
+   "outputs": {
+    "flux3-klein": {
+     "image": ".temp/tasks/ai-image/files/editing/results/instruct/flux3-klein/gedit2-line2image_000020.png",
+     "ms": 197641,
+     "changed": 0.9998
+    }
+   }
   },
   {
    "id": "gedit2-openset_000060",
@@ -414,7 +432,13 @@
    "prompt": "Create a hand-drawn isometric schematic diagram of this bridge.",
    "image": ".temp/tasks/ai-image/files/editing/samples/instruct/gedit2-openset_000060.png",
    "source": "GEditBench v2",
-   "outputs": {}
+   "outputs": {
+    "flux3-klein": {
+     "image": ".temp/tasks/ai-image/files/editing/results/instruct/flux3-klein/gedit2-openset_000060.png",
+     "ms": 331401,
+     "changed": 0.9566
+    }
+   }
   },
   {
    "id": "gedit2-relation_change_000018",
@@ -423,7 +447,13 @@
    "prompt": "Push the chair in.",
    "image": ".temp/tasks/ai-image/files/editing/samples/instruct/gedit2-relation_change_000018.png",
    "source": "GEditBench v2",
-   "outputs": {}
+   "outputs": {
+    "flux3-klein": {
+     "image": ".temp/tasks/ai-image/files/editing/results/instruct/flux3-klein/gedit2-relation_change_000018.png",
+     "ms": 99340,
+     "changed": 0.0847
+    }
+   }
   },
   {
    "id": "gedit2-size_adjustment_000015",
@@ -432,7 +462,13 @@
    "prompt": "Reduce the size of the Buddha statue by half.",
    "image": ".temp/tasks/ai-image/files/editing/samples/instruct/gedit2-size_adjustment_000015.png",
    "source": "GEditBench v2",
-   "outputs": {}
+   "outputs": {
+    "flux3-klein": {
+     "image": ".temp/tasks/ai-image/files/editing/results/instruct/flux3-klein/gedit2-size_adjustment_000015.png",
+     "ms": 174782,
+     "changed": 0.2585
+    }
+   }
   },
   {
    "id": "face-celeba-00001138",
@@ -441,7 +477,18 @@
    "prompt": "修复这张模糊的人脸照片，让五官清晰，人物长相和表情保持不变",
    "image": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00001138.png",
    "truth": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00001138.truth.png",
-   "outputs": {}
+   "outputs": {
+    "flux3-klein": {
+     "image": ".temp/tasks/ai-image/files/editing/results/instruct/flux3-klein/face-celeba-00001138.png",
+     "ms": 70337,
+     "changed": 0.3409,
+     "psnr": 19.7894,
+     "ssim": 0.6258,
+     "lpips": 0.3693,
+     "identity": 0.3526,
+     "musiq": 65.0
+    }
+   }
   },
   {
    "id": "face-celeba-00000636",
@@ -450,7 +497,18 @@
    "prompt": "修复这张模糊的人脸照片，让五官清晰，人物长相和表情保持不变",
    "image": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00000636.png",
    "truth": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00000636.truth.png",
-   "outputs": {}
+   "outputs": {
+    "flux3-klein": {
+     "image": ".temp/tasks/ai-image/files/editing/results/instruct/flux3-klein/face-celeba-00000636.png",
+     "ms": 70813,
+     "changed": 0.1944,
+     "psnr": 16.0175,
+     "ssim": 0.5311,
+     "lpips": 0.5748,
+     "identity": 0.1933,
+     "musiq": 60.64
+    }
+   }
   },
   {
    "id": "face-celeba-00000881",
@@ -459,7 +517,18 @@
    "prompt": "修复这张模糊的人脸照片，让五官清晰，人物长相和表情保持不变",
    "image": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00000881.png",
    "truth": ".temp/tasks/ai-image/files/editing/samples/face/celeba-00000881.truth.png",
-   "outputs": {}
+   "outputs": {
+    "flux3-klein": {
+     "image": ".temp/tasks/ai-image/files/editing/results/instruct/flux3-klein/face-celeba-00000881.png",
+     "ms": 70794,
+     "changed": 0.1829,
+     "psnr": 19.4701,
+     "ssim": 0.5918,
+     "lpips": 0.6122,
+     "identity": 0.273,
+     "musiq": 60.84
+    }
+   }
   },
   {
    "id": "face-wider-0300",
@@ -467,7 +536,14 @@
    "task": "face",
    "prompt": "修复这张模糊的人脸照片，让五官清晰，人物长相和表情保持不变",
    "image": ".temp/tasks/ai-image/files/editing/samples/face/wider-0300.png",
-   "outputs": {}
+   "outputs": {
+    "flux3-klein": {
+     "image": ".temp/tasks/ai-image/files/editing/results/instruct/flux3-klein/face-wider-0300.png",
+     "ms": 71552,
+     "changed": 0.06,
+     "musiq": 70.03
+    }
+   }
   },
   {
    "id": "face-wider-0849",
@@ -475,7 +551,14 @@
    "task": "face",
    "prompt": "修复这张模糊的人脸照片，让五官清晰，人物长相和表情保持不变",
    "image": ".temp/tasks/ai-image/files/editing/samples/face/wider-0849.png",
-   "outputs": {}
+   "outputs": {
+    "flux3-klein": {
+     "image": ".temp/tasks/ai-image/files/editing/results/instruct/flux3-klein/face-wider-0849.png",
+     "ms": 69974,
+     "changed": 0.1069,
+     "musiq": 75.63
+    }
+   }
   },
   {
    "id": "colorize-food-02",
@@ -484,7 +567,17 @@
    "prompt": "给这张黑白照片上色，颜色自然真实，画面其他保持不变",
    "image": ".temp/tasks/ai-image/files/editing/results/colorize/food-02/input.png",
    "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/food-02/clean.png",
-   "outputs": {}
+   "outputs": {
+    "flux3-klein": {
+     "image": ".temp/tasks/ai-image/files/editing/results/instruct/flux3-klein/colorize-food-02.png",
+     "ms": 184086,
+     "changed": 0.1425,
+     "psnr": 23.6554,
+     "ssim": 0.8552,
+     "lpips": 0.1191,
+     "colorfulness": 41.55
+    }
+   }
   },
   {
    "id": "colorize-lake-02",
@@ -493,7 +586,17 @@
    "prompt": "给这张黑白照片上色，颜色自然真实，画面其他保持不变",
    "image": ".temp/tasks/ai-image/files/editing/results/colorize/lake-02/input.png",
    "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/lake-02/clean.png",
-   "outputs": {}
+   "outputs": {
+    "flux3-klein": {
+     "image": ".temp/tasks/ai-image/files/editing/results/instruct/flux3-klein/colorize-lake-02.png",
+     "ms": 192927,
+     "changed": 0.5533,
+     "psnr": 21.7668,
+     "ssim": 0.7993,
+     "lpips": 0.0963,
+     "colorfulness": 33.35
+    }
+   }
   },
   {
    "id": "colorize-night-02",
@@ -502,7 +605,17 @@
    "prompt": "给这张黑白照片上色，颜色自然真实，画面其他保持不变",
    "image": ".temp/tasks/ai-image/files/editing/results/colorize/night-02/input.png",
    "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/night-02/clean.png",
-   "outputs": {}
+   "outputs": {
+    "flux3-klein": {
+     "image": ".temp/tasks/ai-image/files/editing/results/instruct/flux3-klein/colorize-night-02.png",
+     "ms": 207956,
+     "changed": 0.2024,
+     "psnr": 21.0209,
+     "ssim": 0.7397,
+     "lpips": 0.1867,
+     "colorfulness": 20.82
+    }
+   }
   },
   {
    "id": "colorize-old-town-01",
@@ -511,7 +624,17 @@
    "prompt": "给这张黑白照片上色，颜色自然真实，画面其他保持不变",
    "image": ".temp/tasks/ai-image/files/editing/results/colorize/old-town-01/input.png",
    "truth": ".temp/tasks/ai-image/files/editing/samples/erase/holes/old-town-01/clean.png",
-   "outputs": {}
+   "outputs": {
+    "flux3-klein": {
+     "image": ".temp/tasks/ai-image/files/editing/results/instruct/flux3-klein/colorize-old-town-01.png",
+     "ms": 194337,
+     "changed": 0.7842,
+     "psnr": 18.4878,
+     "ssim": 0.8335,
+     "lpips": 0.1714,
+     "colorfulness": 41.38
+    }
+   }
   },
   {
    "id": "expand-lake-wide",
@@ -519,7 +642,20 @@
    "task": "outpaint",
    "prompt": "Outpaint the image: replace the solid gray areas with a seamless continuation of the scene, keeping the existing picture unchanged. Scene: a lakeside promenade under a clear blue sky, people walking and bicycles parked by the railing, mountains across the water",
    "image": ".temp/tasks/ai-image/files/editing/samples/instruct/expand-lake-wide.png",
-   "outputs": {}
+   "outputs": {
+    "flux3-klein": {
+     "image": ".temp/tasks/ai-image/files/editing/results/instruct/flux3-klein/expand-lake-wide.png",
+     "ms": 296168,
+     "changed": 0.2925,
+     "outside": 0.0039
+    },
+    "flux3-klein-outpaint": {
+     "image": ".temp/tasks/ai-image/files/editing/results/instruct/flux3-klein-outpaint/expand-lake-wide.png",
+     "ms": 305474,
+     "changed": 0.28,
+     "outside": 0.0003
+    }
+   }
   },
   {
    "id": "expand-buddha-tall",
@@ -527,7 +663,20 @@
    "task": "outpaint",
    "prompt": "Outpaint the image: replace the solid gray areas with a seamless continuation of the scene, keeping the existing picture unchanged. Scene: a giant bronze seated Buddha statue in a temple courtyard, tourists at its base, autumn trees and a blue sky",
    "image": ".temp/tasks/ai-image/files/editing/samples/instruct/expand-buddha-tall.png",
-   "outputs": {}
+   "outputs": {
+    "flux3-klein": {
+     "image": ".temp/tasks/ai-image/files/editing/results/instruct/flux3-klein/expand-buddha-tall.png",
+     "ms": 195659,
+     "changed": 0.0021,
+     "outside": 0.0056
+    },
+    "flux3-klein-outpaint": {
+     "image": ".temp/tasks/ai-image/files/editing/results/instruct/flux3-klein-outpaint/expand-buddha-tall.png",
+     "ms": 148371,
+     "changed": 0.581,
+     "outside": 0.0239
+    }
+   }
   },
   {
    "id": "reference-cat-sofa",
@@ -538,7 +687,13 @@
    "refs": [
     ".temp/tasks/ai-image/files/editing/samples/instruct/gedit-motion_change-06ec0c59.png"
    ],
-   "outputs": {}
+   "outputs": {
+    "flux3-klein": {
+     "image": ".temp/tasks/ai-image/files/editing/results/instruct/flux3-klein/reference-cat-sofa.png",
+     "ms": 152197,
+     "changed": 0.0164
+    }
+   }
   },
   {
    "id": "reference-logo-bus",
@@ -549,7 +704,13 @@
    "refs": [
     ".temp/tasks/ai-image/files/editing/samples/instruct/gedit-text_change-853bc02c.png"
    ],
-   "outputs": {}
+   "outputs": {
+    "flux3-klein": {
+     "image": ".temp/tasks/ai-image/files/editing/results/instruct/flux3-klein/reference-logo-bus.png",
+     "ms": 140657,
+     "changed": 0.0091
+    }
+   }
   }
  ],
  "groups": {
@@ -565,8 +726,8 @@
   },
   "global": {
    "flux3-klein": {
-    "ms": 74765.5,
-    "changed": 0.8409
+    "ms": 99340.6,
+    "changed": 0.8727
    }
   },
   "look": {
@@ -577,25 +738,58 @@
   },
   "add": {
    "flux3-klein": {
-    "ms": 38724.0,
-    "changed": 0.138
+    "ms": 87892.5,
+    "changed": 0.1548
    }
   },
   "text": {
    "flux3-klein": {
-    "ms": 58374.3333,
-    "changed": 0.0219
+    "ms": 168096.0,
+    "changed": 0.0317
    }
   },
   "combo": {
    "flux3-klein": {
-    "ms": 158689.0,
-    "changed": 0.129
+    "ms": 212861.75,
+    "changed": 0.4282
    }
   },
-  "face": {},
-  "colorize": {},
-  "expand": {},
-  "reference": {}
+  "face": {
+   "flux3-klein": {
+    "ms": 70694.0,
+    "changed": 0.177,
+    "lpips": 0.5188,
+    "ssim": 0.5829,
+    "identity": 0.273,
+    "musiq": 66.428
+   }
+  },
+  "colorize": {
+   "flux3-klein": {
+    "ms": 194826.5,
+    "changed": 0.4206,
+    "lpips": 0.1434,
+    "ssim": 0.8069,
+    "colorfulness": 34.275
+   }
+  },
+  "expand": {
+   "flux3-klein": {
+    "ms": 245913.5,
+    "changed": 0.1473,
+    "outside": 0.0047
+   },
+   "flux3-klein-outpaint": {
+    "ms": 226922.5,
+    "changed": 0.4305,
+    "outside": 0.0121
+   }
+  },
+  "reference": {
+   "flux3-klein": {
+    "ms": 146427.0,
+    "changed": 0.0128
+   }
+  }
  }
 }

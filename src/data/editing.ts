@@ -61,18 +61,13 @@ const eraseRows: EditRow[] = Object.entries(erasePicks).flatMap(([kind, names]) 
   })
 )
 
-// 通用指令改图大模型，和小模型并排比；判断按各类看图结果写
-const large: Record<string, Omit<EditMethod, 'id' | 'scores'>> = {
-  'flux3-klein': { name: 'FLUX 3 Klein', verdict: 'ok', note: '待看' },
-  'qwen-edit-2511': { name: 'Qwen-Image-Edit-2511', verdict: 'ok', note: '待看' },
-}
-
 export const editingCategories: EditCategory[] = [
   {
     id: 'erase',
     label: '删除',
     claim: 'LaMa 最好：字幕、水印、播放键基本看不出痕迹',
-    scoring: '干净原图上人为加字幕、水印、笔刷挖洞，补完和原图比；LPIPS 越低越接近人眼感受。小模型给遮罩，大模型只给一句话；大模型慢，只跑了看图这 6 张（Qwen 2 张），表里都按这几张算平均',
+    scoring:
+      '干净原图上人为加字幕、水印、笔刷挖洞，补完和原图比；LPIPS 越低越接近人眼感受。小模型给遮罩，大模型只给一句话；大模型慢，只跑了看图这 6 张，表里都按这 6 张算平均；大模型整张重画，LPIPS、SSIM 天然吃亏',
     subset: true,
     metrics: [
       { key: 'lpips', label: 'LPIPS↓', digits: 4 },
@@ -84,7 +79,7 @@ export const editingCategories: EditCategory[] = [
       opencv: { name: 'OpenCV 修补', base: true, verdict: 'weak', note: '传统算法，留下糊斑和横向拖影' },
       lama: { name: 'LaMa', verdict: 'best', note: '几乎看不出痕迹；偶尔在字的位置补出像字的纹理' },
       mat: { name: 'MAT', verdict: 'ok', note: '只吃 512 尺寸，挖洞处留下灰色残影' },
-      ...large,
+      'flux3-klein': { name: 'FLUX 3 Klein', verdict: 'good', note: '不用遮罩，水印、播放键去得干净；压在字上的地方会编出假字，整张颜色略偏' },
     }),
     rows: eraseRows,
   },
@@ -143,8 +138,9 @@ export const editingCategories: EditCategory[] = [
   {
     id: 'face',
     label: '修脸',
-    claim: 'CodeFormer 最像本人；GFPGAN 最好看但会换人',
-    scoring: 'CelebA 有高清原图：比画质，再用人脸识别比“还是不是同一人”（同一人约 0.97，不同人约 0.08）；WIDER 是真实低清，只看无参考画质。表里按看图这 5 张算平均',
+    claim: 'CodeFormer 又快又稳；Klein 最像照片；GFPGAN 最好看但会换人',
+    scoring:
+      'CelebA 有高清原图：比画质，再用人脸识别比“还是不是同一人”（同一人约 0.97，不同人约 0.08）；WIDER 是真实低清，只看无参考画质。表里按看图这 5 张算平均，能比“像本人”的只有 3 张，差 0.01 不算数；小模型跑满 20 张时 CodeFormer 最像',
     subset: true,
     metrics: [
       { key: 'identity', label: '像本人↑', digits: 3 },
@@ -157,7 +153,7 @@ export const editingCategories: EditCategory[] = [
       gfpgan: { name: 'GFPGAN v1.4', verdict: 'ok', note: '画面最干净，但有一张把戴牛仔帽的老人修成了年轻女性' },
       codeformer: { name: 'CodeFormer', verdict: 'best', note: '年龄、五官最贴近原图' },
       restoreformer: { name: 'RestoreFormer', verdict: 'weak', note: '多张脸扭曲' },
-      'flux3-klein': large['flux3-klein'],
+      'flux3-klein': { name: 'FLUX 3 Klein', verdict: 'good', note: '最像照片，真实低清那两张最自然；糊得太重时背景还糊着，头发里留脏色' },
     }),
     rows: faceReport.cases
       .filter((c, i) => (c.truth ? i < 3 : i >= 20 && i < 22))
@@ -183,7 +179,7 @@ export const editingCategories: EditCategory[] = [
       gray: { name: '黑白原样', base: true, sameAsInput: true, verdict: 'weak', note: '基线' },
       ddcolor: { name: 'DDColor', verdict: 'good', note: '湖景、夜景自然；腊肉偏红' },
       'ddcolor-tiny': { name: 'DDColor 轻量版', verdict: 'ok', note: '分数略好，但把一盘肉配成了绿色' },
-      'flux3-klein': large['flux3-klein'],
+      'flux3-klein': { name: 'FLUX 3 Klein', verdict: 'good', note: '腊肉、火腿的颜色最合理；夜景的树偏黄绿，衣服、招牌大多留白' },
     }),
     rows: ['food-02', 'lake-02', 'night-02', 'old-town-01'].map(name => {
       const c = colorizeReport.cases.find(item => item.name === name)

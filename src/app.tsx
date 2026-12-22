@@ -40,7 +40,7 @@ const pages = [
   { id: 'classify', label: '分类', icon: Tags, claim: '分类用 SigLIP 2 + 英文提示：29/30，每张 13ms', page: ClassifyPage },
   { id: 'caption', label: '一句话描述', icon: MessageSquareText, claim: '默认用 Qwen3.5-2B：会读图里的字；要画面准换 4B，要快换 MiniCPM-V 1B', page: CaptionPage },
   { id: 'video', label: '视频理解', icon: Clapperboard, claim: '切镜头 TransNetV2 最准、自适应检测快 30 倍，关键帧去重后约剩一半', page: VideoPage },
-  { id: 'editing', label: '图片编辑', icon: Brush, claim: '专用小模型本机就够：擦字用 LaMa、抠图用 BiRefNet、修脸用 CodeFormer', page: EditingPage },
+  { id: 'editing', label: '图片编辑', icon: Brush, claim: '删除、抠图、放大、修脸、上色用小模型，又快又准；要靠一句话改图才用 FLUX 3 Klein，一张要几分钟', page: EditingPage },
   { id: 'cutout', label: '去背景', icon: Scissors, claim: '像素图用纯色抠除，模型只做补救', page: CutoutPage },
   { id: 'slicing', label: '拆图集', icon: LayoutGrid, claim: '假透明的图集也能自动拆开', page: SlicingPage },
 ]

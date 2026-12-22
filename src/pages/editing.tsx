@@ -30,7 +30,7 @@ export function EditingPage() {
       </TabsList>
 
       {/* 总览 */}
-      <TabsContent value='summary' className='grid gap-4 xl:grid-cols-2'>
+      <TabsContent value='summary' className='grid gap-4 xl:grid-cols-[2fr_1fr]'>
         <Card>
           <CardHeader>
             <CardTitle>能力清单</CardTitle>
@@ -74,6 +74,15 @@ export function EditingPage() {
               </li>
               <li>
                 <strong>分数和人眼大多一致，但不全</strong>：上色轻量版分数略好，实际把肉配成绿色；修脸 GFPGAN 画质分最高，实际会把人修成另一个人
+              </li>
+              <li>
+                <strong>大模型能做的多，但不是样样稳</strong>：27 条独有用例，15 条能直接用，7 条做到一半，5 条不行；强在扩图、去雨雪、改动作、改几个字，弱在加换物体、整图翻译、改图表
+              </li>
+              <li>
+                <strong>大模型会顺手多改</strong>：让删谱架，把吉他和话筒也删了；整张还会重画一遍，颜色略偏
+              </li>
+              <li>
+                <strong>两边都能做的先用小模型</strong>：快几十到几千倍；大模型留给小模型修不好的单张
               </li>
               <li>
                 <strong>擦除用 LaMa 就够</strong>：OpenCV 传统修补留糊斑，MAT 只吃 512 尺寸留残影
