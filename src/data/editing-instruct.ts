@@ -2,7 +2,7 @@ import report from '../../data/reports/editing/instruct.json'
 import { img, type Img } from './editing-image'
 import type { Verdict } from './verdict'
 
-// 通用指令改图：一句话改图的大模型（FLUX 3 Klein、Qwen-Image-Edit），物料多来自公开评测集 GEdit-Bench；分数见 scripts/editing/score-instruct.py
+// 通用指令改图：一句话改图的大模型（FLUX 3 Klein），物料多来自公开评测集 GEdit-Bench；分数见 scripts/editing/score-instruct.py
 
 export const instructModels: Record<string, string> = report.models
 

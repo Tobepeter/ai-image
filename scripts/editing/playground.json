@@ -51,8 +51,7 @@
       "worker": "gen",
       "prompt": "去掉画面里的字幕、水印和播放按钮，其他保持不变",
       "models": {
-        "flux3-klein": "FLUX 3 Klein",
-        "qwen-edit-2511": "Qwen-Image-Edit-2511"
+        "flux3-klein": "FLUX 3 Klein"
       }
     }
   }

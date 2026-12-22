@@ -44,7 +44,6 @@ erase_prompts = {
     'holes': '去掉画面上的白色涂抹笔画，补全被遮住的内容，其他保持不变',
 }
 erase_picks = {'subtitle': ['food-01', 'menu-02'], 'watermark': ['lake-02', 'tourists-01'], 'holes': ['night-02', 'sign-03']}
-qwen_picks = {'erase-subtitle-food-01', 'erase-watermark-lake-02'}  # Qwen 太慢，只跑这两条做对照
 
 fs = HfFileSystem()
 
@@ -71,7 +70,7 @@ for kind, names in erase_picks.items():
     for name in names:
         folder = samples / 'erase' / kind / name
         cid = f'erase-{kind}-{name}'
-        cases.append({'id': cid, 'group': 'remove', 'task': kind, 'image': rel(folder / 'input.png'), 'truth': rel(folder / 'clean.png'), 'mask': rel(folder / 'mask.png'), 'prompt': erase_prompts[kind], 'qwen': cid in qwen_picks})
+        cases.append({'id': cid, 'group': 'remove', 'task': kind, 'image': rel(folder / 'input.png'), 'truth': rel(folder / 'clean.png'), 'mask': rel(folder / 'mask.png'), 'prompt': erase_prompts[kind]})
 
 # GEdit-Bench：只要中文指令
 v1_keys = {k: g for g, ks in v1_picks.items() for k in ks}

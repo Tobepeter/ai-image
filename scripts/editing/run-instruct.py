@@ -1,7 +1,7 @@
 """指令改图批量跑：按 samples/instruct/cases.json 逐条跑，已有输出的跳过（可断点续跑）
 
 用法：pnpm editing:instruct [模型...] [--limit N]，默认只跑 flux3-klein；--limit 只跑前几条，先冒烟看内存
-Qwen 太慢，只跑 cases 里标了 qwen 的几条；扩图 LoRA 只跑扩图组
+扩图 LoRA 只跑扩图组
 防卡机：每步算完停 0.4 秒把 GPU 让给界面（GPU 占满时界面会一顿一顿）；加载模型前、每张图前都看可用内存，不够就等；还是会有点卡，批量放在人不用电脑时跑
 输出：results/instruct/{模型}/{id}.png，耗时记在同目录 timing.json；打分见 score-instruct.py
 """
@@ -32,7 +32,7 @@ def wait_memory(need):
 
 
 for name in names:
-    picks = {'flux3-klein': lambda c: True, 'qwen-edit-2511': lambda c: c.get('qwen'), 'flux3-klein-outpaint': lambda c: c['group'] == 'expand'}
+    picks = {'flux3-klein': lambda c: True, 'flux3-klein-outpaint': lambda c: c['group'] == 'expand'}
     todo = [c for c in cases if picks[name](c)]
     folder = results / 'instruct' / name
     folder.mkdir(parents=True, exist_ok=True)
