@@ -1,6 +1,14 @@
 {
   "note": "图片编辑调试入口能调的动作和模型，worker.py 和看板共用；input 是处理前缩到的长边上限，防止大图把内存撑爆；worker 是跑这个动作的进程（默认 worker.py，指令改图要新版 torch，走 gen-worker.py）；prompt 是指令框的默认文字",
   "actions": {
+    "erase": {
+      "label": "删除",
+      "input": 4096,
+      "models": {
+        "lama": "LaMa",
+        "mat": "MAT"
+      }
+    },
     "detext": {
       "label": "去字",
       "input": 1024,

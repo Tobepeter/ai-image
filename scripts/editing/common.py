@@ -16,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from PIL import Image
+from PIL import Image, ImageOps
 
 repo = Path(__file__).resolve().parents[2]
 task = repo / '.temp/tasks/ai-image/files/editing'
@@ -159,5 +159,6 @@ def rel(path):
 def read_image(source):
     # 样本用工程内相对路径，上传的图是 data URL
     if source.startswith('data:'):
-        return Image.open(io.BytesIO(base64.b64decode(source.split(',', 1)[1]))).convert('RGB')
+        image = Image.open(io.BytesIO(base64.b64decode(source.split(',', 1)[1])))
+        return ImageOps.exif_transpose(image).convert('RGB')  # 手机照片按旋转信息摆正，和浏览器里看到的一致
     return Image.open(repo / source).convert('RGB')

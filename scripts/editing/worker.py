@@ -32,6 +32,7 @@ catalog = json.loads((Path(__file__).parent / 'playground.json').read_text())['a
 
 spandrel_files = {
     'lama': 'big-lama.pt',
+    'mat': 'Places_512_FullData_G.pth',
     'realesrgan': 'RealESRGAN_x4plus.pth',
     'swinir': '001_classicalSR_DF2K_s64w8_SwinIR-M_x4.pth',
     'swinir-gan': '003_realSR_BSRGAN_DFO_s64w8_SwinIR-M_x4_GAN.pth',
@@ -107,6 +108,17 @@ def run_detext(image, model, work):
     return Image.composite(pred, image, mask), {'chars': found['chars'], 'boxes': len(found['boxes'])}
 
 
+def run_erase(image, mask, name, model):
+    # 模型在小图上补，只把涂过的地方贴回原图，其余保持原来的清晰度；MAT 只吃 512 见方
+    small = image.copy()
+    small.thumbnail((1024, 1024))
+    size = (512, 512) if name == 'mat' else pad8(small)
+    with torch.no_grad():
+        pred = to_image(model(to_tensor(image.resize(size)), mask_tensor(mask.resize(size))))
+    hard = mask.resize(image.size).point(lambda v: 255 if v > 127 else 0)
+    return Image.composite(pred.resize(image.size, Image.Resampling.LANCZOS), image, hard)
+
+
 def run_cutout(image, name, model, work):
     if name == 'apple-vision':
         path = work.with_suffix('.input.png')
@@ -145,7 +157,9 @@ def run(params):
     model, load_ms = (None, 0) if name == 'apple-vision' else get_model(name)
     start = time.time()
     extra = {}
-    if action == 'detext':
+    if action == 'erase':
+        output = run_erase(image, read_image(params['mask']).convert('L'), name, model)
+    elif action == 'detext':
         output, extra = run_detext(image, model, work)
     elif action == 'cutout':
         output, extra = run_cutout(image, name, model, work)

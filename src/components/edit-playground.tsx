@@ -1,33 +1,46 @@
 import { useRef, useState, type ReactNode } from 'react'
-import { ImagePlus, LoaderCircle } from 'lucide-react'
+import { Eraser, ImagePlus, LoaderCircle, Undo2 } from 'lucide-react'
 import { useSearchParams } from 'react-router'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
+import { BrushLayer, strokesToMask, type Stroke } from '@/components/brush-layer'
 import { CompareStage } from '@/components/compare-stage'
 import { LabChoice } from '@/components/lab-choice'
 import { LabPanel } from '@/components/lab-panel'
 import { KindMarks } from '@/components/model-kind'
 import { ThumbGrid } from '@/components/thumb-grid'
 import { detext, editingCategories } from '@/data/editing'
+import { abilities } from '@/data/editing-abilities'
 import type { Img } from '@/data/editing-image'
 import { cn } from '@/lib/utils'
 import { rpc } from '@/lib/rpc'
 import playground from '../../scripts/editing/playground.json'
 
 const actions: Record<string, { label: string; models: Record<string, string>; prompt?: string }> = playground.actions
+const firstAction = Object.keys(actions)[0]
+
+// 画笔粗细，占图长边的比例
+const brushes = [
+  { id: '0.02', label: '细' },
+  { id: '0.04', label: '中' },
+  { id: '0.08', label: '粗' },
+]
 
 // 试一试：选动作、模型、图，直接调本机模型；只在 pnpm dev 下可用
 export function EditPlayground(props: { header: ReactNode }) {
   // 动作、模型、样本记在 query 里，换动作时模型和样本回到默认
   const [search, setSearch] = useSearchParams()
-  const action = actions[search.get('action')] ? search.get('action') : 'detext'
+  const action = actions[search.get('action')] ? search.get('action') : firstAction
   const model = search.get('model') ?? Object.keys(actions[action].models)[0]
   const samples = samplesOf(action)
   const sample = Number(search.get('sample') ?? 1)
   const [uploaded, setUploaded] = useState<Img>()
   const [prompt, setPrompt] = useState(() => actions[action].prompt ?? '')
   const image = uploaded ?? samples[sample - 1] ?? samples[0]
+  const [strokes, setStrokes] = useState<Stroke[]>([])
+  const [brush, setBrush] = useState('0.04')
+  const erasing = action === 'erase'
   const [result, setResult] = useState<RunResult>()
   const [state, setState] = useState<'idle' | 'running' | 'error'>('idle')
   const [error, setError] = useState('')
@@ -40,12 +53,14 @@ export function EditPlayground(props: { header: ReactNode }) {
   }
   const pickAction = (id: string) => {
     setPrompt(actions[id].prompt ?? '')
-    patch(id === 'detext' ? {} : { action: id })
+    setStrokes([])
+    patch(id === firstAction ? {} : { action: id })
   }
   const pickModel = (id: string) => patch({ ...Object.fromEntries(search), model: id })
   const pickSample = (id: string) => {
     if (id === 'upload') return
     setUploaded(undefined)
+    setStrokes([])
     patch({ ...Object.fromEntries(search), sample: String(samples.findIndex(item => item.src === id) + 1) })
   }
 
@@ -58,6 +73,7 @@ export function EditPlayground(props: { header: ReactNode }) {
       probe.src = src
     }
     reader.readAsDataURL(file)
+    setStrokes([])
     setResult(undefined)
   }
 
@@ -65,7 +81,7 @@ export function EditPlayground(props: { header: ReactNode }) {
     setState('running')
     setError('')
     try {
-      setResult(await rpc<RunResult>('run', { action, model, image: image.src, prompt }))
+      setResult(await rpc<RunResult>('run', { action, model, image: image.src, prompt, mask: erasing ? strokesToMask(strokes, image) : undefined }))
       setState('idle')
     } catch (e) {
       setError((e as Error).message)
@@ -79,7 +95,14 @@ export function EditPlayground(props: { header: ReactNode }) {
     <>
       <CompareStage
         panes={[
-          { id: 'input', label: '输入', image: result?.input ?? image },
+          erasing
+            ? {
+                id: 'input',
+                label: strokes.length ? '输入' : '涂一下要删的地方',
+                image,
+                overlay: <BrushLayer image={image} strokes={strokes} size={Number(brush)} change={setStrokes} />,
+              }
+            : { id: 'input', label: '输入', image: result?.input ?? image },
           {
             id: 'output',
             label: (
@@ -104,7 +127,7 @@ export function EditPlayground(props: { header: ReactNode }) {
       <LabPanel
         header={props.header}
         footer={
-          <Button disabled={state === 'running'} onClick={run}>
+          <Button disabled={state === 'running' || (erasing && !strokes.length)} onClick={run}>
             {state === 'running' ? <LoaderCircle className='motion-safe:animate-spin' /> : null}
             {state === 'running' ? '运行中' : '运行'}
           </Button>
@@ -123,6 +146,21 @@ export function EditPlayground(props: { header: ReactNode }) {
         </ThumbGrid>
         <input ref={upload} type='file' accept='image/*' hidden onChange={e => e.target.files?.[0] && pickFile(e.target.files[0])} />
         <LabChoice label='模型' value={model} options={Object.entries(actions[action].models).map(([id, label]) => ({ id, label, icon: <KindMarks compact name={label} /> }))} change={pickModel} />
+        {erasing ? (
+          <>
+            <LabChoice label='画笔' value={brush} options={brushes} change={setBrush} />
+            <div className='grid grid-cols-2 gap-2'>
+              <Button size='sm' variant='outline' disabled={!strokes.length} onClick={() => setStrokes(strokes.slice(0, -1))}>
+                <Undo2 />
+                撤销一笔
+              </Button>
+              <Button size='sm' variant='outline' disabled={!strokes.length} onClick={() => setStrokes([])}>
+                <Eraser />
+                清空
+              </Button>
+            </div>
+          </>
+        ) : null}
         {actions[action].prompt !== undefined ? (
           <div className='grid gap-2'>
             指令
@@ -141,6 +179,11 @@ export function EditPlayground(props: { header: ReactNode }) {
 
 // 每个动作的样本：取看板里已有的测试图
 function samplesOf(action: string) {
+  // 先放真实照片里的东西，再放字幕、水印
+  if (action === 'erase') {
+    const { cases } = abilities.find(ability => ability.id === 'erase')
+    return [...cases.slice(6, 8), ...cases.slice(0, 4)].map(item => item.input)
+  }
   if (action === 'detext' || action === 'instruct') return detext.rows.slice(0, 6).map(row => row.input)
   return editingCategories.find(category => category.id === action).rows.map(row => row.input)
 }

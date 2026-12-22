@@ -11,6 +11,7 @@ export type Pane = {
   image?: Shot
   pixel?: boolean // 像素图放大不糊
   content?: ReactNode // 不放图，放文字结果
+  overlay?: ReactNode // 盖在图上，正好和图一样大，如画笔
 }
 
 // 中间画面：几格分屏对照，按图的比例挑排法，让每张都尽量大；点图预览可左右切换
@@ -81,7 +82,7 @@ function FitImage(props: { pane: Pane; index: number; items: { src: string; widt
   return (
     // CUSTOM: 外框按尺寸做容器查询，图取宽、高里更紧的一边，不裁不拉伸
     <div className='flex size-full items-center justify-center' style={{ containerType: 'size' }}>
-      <div style={{ aspectRatio: `${width} / ${height}`, width: `min(100cqw, 100cqh * ${width / height})` }}>
+      <div className='relative' style={{ aspectRatio: `${width} / ${height}`, width: `min(100cqw, 100cqh * ${width / height})` }}>
         {/* 图已经提前下好：同步解码、占位就用原图，不闪骨架 */}
         <ImageFrame
           src={fileUrl(src)}
@@ -95,6 +96,7 @@ function FitImage(props: { pane: Pane; index: number; items: { src: string; widt
           imageClassName={props.pane.pixel ? 'pixelated' : undefined}
           previewGroup={{ index: props.index, items: props.items }}
         />
+        {props.pane.overlay}
       </div>
     </div>
   )
