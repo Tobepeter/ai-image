@@ -44,7 +44,7 @@ pnpm checker:postprocess -- \
   --neutral-delta 18 \
   --min-area 80 \
   --group-gap 8
-pnpm comfyui:run-pixel-suite -- configs/comfyui/params/built-in/sdxl-pixel-item-icons.seed42.yaml
+pnpm generation:run --limit 1 # 生图，每个模型先跑 1 张
 ```
 
 ## 语言边界

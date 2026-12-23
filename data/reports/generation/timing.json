@@ -1,0 +1,62 @@
+{
+  "flux3-klein": {
+    "ms": {
+      "elder-fan": 107610,
+      "family-dog": 99958,
+      "ink-nest": 83324,
+      "mirror-sunset": 83672,
+      "salad": 91636,
+      "flamingo": 93267,
+      "odd-zoo": 87115,
+      "pine-crane": 86117,
+      "reunion-card": 87495,
+      "drone": 88832,
+      "stone-tools": 90351,
+      "security-app": 95348,
+      "potion-icon": 99694,
+      "slime-sheet": 86764,
+      "iso-house": 86770
+    },
+    "peak_gb": 10.6
+  },
+  "z-image-turbo": {
+    "ms": {
+      "elder-fan": 56486,
+      "family-dog": 49427,
+      "ink-nest": 54422,
+      "mirror-sunset": 60911,
+      "salad": 67181,
+      "flamingo": 63213,
+      "odd-zoo": 61541,
+      "pine-crane": 63160,
+      "reunion-card": 62313,
+      "drone": 63333,
+      "stone-tools": 65463,
+      "security-app": 62458,
+      "potion-icon": 62548,
+      "slime-sheet": 62797,
+      "iso-house": 63936
+    },
+    "peak_gb": 11.6
+  },
+  "ming-image-0.2": {
+    "ms": {
+      "elder-fan": 62870,
+      "family-dog": 77000,
+      "ink-nest": 71937,
+      "mirror-sunset": 76305,
+      "salad": 76299,
+      "flamingo": 78173,
+      "odd-zoo": 72126,
+      "pine-crane": 74933,
+      "reunion-card": 79558,
+      "drone": 75701,
+      "stone-tools": 78658,
+      "security-app": 77855,
+      "potion-icon": 79535,
+      "slime-sheet": 80232,
+      "iso-house": 79187
+    },
+    "peak_gb": 28.1
+  }
+}

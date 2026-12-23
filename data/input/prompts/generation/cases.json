@@ -1,0 +1,127 @@
+[
+  {
+    "id": "elder-fan",
+    "name": "老人纳凉",
+    "group": "people",
+    "prompt": "一位手拿蒲扇脚边放着草帽的老人坐在树下,有树的自然场景,黑白风格,中景,静谧氛围,构图简洁",
+    "source": "WeGenBench cn_human_021"
+  },
+  {
+    "id": "family-dog",
+    "name": "全家合影",
+    "group": "people",
+    "prompt": "一家三口与宠物狗在客厅地板上合影，男子戴眼镜穿灰T恤卡其短裤，女子穿灰衬衫白裤子抱狗，男孩穿绿Polo衫卡其裤坐中间",
+    "source": "WeGenBench cn_human_075"
+  },
+  {
+    "id": "ink-nest",
+    "name": "水墨鸟巢",
+    "group": "style",
+    "prompt": "水墨山水画风格，北京鸟巢",
+    "source": "WeGenBench cn_landmark_city_building_006"
+  },
+  {
+    "id": "mirror-sunset",
+    "name": "后视镜晚霞",
+    "group": "style",
+    "prompt": "车内驾驶员视角，行驶中的越野车后视镜里的火烧云，车外是高山原野中的高速公路，高清，电影效果",
+    "source": "WeGenBench cn_composition_005"
+  },
+  {
+    "id": "salad",
+    "name": "沙拉不要叉子",
+    "group": "follow",
+    "prompt": "一份色彩鲜艳的沙拉，上面有新鲜的蔬菜、水果和坚果，旁边放着一杯清水，不要有叉子或勺子，背景是简洁的餐桌。",
+    "source": "WeGenBench cn_food_006"
+  },
+  {
+    "id": "flamingo",
+    "name": "巨型火烈鸟",
+    "group": "follow",
+    "prompt": "一个穿着蓝色连帽卫衣的小男孩站在路边，旁边有一只和公交车一样高的粉色火烈鸟。",
+    "source": "WeGenBench cn_surreal_000"
+  },
+  {
+    "id": "odd-zoo",
+    "name": "变样的动物",
+    "group": "follow",
+    "prompt": "动物园的动物变了样，老虎变成了绿色，火烈鸟变成了蓝色，奶牛长出了鹿角，大象的长鼻子不见了。",
+    "source": "WeGenBench cn_surreal_002"
+  },
+  {
+    "id": "pine-crane",
+    "name": "松鹤延年",
+    "group": "text",
+    "prompt": "仙鹤延年，左侧古老的松树，树干向右伸展，树下一对仙鹤起舞，中国风水墨画，水墨晕染，大留白，竖式“松鹤延年”汉字，大师之作",
+    "text": [
+      "松鹤延年"
+    ],
+    "source": "WeGenBench CN_1"
+  },
+  {
+    "id": "reunion-card",
+    "name": "团团圆圆",
+    "group": "text",
+    "prompt": "极简摄影风格，木质桌面上放着一碗热气腾腾的黑芝麻汤圆，旁边放着一张红色的卡片，卡片上用金色毛笔字写着“团团圆圆”，暖色调灯光，背景虚化。",
+    "text": [
+      "团团圆圆"
+    ],
+    "source": "WeGenBench CN_810"
+  },
+  {
+    "id": "drone",
+    "name": "无人机结构",
+    "group": "diagram",
+    "prompt": "“无人机结构”几个字标注在图片上方，下方是工业蓝图风格的四轴无人机结构图解，三个关键部件分别标注着“螺旋桨”、“摄像头”和“电池”。",
+    "text": [
+      "无人机结构",
+      "螺旋桨",
+      "摄像头",
+      "电池"
+    ],
+    "source": "WeGenBench CN_634"
+  },
+  {
+    "id": "stone-tools",
+    "name": "石器对比",
+    "group": "diagram",
+    "prompt": "复古羊皮纸背景上的历史科普图：左侧是一块粗糙的石头，标注“打制石器”；右侧是一块光滑锋利的石头，标注“磨制石器”，形成鲜明的工具演进对比。",
+    "text": [
+      "打制石器",
+      "磨制石器"
+    ],
+    "source": "WeGenBench CN_638"
+  },
+  {
+    "id": "security-app",
+    "name": "安防界面",
+    "group": "diagram",
+    "prompt": "智能安防APP摄像头查看界面——主体是客厅的实时黑白夜视画面，右上角红色闪烁圆点旁标注“实时监控”，下方麦克风图标按钮上写着“语音喊话”。",
+    "text": [
+      "实时监控",
+      "语音喊话"
+    ],
+    "source": "WeGenBench CN_492"
+  },
+  {
+    "id": "potion-icon",
+    "name": "药水图标",
+    "group": "game",
+    "prompt": "像素风游戏道具图标，一瓶红色生命药水，瓶口有软木塞，只有一个物体，居中，16 位复古游戏风格，颜色少，像素颗粒清晰，纯白背景，没有文字",
+    "source": "自拟"
+  },
+  {
+    "id": "slime-sheet",
+    "name": "史莱姆四帧",
+    "group": "game",
+    "prompt": "像素风精灵图，同一只蓝色史莱姆弹跳的 4 帧动画，从左到右排成一行，每帧大小一致，纯白背景，没有文字",
+    "source": "自拟"
+  },
+  {
+    "id": "iso-house",
+    "name": "等距小屋",
+    "group": "game",
+    "prompt": "等距视角的游戏小屋，木墙红瓦，门口有一盏灯和两只木桶，卡通手绘质感，只有一栋房子，居中，纯浅灰背景",
+    "source": "自拟"
+  }
+]

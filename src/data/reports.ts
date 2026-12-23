@@ -4,6 +4,7 @@ import { batchTime, classifyRuns } from './classify'
 import { detext, type EditCategory, type EditMethod } from './editing'
 import { abilities, type Ability } from './editing-abilities'
 import type { Img } from './editing-image'
+import { genCases, genModels, genPick, wordTotal } from './generation'
 import { picks } from './picks'
 import type { Verdict } from './verdict'
 import { clock, detectorIds, detectorNames, videos, type DetectorId } from './video'
@@ -122,6 +123,26 @@ const instructReport: Report = {
   ),
 }
 
+const genReport: Report = {
+  id: 'generation',
+  label: '生图',
+  pick: genPick,
+  how: `${genCases.length} 句中文提示词，同一个种子，1024×1024，每题一张；好坏和写字都是人看的`,
+  columns: ['写对几个词', '每张耗时', '最多占内存'],
+  items: genModels.map(model => ({
+    id: model.id,
+    name: model.name,
+    verdict: model.verdict,
+    bars: [{ value: model.words, text: `${model.words}/${wordTotal}` }, time(model.ms), { value: model.peakGb, text: `${model.peakGb} GB` }],
+    facts: [
+      { label: '优点', text: model.pros },
+      { label: '问题', text: model.cons },
+      { label: '最好的题', text: `${model.best} 题` },
+      { label: '画坏的题', text: `${model.weak} 题` },
+    ],
+  })),
+}
+
 const classifyReport: Report = {
   id: 'classify',
   label: '分类',
@@ -233,6 +254,7 @@ const stepsReport: Report = {
 
 // 按业务分组
 export const reportGroups: { label: string; options: Report[] }[] = [
+  { label: '生图', options: [genReport] },
   { label: '图片编辑', options: [...abilities.flatMap(ability => (ability.id === 'detext' ? detextReport : ability.category ? scoredReport(ability) : [])), instructReport] },
   { label: '图片理解', options: [classifyReport, captionReport, appleReport] },
   { label: '视频理解', options: [cutReport, framesReport, stepsReport] },

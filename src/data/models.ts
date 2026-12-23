@@ -5,9 +5,9 @@ export const modelGroups: ModelGroup[] = [
   {
     name: '生成',
     models: [
-      { name: 'SDXL base', task: '全部题材出图', mb: 6500, sec: 86, verdict: 'best' },
-      { name: '像素 LoRA', task: '道具、图块、精灵图', mb: 218, sec: 76, verdict: 'good', issue: '叠在 SDXL 上' },
-      { name: 'SD1.5', task: '512 冒烟', mb: 2000, sec: 7.3, verdict: 'ok', issue: '没正式用' },
+      { name: 'Ming-Image 0.2', task: '海报、写字、照片', mb: 29900, sec: 77, verdict: 'best', issue: '占内存 28GB' },
+      { name: 'Z-Image-Turbo', task: '照片、像素素材', mb: 11000, sec: 63, verdict: 'good', issue: '不要的还会画' },
+      { name: 'FLUX 3 Klein', task: '出图', mb: 9200, sec: 89, verdict: 'ok', issue: '中文字写错' },
     ],
   },
   {

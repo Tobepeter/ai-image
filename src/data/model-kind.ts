@@ -12,10 +12,10 @@ const prefixes: Record<ModelKind, string[]> = {
   // 只会一件事
   special: [
     ...['LaMa', 'MAT', 'u2net', 'ISNet', 'BiRefNet', 'BEN3', 'rembg', 'SAM2', 'Real-ESRGAN', 'SwinIR', 'GFPGAN', 'CodeFormer', 'RestoreFormer', 'DDColor'],
-    ...['Chinese-CLIP', 'SigLIP', 'TransNetV2', '像素 LoRA'],
+    ...['Chinese-CLIP', 'SigLIP', 'TransNetV2'],
   ],
   // 靠一句话指挥，什么都能试
-  general: ['FLUX', 'SDXL', 'SD1.5', 'Qwen', 'InternVL', 'MiniCPM', 'SmolVLM', 'Moondream', 'Florence'],
+  general: ['FLUX', 'Ming-Image', 'Z-Image', 'Qwen', 'InternVL', 'MiniCPM', 'SmolVLM', 'Moondream', 'Florence'],
   system: ['Apple Vision'],
   // 不是模型
   algo: ['OpenCV', '双三次', '纯色抠除', '内容检测', '自适应检测', 'ffmpeg'],

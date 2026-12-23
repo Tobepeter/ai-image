@@ -1,6 +1,6 @@
 import { useEffect, type ComponentType } from 'react'
 import { Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router'
-import { Aperture, Boxes, Brush, ChartColumn, Clapperboard, MessageSquareText, Tags, Gamepad2, Image, LayoutGrid, Palette, ScanEye, Scissors, type LucideIcon } from 'lucide-react'
+import { Aperture, Boxes, Brush, ChartColumn, Clapperboard, MessageSquareText, Tags, Image, LayoutGrid, Palette, ScanEye, Scissors, type LucideIcon } from 'lucide-react'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb'
 import { Separator } from '@/components/ui/separator'
@@ -20,19 +20,17 @@ import {
 } from '@/components/ui/sidebar'
 import { visionSamples, visionShot } from '@/data/apple-vision'
 import { abilities } from '@/data/editing-abilities'
-import { pixelSuites } from '@/data/pixel'
-import { themeSuites } from '@/data/themes'
+import { genCases } from '@/data/generation'
 import { preload } from '@/lib/settled'
 import { AppleVisionPage } from '@/pages/apple-vision'
 import { CaptionPage } from '@/pages/caption'
 import { EditingPage } from '@/pages/editing'
 import { ClassifyPage } from '@/pages/classify'
 import { CutoutPage } from '@/pages/cutout'
+import { GenerationPage } from '@/pages/generation'
 import { ModelsPage } from '@/pages/models'
-import { PixelPage } from '@/pages/pixel'
 import { ReportPage } from '@/pages/report'
 import { SlicingPage } from '@/pages/slicing'
-import { ThemesPage } from '@/pages/themes'
 import { VideoPage } from '@/pages/video'
 import { VisionPage } from '@/pages/vision'
 
@@ -40,8 +38,7 @@ import { VisionPage } from '@/pages/vision'
 const pages: { id: string; label: string; icon: LucideIcon; page: ComponentType }[] = [
   { id: 'models', label: '模型', icon: Boxes, page: ModelsPage },
   { id: 'report', label: '报告', icon: ChartColumn, page: ReportPage },
-  { id: 'themes', label: '题材', icon: Palette, page: ThemesPage },
-  { id: 'pixel', label: '像素素材', icon: Gamepad2, page: PixelPage },
+  { id: 'generation', label: '生图', icon: Palette, page: GenerationPage },
   { id: 'vision', label: '识别', icon: ScanEye, page: VisionPage },
   { id: 'apple-vision', label: 'Apple Vision', icon: Aperture, page: AppleVisionPage },
   { id: 'classify', label: '分类', icon: Tags, page: ClassifyPage },
@@ -53,9 +50,8 @@ const pages: { id: string; label: string; icon: LucideIcon; page: ComponentType 
 ]
 
 const firstImages = [
-  ...themeSuites[0].items,
-  ...themeSuites.map(suite => suite.items[0]),
-  ...pixelSuites.map(suite => suite.items[0]),
+  ...genCases[0].outputs.map(item => item.image),
+  ...genCases.flatMap(item => item.outputs[0]?.image ?? []),
   ...visionSamples.map(visionShot),
   ...abilities[0].cases.map(item => item.input),
   ...abilities[0].cases[0].outputs.map(item => item.image),
@@ -125,7 +121,7 @@ function Layout() {
       </Sidebar>
 
       {/* 撑满窗口高度，内容区自己滚动；看图的页可以按剩余高度排图 */}
-      <SidebarInset className='h-svh'>
+      <SidebarInset className='h-svh min-w-0'>
         {/* 顶栏：照官方 sidebar-07，折叠按钮 + 短分隔线 + 面包屑 */}
         <header className='flex h-16 shrink-0 items-center gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12'>
           <div className='flex items-center gap-2 px-4'>

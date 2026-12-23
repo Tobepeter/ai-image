@@ -70,7 +70,7 @@ export function ModelsPage() {
       <LabPanel>
         <LabChoice label='用途' value={group} options={[{ id: 'all', label: '全部' }, ...modelGroups.map(item => ({ id: item.name, label: item.name }))]} change={setGroup} />
         <LabChoice label='类型' value={kind} options={[{ id: 'all', label: '全部' }, ...kinds.map(id => ({ id, label: kindLabel[id], icon: <KindMark compact kind={id} /> }))]} change={setKind} />
-        <LabField label='用哪个'>出图用 SDXL，分类用 SigLIP 2，一句话用 Qwen3.5-2B；改图先用专用的，说得清、圈不出来再用 FLUX 3 Klein</LabField>
+        <LabField label='用哪个'>出图用 Ming-Image，内存紧用 Z-Image-Turbo；分类用 SigLIP 2，一句话用 Qwen3.5-2B；改图先用专用的，说得清、圈不出来再用 FLUX 3 Klein</LabField>
       </LabPanel>
     </>
   )
