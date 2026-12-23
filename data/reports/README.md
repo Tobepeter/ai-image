@@ -11,7 +11,7 @@
 - [Sprite 后处理实测：五道具图集](./sprite-item-sheet.md)：验证透明化、bbox、散图、atlas、rembg 兜底效果和自我验收结果
 - [Dungeon 图集后处理实测](./dungeon-sheets.md)：验证棋盘格假透明背景移除、bbox、散图和 Qwen2.5-VL 内容识别
 - [Sprite 后处理输出索引](./sprite-output-index.md)：集中查看 sprite 后处理预览图和关键产物路径
-- [本地视觉模型安装验收](./model-install.md)：记录 Florence-2、SAM2、Qwen2.5-VL、Moondream2、SmolVLM2、rembg 的安装与缓存校验状态
+- [本地视觉模型安装验收](./model-install.md)：记录 Florence-2、SAM2、Qwen2.5-VL、Moondream2、SmolVLM2、rembg 的安装与缓存校验状态（5 月的记录；Florence-2、Qwen2.5-VL、Moondream2、SmolVLM2 的权重已删，重跑要先下载）
 
 ## 建议记录内容
 
