@@ -16,7 +16,7 @@ export const modelGroups: ModelGroup[] = [
       { name: 'SigLIP 2', task: '旅游图分类', mb: 1500, sec: 0.013, verdict: 'best', issue: '用英文提示' },
       { name: 'Qwen3.5-2B', task: '分类 + 一句话中文', mb: 1750, sec: 0.63, verdict: 'best' },
       { name: 'Qwen3.5-4B', task: '一句话中文，最准', mb: 2900, sec: 1.04, verdict: 'good', issue: '慢一倍' },
-      { name: 'MiniCPM-V 4.7 1B', task: '一句话中文', mb: 2700, sec: 0.44, verdict: 'good', issue: '不读票面' },
+      { name: 'MiniCPM-V 4.7 1B', task: '一句话中文', mb: 2700, sec: 0.44, verdict: 'ok', issue: '说得太少' },
       { name: 'Apple Vision', task: '分流、OCR、场景标签', mb: 0, sec: 0.25, verdict: 'good', issue: '标签只到大类' },
       { name: 'Chinese-CLIP', task: '旅游图分类', mb: 750, sec: 0.022, verdict: 'ok', issue: '文字图分不清' },
       { name: 'InternVL3.5 1B', task: '一句话中文', mb: 1100, sec: 0.99, verdict: 'ok', issue: '比 2B 还慢' },

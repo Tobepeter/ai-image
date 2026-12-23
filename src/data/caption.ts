@@ -12,7 +12,7 @@ const judges: Record<string, Judge> = {
   'Qwen3.5-2B-8bit': { verdict: 'good', size: '2.5G', pros: '和 4bit 效果、速度都一样', cons: '体积大 0.8G，没有收益' },
   'Qwen3.5-4B-4bit': { verdict: 'good', size: '2.9G', pros: '描述最准：佛像、风干火腿、卷心菜沙拉', cons: '慢近一倍' },
   'InternVL3_5-1B-4bit': { verdict: 'ok', size: '1.1G', pros: '体积小', cons: '比 2B 还慢，描述偏短，腊肉说成“整只猪”' },
-  'MiniCPM-V-4.7-1B-4bit': { verdict: 'good', size: '2.7G', pros: '快，短而准：覆盆子、佛像雕刻', cons: '不读票面细节' },
+  'MiniCPM-V-4.7-1B-4bit': { verdict: 'ok', size: '2.7G', pros: '快，短而准：覆盆子、佛像雕刻', cons: '快是因为说得少，车票、菜单只说个大概' },
 }
 
 export const captionRuns: CaptionRun[] = vlmReport.runs.map(run => ({
@@ -41,7 +41,7 @@ export const captionSamples: CaptionSample[] = Object.entries(labels.truth).map(
 export const captionPicks: CaptionPick[] = [
   { id: 'Qwen3.5-2B-4bit', role: '默认', good: '信息最全，站名、时间、价格、菜单这些字会顺手读出来', weak: '偶有“意境优美”这类空话，偶尔认错菜' },
   { id: 'Qwen3.5-4B-4bit', role: '要画面准', good: '看画面最准，用词实在：佛像、风干火腿、卷心菜沙拉', weak: '不怎么读字，慢近一倍' },
-  { id: 'MiniCPM-V-4.7-1B-4bit', role: '要快', good: '最快最短，基本不出错', weak: '细节少，不读票面' },
+  { id: 'MiniCPM-V-4.7-1B-4bit', role: '落选', good: '最短，路牌和地图名读得对', weak: '快是因为说得少，车票、菜单只说个大概' },
 ]
 
 // 同一张图三个候选的写法，挑能看出差别的四张
